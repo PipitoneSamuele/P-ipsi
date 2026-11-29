@@ -12,7 +12,6 @@
       {{ showForm ? 'Annulla' : '+ Aggiungi film' }}
     </button>
 
-    <!-- Ricerca catalogo -->
     <div class="search-bar">
       <input
         type="text"
@@ -30,9 +29,7 @@
       <option value="">Genere</option>
 
       @for (genre of availableGenres; track genre) {
-        <option [value]="genre">
-          {{ genre }}
-        </option>
+        <option [value]="genre">{{ genre }}</option>
       }
     </select>
 
@@ -42,12 +39,12 @@
       [(ngModel)]="minRatingFilter"
       name="minRatingFilter"
     >
-      <option value="0">Tutte le valutazioni</option>
-      <option value="1">★ 1 stella</option>
-      <option value="2">★ 2 stelle</option>
-      <option value="3">★ 3 stelle</option>
-      <option value="4">★ 4 stelle</option>
-      <option value="5">★ 5 stelle</option>
+      <option [ngValue]="0">Tutte le valutazioni</option>
+      <option [ngValue]="1">★ 1 stella</option>
+      <option [ngValue]="2">★ 2 stelle</option>
+      <option [ngValue]="3">★ 3 stelle</option>
+      <option [ngValue]="4">★ 4 stelle</option>
+      <option [ngValue]="5">★ 5 stelle</option>
     </select>
 
     <!-- Filtro decennio -->
@@ -71,7 +68,6 @@
       <option value="2020">Anni 2020</option>
     </select>
 
-    <!-- Reset filtri -->
     <button
       type="button"
       class="reset-filters-button"
@@ -95,7 +91,6 @@
         (click)="$event.stopPropagation()"
       >
 
-        <!-- Header -->
         <div class="modal-header">
 
           <h2>Aggiungi un film</h2>
@@ -136,9 +131,7 @@
           </div>
 
           @if (tmdbError) {
-            <p class="tmdb-error">
-              {{ tmdbError }}
-            </p>
+            <p class="tmdb-error">{{ tmdbError }}</p>
           }
 
           @if (tmdbLoading) {
@@ -174,7 +167,7 @@
                         ? (movie.release_date | date:'yyyy')
                         : 'Anno sconosciuto' }}
                     </span>
-                    
+
                     @if (movie.genre) {
                       <span>{{ movie.genre }}</span>
                     }
@@ -214,7 +207,6 @@
           (ngSubmit)="addFilm()"
         >
 
-          <!-- Titolo -->
           <label for="title">Titolo</label>
 
           <input
@@ -226,7 +218,6 @@
             required
           />
 
-          <!-- Locandina -->
           <label for="posterUrl">URL locandina</label>
 
           <input
@@ -237,12 +228,16 @@
             placeholder="https://..."
           />
 
-          <!-- Voto -->
+          <!-- Prima visione -->
+          <h3 class="watch-section-title">
+            Prima visione
+          </h3>
+
           <label for="rating">Voto</label>
 
           <select
             id="rating"
-            [(ngModel)]="newFilm.rating"
+            [(ngModel)]="newWatchEntry.rating"
             name="rating"
             required
           >
@@ -253,18 +248,35 @@
             <option [ngValue]="5">★★★★★</option>
           </select>
 
-          <!-- Data visione -->
           <label for="watchDate">Data di visione</label>
 
           <input
             id="watchDate"
             type="date"
-            [(ngModel)]="newFilm.watchDate"
+            [(ngModel)]="newWatchEntry.watchDate"
             name="watchDate"
             required
           />
 
-          <!-- Anno -->
+          <label for="personalReview">
+            La tua recensione
+          </label>
+
+          <textarea
+            id="personalReview"
+            [(ngModel)]="newWatchEntry.personalReview"
+            name="personalReview"
+            placeholder="Scrivi le tue impressioni..."
+            rows="4"
+          ></textarea>
+
+          <hr />
+
+          <!-- Informazioni del film -->
+          <h3 class="watch-section-title">
+            Informazioni sul film
+          </h3>
+
           <label for="releaseYear">Anno di uscita</label>
 
           <input
@@ -277,7 +289,6 @@
             placeholder="Es. 2014"
           />
 
-          <!-- Genere -->
           <label for="genre">Genere</label>
 
           <input
@@ -288,7 +299,6 @@
             placeholder="Es. Fantascienza"
           />
 
-          <!-- Regista -->
           <label for="director">Regista</label>
 
           <input
@@ -299,7 +309,6 @@
             placeholder="Es. Christopher Nolan"
           />
 
-          <!-- Durata -->
           <label for="duration">Durata (minuti)</label>
 
           <input
@@ -310,7 +319,6 @@
             placeholder="Es. 169"
           />
 
-          <!-- Trama -->
           <label for="plot">Trama</label>
 
           <textarea
@@ -321,20 +329,6 @@
             rows="4"
           ></textarea>
 
-          <!-- Recensione personale -->
-          <label for="personalReview">
-            La tua recensione
-          </label>
-
-          <textarea
-            id="personalReview"
-            [(ngModel)]="newFilm.personalReview"
-            name="personalReview"
-            placeholder="Scrivi le tue impressioni..."
-            rows="4"
-          ></textarea>
-
-          <!-- Pulsanti -->
           <div class="form-buttons">
 
             <button
@@ -350,6 +344,114 @@
               class="save-button"
             >
               Salva film
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  }
+
+  <!-- Finestra duplicato / rewatch -->
+  @if (showDuplicateDialog && duplicateFilm) {
+
+    <div
+      class="modal-overlay"
+      (click)="cancelDuplicateDialog()"
+    >
+
+      <div
+        class="modal-content duplicate-dialog"
+        (click)="$event.stopPropagation()"
+      >
+
+        <div class="modal-header">
+
+          <h2>Film già presente!</h2>
+
+          <button
+            type="button"
+            class="close-modal-button"
+            (click)="cancelDuplicateDialog()"
+          >
+            &times;
+          </button>
+
+        </div>
+
+        <p>
+          <strong>{{ duplicateFilm.title }}</strong>
+          è già presente nel tuo catalogo.
+        </p>
+
+        <p>
+          Vuoi registrare una nuova visione?
+        </p>
+
+        <form
+          class="film-form"
+          (ngSubmit)="confirmRewatch()"
+        >
+
+          <label for="rewatchDate">
+            Data della nuova visione
+          </label>
+
+          <input
+            id="rewatchDate"
+            type="date"
+            [(ngModel)]="newWatchEntry.watchDate"
+            name="rewatchDate"
+            required
+          />
+
+          <label for="rewatchRating">
+            Nuovo voto
+          </label>
+
+          <select
+            id="rewatchRating"
+            [(ngModel)]="newWatchEntry.rating"
+            name="rewatchRating"
+            required
+          >
+            <option [ngValue]="1">★☆☆☆☆</option>
+            <option [ngValue]="2">★★☆☆☆</option>
+            <option [ngValue]="3">★★★☆☆</option>
+            <option [ngValue]="4">★★★★☆</option>
+            <option [ngValue]="5">★★★★★</option>
+          </select>
+
+          <label for="rewatchReview">
+            Recensione della nuova visione
+          </label>
+
+          <textarea
+            id="rewatchReview"
+            [(ngModel)]="newWatchEntry.personalReview"
+            name="rewatchReview"
+            placeholder="Come ti è sembrato questa volta?"
+            rows="4"
+          ></textarea>
+
+          <div class="form-buttons">
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="cancelDuplicateDialog()"
+            >
+              Annulla
+            </button>
+
+            <button
+              type="submit"
+              class="save-button"
+            >
+              Registra rewatch
             </button>
 
           </div>
@@ -387,7 +489,6 @@
           [routerLink]="['/films', film.id]"
         >
 
-          <!-- Elimina -->
           <button
             type="button"
             class="delete-film-button"
@@ -397,21 +498,33 @@
             &times;
           </button>
 
-          <!-- Locandina -->
           <img
             [src]="film.posterUrl || 'https://placehold.co/300x450'"
             [alt]="film.title"
           />
 
-          <!-- Titolo -->
           <h3>{{ film.title }}</h3>
 
-          <!-- Voto -->
-          <div class="rating">
-            @for (star of getStars(film.rating); track $index) {
-              <span>{{ star }}</span>
-            }
-          </div>
+          <!-- Voto dell'ultima visione -->
+          @if (film.watchHistory.length > 0) {
+
+            <div class="rating">
+              @for (
+                star of getStars(
+                  film.watchHistory[film.watchHistory.length - 1].rating
+                );
+                track $index
+              ) {
+                <span>{{ star }}</span>
+              }
+            </div>
+
+            <span class="watch-count">
+              {{ film.watchHistory.length }}
+              {{ film.watchHistory.length === 1 ? 'visione' : 'visioni' }}
+            </span>
+
+          }
 
         </div>
 

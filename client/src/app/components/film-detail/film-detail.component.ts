@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+
+import { Component, OnInit } from '@angular/core';
 import { Film } from '../../models/film';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FilmService } from '../../services/film.service';
@@ -11,7 +12,7 @@ import { DatePipe } from '@angular/common';
   templateUrl: './film-detail.component.html',
   styleUrl: './film-detail.component.sass'
 })
-export class FilmDetailComponent {
+export class FilmDetailComponent implements OnInit {
 
   film: Film | null = null;
   loading = true;
@@ -33,7 +34,16 @@ export class FilmDetailComponent {
 
     this.filmService.getFilmById(id).subscribe({
       next: (film) => {
-        this.film = film;
+        this.film = {
+          ...film,
+          watchHistory: film.watchHistory ?? []
+        };
+
+        // Mostra prima le visioni più recenti
+        this.film.watchHistory.sort((a, b) =>
+          (b.watchDate || '').localeCompare(a.watchDate || '')
+        );
+
         this.loading = false;
       },
       error: (error) => {
@@ -49,5 +59,4 @@ export class FilmDetailComponent {
       index < rating ? '★' : '☆'
     );
   }
-
 }

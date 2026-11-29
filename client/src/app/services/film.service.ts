@@ -1,9 +1,10 @@
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Film } from '../models/film';
+import { WatchEntry } from '../models/watch-entry';
 import { TmdbMovie } from '../models/tmdb-movie';
-
 
 @Injectable({
   providedIn: 'root'
@@ -18,8 +19,8 @@ export class FilmService {
     return this.http.get<Film[]>(this.apiUrl);
   }
 
-  getFilmById(id: string) {
-    return this.http.get<Film>(`http://localhost:8080/api/films/${id}`);
+  getFilmById(id: string): Observable<Film> {
+    return this.http.get<Film>(`${this.apiUrl}/${id}`);
   }
 
   searchTmdbMovies(query: string) {
@@ -28,15 +29,18 @@ export class FilmService {
     );
   }
 
-  addFilm(film: Omit<Film, 'id'>) {
+  addFilm(film: Omit<Film, 'id'>): Observable<Film> {
+    return this.http.post<Film>(this.apiUrl, film);
+  }
+
+  addRewatch(filmId: string, watchEntry: WatchEntry): Observable<Film> {
     return this.http.post<Film>(
-      'http://localhost:8080/api/films',
-      film
+      `${this.apiUrl}/${filmId}/rewatch`,
+      watchEntry
     );
   }
 
-  deleteFilm(id: string) {
-    return this.http.delete<void>(`http://localhost:8080/api/films/${id}`);
+  deleteFilm(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
-
 }

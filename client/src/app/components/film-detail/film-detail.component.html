@@ -42,17 +42,28 @@
           {{ f.duration ? f.duration + ' minuti' : 'Non specificata' }}
         </p>
 
-        <div class="rating">
-          @for (star of getStars(f.rating); track $index) {
-            <span>{{ star }}</span>
-          }
-          <small>{{ f.rating }}/5</small>
-        </div>
+        @if (f.watchHistory?.length) {
+          <div class="rating">
+            @for (
+              star of getStars(f.watchHistory[f.watchHistory.length - 1].rating);
+              track $index
+            ) {
+              <span>{{ star }}</span>
+            }
+            <small>
+              {{ f.watchHistory[f.watchHistory.length - 1].rating }}/5
+            </small>
+          </div>
 
-        <p>
-          <strong>Data di visione:</strong>
-          {{ f.watchDate ? (f.watchDate | date:'dd/MM/yyyy') : 'Non specificata' }}
-        </p>
+          <p>
+            <strong>Ultima visione:</strong>
+            {{ f.watchHistory[f.watchHistory.length - 1].watchDate
+              ? (f.watchHistory[f.watchHistory.length - 1].watchDate | date:'dd/MM/yyyy')
+              : 'Non specificata' }}
+          </p>
+        } @else {
+          <p>Nessuna visione registrata.</p>
+        }
 
       </div>
     </div>
@@ -63,8 +74,36 @@
     </section>
 
     <section class="detail-section">
-      <h2>La mia recensione</h2>
-      <p>{{ f.personalReview || 'Nessuna recensione inserita.' }}</p>
+      <h2>La mia cronologia delle visioni</h2>
+
+      @if (f.watchHistory?.length) {
+        @for (watch of f.watchHistory; track watch.id || $index) {
+          <div class="watch-entry">
+
+            <h3>
+              Visione del
+              {{ watch.watchDate
+                ? (watch.watchDate | date:'dd/MM/yyyy')
+                : 'giorno non specificato' }}
+            </h3>
+
+            <div class="rating">
+              @for (star of getStars(watch.rating); track $index) {
+                <span>{{ star }}</span>
+              }
+              <small>{{ watch.rating }}/5</small>
+            </div>
+
+            <p>
+              {{ watch.personalReview || 'Nessuna recensione inserita.' }}
+            </p>
+
+          </div>
+        }
+      } @else {
+        <p>Non hai ancora registrato nessuna visione.</p>
+      }
+
     </section>
 
   </div>

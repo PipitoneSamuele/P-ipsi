@@ -1,6 +1,7 @@
 package it.films.service_backend.film;
 
 import it.films.service_backend.model.Film;
+import it.films.service_backend.model.WatchEntry;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.JsonNode;
 
@@ -37,6 +38,14 @@ public class FilmController {
     @PostMapping
     public Film addFilm(@RequestBody Film film) {
         return filmService.addFilm(film);
+    }
+
+    @PostMapping("/{id}/rewatch")
+    public Film addRewatch(
+            @PathVariable String id,
+            @RequestBody WatchEntry watchEntry) {
+
+        return filmService.addRewatch(id, watchEntry);
     }
 
     @DeleteMapping("/{id}")

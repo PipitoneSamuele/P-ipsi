@@ -8,5 +8,9 @@
   - Script to run every service or dockerized environment
   - Build various proxies and envs to create 2 environment, like local and dev
   - Secret for managing password and keys
+  - Clean up code, especially FE code
+- Homepage:
+  - crea la home page, un'idea potrebbe essere presentazione e sotto tab che ti portano a sezione
 - Film:
-  - 
+  - Durata film e regista sono in una chiamata REST a parte, valuta se e quando inserirla
+  - Fix flusso inserimento films

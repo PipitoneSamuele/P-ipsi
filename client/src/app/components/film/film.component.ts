@@ -2,10 +2,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 import { Film } from '../../models/film';
+import { WatchEntry } from '../../models/watch-entry';
 import { FilmService } from '../../services/film.service';
-import { RouterLink } from '@angular/router';
 import { TmdbMovie } from '../../models/tmdb-movie';
 
 @Component({
@@ -30,12 +31,19 @@ export class FilmComponent implements OnInit {
 
   showForm = false;
 
-  newFilm: Film = this.createEmptyFilm();
+  newFilm: Omit<Film, 'id'> = this.createEmptyFilm();
 
   tmdbSearchTerm = '';
   tmdbResults: TmdbMovie[] = [];
   tmdbLoading = false;
   tmdbError = '';
+
+  // Gestione duplicati e rewatch
+  duplicateFilm: Film | null = null;
+  showDuplicateDialog = false;
+
+  // Dati della nuova visione
+  newWatchEntry: WatchEntry = this.createEmptyWatchEntry();
 
   constructor(private filmService: FilmService) {}
 
@@ -43,25 +51,28 @@ export class FilmComponent implements OnInit {
     this.loadFilms();
   }
 
-  // Crea un nuovo oggetto film vuoto
-  private createEmptyFilm(): Film {
+  private createEmptyFilm(): Omit<Film, 'id'> {
     return {
-      id: '',
+      tmdbId: undefined,
       title: '',
       posterUrl: '',
-      rating: 0,
-      watchDate: '',
-
       releaseYear: 0,
       genre: '',
       director: '',
       duration: 0,
       plot: '',
+      watchHistory: []
+    };
+  }
+
+  private createEmptyWatchEntry(): WatchEntry {
+    return {
+      watchDate: new Date().toISOString().split('T')[0],
+      rating: 0,
       personalReview: ''
     };
   }
 
-  // Carica i film dal backend
   loadFilms(): void {
     this.loading = true;
     this.errorMessage = '';
@@ -79,7 +90,6 @@ export class FilmComponent implements OnInit {
     });
   }
 
-  // Filtra i film in base ad alcuni criteri
   get filteredFilms(): Film[] {
     return this.films.filter(film => {
 
@@ -98,7 +108,9 @@ export class FilmComponent implements OnInit {
 
       const matchesRating =
         !this.minRatingFilter ||
-        film.rating === Number(this.minRatingFilter);
+        film.watchHistory?.some(
+          watch => watch.rating === Number(this.minRatingFilter)
+        );
 
       const matchesDecade =
         !this.decadeFilter ||
@@ -114,47 +126,130 @@ export class FilmComponent implements OnInit {
     });
   }
 
-  // Genera le stelle della valutazione
   getStars(rating: number): string[] {
     return Array.from({ length: 5 }, (_, index) =>
       index < rating ? '★' : '☆'
     );
   }
 
-  // Mostra o nasconde il form
   toggleForm(): void {
     this.showForm = !this.showForm;
+
+    if (this.showForm) {
+      this.newFilm = this.createEmptyFilm();
+      this.newWatchEntry = this.createEmptyWatchEntry();
+      this.tmdbResults = [];
+      this.tmdbSearchTerm = '';
+      this.duplicateFilm = null;
+      this.showDuplicateDialog = false;
+    }
   }
 
-  // Aggiunge un film
+  // Verifica se il film è già presente
+  private findDuplicateFilm(): Film | undefined {
+
+    if (this.newFilm.tmdbId) {
+      return this.films.find(
+        film => film.tmdbId === this.newFilm.tmdbId
+      );
+    }
+
+    const normalizedTitle = this.newFilm.title.trim().toLowerCase();
+
+    return this.films.find(film =>
+      film.title.trim().toLowerCase() === normalizedTitle &&
+      film.releaseYear === this.newFilm.releaseYear
+    );
+  }
+
+  // Prepara i dati e controlla i duplicati
   addFilm(): void {
-    const filmToSave = {
+
+    if (!this.newFilm.title.trim()) return;
+
+    const duplicate = this.findDuplicateFilm();
+
+    if (duplicate) {
+      this.duplicateFilm = duplicate;
+      this.showDuplicateDialog = true;
+      return;
+    }
+
+    const filmToSave: Omit<Film, 'id'> = {
+      ...this.newFilm,
       title: this.newFilm.title.trim(),
       posterUrl: this.newFilm.posterUrl.trim() || this.DEFAULT_POSTER,
-      rating: this.newFilm.rating,
-      watchDate: this.newFilm.watchDate,
-
-      releaseYear: this.newFilm.releaseYear,
-      genre: this.newFilm.genre,
       director: this.newFilm.director.trim(),
-      duration: this.newFilm.duration,
-      plot: this.newFilm.plot.trim(),
-      personalReview: this.newFilm.personalReview.trim()
+      watchHistory: [
+        {
+          ...this.newWatchEntry,
+          id: undefined,
+          personalReview: this.newWatchEntry.personalReview.trim()
+        }
+      ]
     };
 
     this.filmService.addFilm(filmToSave).subscribe({
       next: (film) => {
         this.films.push(film);
-        this.newFilm = this.createEmptyFilm();
-        this.showForm = false;
+        this.resetForm();
       },
       error: (error) => {
         console.error('Errore durante il salvataggio:', error);
+
+        if (error.status === 400 || error.status === 409) {
+          this.loadFilms();
+          this.errorMessage = 'Il film risulta già presente nel catalogo.';
+        } else {
+          this.errorMessage = 'Errore durante il salvataggio del film.';
+        }
       }
     });
   }
 
-  // Elimina un film
+  // Conferma il rewatch
+  confirmRewatch(): void {
+
+    if (!this.duplicateFilm?.id) return;
+
+    const watchEntry: WatchEntry = {
+      ...this.newWatchEntry,
+      personalReview: this.newWatchEntry.personalReview.trim()
+    };
+
+    this.filmService.addRewatch(
+      this.duplicateFilm.id,
+      watchEntry
+    ).subscribe({
+      next: (updatedFilm) => {
+        this.films = this.films.map(film =>
+          film.id === updatedFilm.id ? updatedFilm : film
+        );
+
+        this.resetForm();
+      },
+      error: (error) => {
+        console.error('Errore durante il rewatch:', error);
+        this.errorMessage = 'Impossibile registrare la nuova visione.';
+      }
+    });
+  }
+
+  cancelDuplicateDialog(): void {
+    this.showDuplicateDialog = false;
+    this.duplicateFilm = null;
+  }
+
+  private resetForm(): void {
+    this.newFilm = this.createEmptyFilm();
+    this.newWatchEntry = this.createEmptyWatchEntry();
+    this.showForm = false;
+    this.showDuplicateDialog = false;
+    this.duplicateFilm = null;
+    this.tmdbResults = [];
+    this.tmdbSearchTerm = '';
+  }
+
   deleteFilm(film: Film, event: MouseEvent): void {
     event.stopPropagation();
 
@@ -211,6 +306,8 @@ export class FilmComponent implements OnInit {
   }
 
   selectTmdbMovie(movie: TmdbMovie): void {
+
+    this.newFilm.tmdbId = movie.id;
     this.newFilm.title = movie.title;
 
     this.newFilm.releaseYear = movie.release_date
@@ -228,5 +325,4 @@ export class FilmComponent implements OnInit {
     this.tmdbResults = [];
     this.tmdbSearchTerm = movie.title;
   }
-
 }
