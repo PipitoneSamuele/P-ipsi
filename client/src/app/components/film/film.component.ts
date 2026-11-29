@@ -91,7 +91,10 @@ export class FilmComponent implements OnInit {
 
       const matchesGenre =
         !this.genreFilter ||
-        film.genre?.toLowerCase() === this.genreFilter.toLowerCase();
+        film.genre
+          .split(',')
+          .map(genre => genre.trim())
+          .includes(this.genreFilter);
 
       const matchesRating =
         !this.minRatingFilter ||
@@ -168,11 +171,14 @@ export class FilmComponent implements OnInit {
   }
 
   get availableGenres(): string[] {
-    return [...new Set(
-      this.films
-        .map(film => film.genre)
-        .filter(genre => genre?.trim())
-    )].sort();
+    return [
+      ...new Set(
+        this.films
+          .flatMap(film => film.genre.split(','))
+          .map(genre => genre.trim())
+          .filter(genre => genre !== '')
+      )
+    ].sort();
   }
 
   resetFilters(): void {
