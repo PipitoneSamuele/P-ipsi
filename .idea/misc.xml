@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/film-service/pom.xml" />
         <option value="$PROJECT_DIR$/psypi/pom.xml" />
+        <option value="$PROJECT_DIR$/finance-service/pom.xml" />
       </list>
     </option>
   </component>
