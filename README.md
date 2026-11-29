@@ -10,7 +10,7 @@
   - Secret for managing password and keys
   - Clean up code, especially FE code
 - Homepage:
-  - crea la home page, un'idea potrebbe essere presentazione e sotto tab che ti portano a sezione
+  - Migliora la homepage
 - Film:
   - Durata film e regista sono in una chiamata REST a parte, valuta se e quando inserirla
   - Fix flusso inserimento films
