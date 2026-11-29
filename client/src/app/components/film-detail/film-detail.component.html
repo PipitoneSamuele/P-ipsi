@@ -42,7 +42,7 @@
           {{ f.duration ? f.duration + ' minuti' : 'Non specificata' }}
         </p>
 
-        @if (f.watchHistory?.length) {
+        @if (f.watchHistory.length) {
           <div class="rating">
             @for (
               star of getStars(f.watchHistory[f.watchHistory.length - 1].rating);
@@ -76,7 +76,7 @@
     <section class="detail-section">
       <h2>La mia cronologia delle visioni</h2>
 
-      @if (f.watchHistory?.length) {
+      @if (f.watchHistory.length) {
         @for (watch of f.watchHistory; track watch.id || $index) {
           <div class="watch-entry">
 
