@@ -4,7 +4,6 @@
   <!-- Toolbar -->
   <div class="toolbar">
 
-    <!-- Aggiungi film -->
     <button
       type="button"
       class="add-film-button"
@@ -13,7 +12,7 @@
       {{ showForm ? 'Annulla' : '+ Aggiungi film' }}
     </button>
 
-    <!-- Ricerca -->
+    <!-- Ricerca catalogo -->
     <div class="search-bar">
       <input
         type="text"
@@ -51,7 +50,7 @@
       <option value="5">★ 5 stelle</option>
     </select>
 
-    <!-- Filtro anno -->
+    <!-- Filtro decennio -->
     <select
       class="filter-select"
       [(ngModel)]="decadeFilter"
@@ -111,7 +110,105 @@
 
         </div>
 
-        <!-- Form -->
+        <!-- Ricerca TMDB -->
+        <div class="tmdb-search">
+
+          <h3>Cerca un film online</h3>
+
+          <div class="tmdb-search-bar">
+
+            <input
+              type="text"
+              [(ngModel)]="tmdbSearchTerm"
+              name="tmdbSearchTerm"
+              placeholder="Es. Interstellar"
+              (keyup.enter)="searchTmdb()"
+            />
+
+            <button
+              type="button"
+              (click)="searchTmdb()"
+              [disabled]="tmdbLoading"
+            >
+              {{ tmdbLoading ? 'Ricerca...' : 'Cerca' }}
+            </button>
+
+          </div>
+
+          @if (tmdbError) {
+            <p class="tmdb-error">
+              {{ tmdbError }}
+            </p>
+          }
+
+          @if (tmdbLoading) {
+            <p class="tmdb-loading">
+              Ricerca dei film in corso...
+            </p>
+          }
+
+          @if (tmdbResults.length > 0) {
+
+            <div class="tmdb-results">
+
+              @for (movie of tmdbResults; track movie.id) {
+
+                <div
+                  class="tmdb-result"
+                  (click)="selectTmdbMovie(movie)"
+                >
+
+                  <img
+                    [src]="movie.poster_path
+                      ? 'https://image.tmdb.org/t/p/w185' + movie.poster_path
+                      : 'https://placehold.co/100x150'"
+                    [alt]="movie.title"
+                  />
+
+                  <div class="tmdb-result-info">
+
+                    <strong>{{ movie.title }}</strong>
+
+                    <span>
+                      {{ movie.release_date
+                        ? (movie.release_date | date:'yyyy')
+                        : 'Anno sconosciuto' }}
+                    </span>
+                    
+                    @if (movie.genre) {
+                      <span>{{ movie.genre }}</span>
+                    }
+
+                  </div>
+
+                  <span class="tmdb-select-label">
+                    Seleziona
+                  </span>
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+          @if (
+            !tmdbLoading &&
+            tmdbSearchTerm &&
+            tmdbResults.length === 0 &&
+            !tmdbError
+          ) {
+            <p class="tmdb-no-results">
+              Nessun risultato disponibile.
+            </p>
+          }
+
+        </div>
+
+        <hr />
+
+        <!-- Form inserimento film -->
         <form
           class="film-form"
           (ngSubmit)="addFilm()"
@@ -224,8 +321,10 @@
             rows="4"
           ></textarea>
 
-          <!-- Recensione -->
-          <label for="personalReview">La tua recensione</label>
+          <!-- Recensione personale -->
+          <label for="personalReview">
+            La tua recensione
+          </label>
 
           <textarea
             id="personalReview"
@@ -264,7 +363,9 @@
 
   <!-- Caricamento -->
   @if (loading) {
-    <p class="status-message">Caricamento film...</p>
+    <p class="status-message">
+      Caricamento film...
+    </p>
   }
 
   <!-- Errore -->
@@ -318,7 +419,9 @@
 
         <div class="empty-state">
           <p>Nessun film trovato.</p>
-          <span>Prova a modificare i filtri o la ricerca.</span>
+          <span>
+            Prova a modificare i filtri o la ricerca.
+          </span>
         </div>
 
       }

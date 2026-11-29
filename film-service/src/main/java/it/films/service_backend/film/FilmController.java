@@ -2,6 +2,7 @@ package it.films.service_backend.film;
 
 import it.films.service_backend.model.Film;
 import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.JsonNode;
 
 import java.util.List;
 
@@ -11,9 +12,11 @@ import java.util.List;
 public class FilmController {
 
     private final FilmService filmService;
+    private final TmdbService tmdbService;
 
-    public FilmController(FilmService filmService) {
+    public FilmController(FilmService filmService, TmdbService tmdbService) {
         this.filmService = filmService;
+        this.tmdbService = tmdbService;
     }
 
     @GetMapping
@@ -24,6 +27,11 @@ public class FilmController {
     @GetMapping("/{id}")
     public Film getFilmById(@PathVariable String id) {
         return filmService.getFilmById(id);
+    }
+
+    @GetMapping("/search")
+    public JsonNode searchMovies(@RequestParam String query) {
+        return tmdbService.searchMovies(query);
     }
 
     @PostMapping

@@ -6,6 +6,7 @@ import { DatePipe } from '@angular/common';
 import { Film } from '../../models/film';
 import { FilmService } from '../../services/film.service';
 import { RouterLink } from '@angular/router';
+import { TmdbMovie } from '../../models/tmdb-movie';
 
 @Component({
   selector: 'app-film',
@@ -30,6 +31,11 @@ export class FilmComponent implements OnInit {
   showForm = false;
 
   newFilm: Film = this.createEmptyFilm();
+
+  tmdbSearchTerm = '';
+  tmdbResults: TmdbMovie[] = [];
+  tmdbLoading = false;
+  tmdbError = '';
 
   constructor(private filmService: FilmService) {}
 
@@ -174,6 +180,47 @@ export class FilmComponent implements OnInit {
     this.genreFilter = '';
     this.minRatingFilter = 0;
     this.decadeFilter = '';
+  }
+
+  searchTmdb(): void {
+    const query = this.tmdbSearchTerm.trim();
+
+    if (!query) return;
+
+    this.tmdbLoading = true;
+    this.tmdbError = '';
+    this.tmdbResults = [];
+
+    this.filmService.searchTmdbMovies(query).subscribe({
+      next: (response) => {
+        this.tmdbResults = response.results;
+        this.tmdbLoading = false;
+      },
+      error: (error) => {
+        console.error('Errore ricerca TMDB:', error);
+        this.tmdbError = 'Errore durante la ricerca dei film.';
+        this.tmdbLoading = false;
+      }
+    });
+  }
+
+  selectTmdbMovie(movie: TmdbMovie): void {
+    this.newFilm.title = movie.title;
+
+    this.newFilm.releaseYear = movie.release_date
+      ? Number(movie.release_date.substring(0, 4))
+      : 0;
+
+    this.newFilm.plot = movie.overview || '';
+
+    this.newFilm.posterUrl = movie.poster_path
+      ? 'https://image.tmdb.org/t/p/w500' + movie.poster_path
+      : this.DEFAULT_POSTER;
+
+    this.newFilm.genre = movie.genre || '';
+
+    this.tmdbResults = [];
+    this.tmdbSearchTerm = movie.title;
   }
 
 }

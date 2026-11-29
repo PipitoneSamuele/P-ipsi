@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Film } from '../models/film';
+import { TmdbMovie } from '../models/tmdb-movie';
 
 
 @Injectable({
@@ -19,6 +20,12 @@ export class FilmService {
 
   getFilmById(id: string) {
     return this.http.get<Film>(`http://localhost:8080/api/films/${id}`);
+  }
+
+  searchTmdbMovies(query: string) {
+    return this.http.get<{ results: TmdbMovie[] }>(
+      `${this.apiUrl}/search?query=${encodeURIComponent(query)}`
+    );
   }
 
   addFilm(film: Omit<Film, 'id'>) {
