@@ -14,3 +14,5 @@
 - Film:
   - Durata film e regista sono in una chiamata REST a parte, valuta se e quando inserirla
   - Fix flusso inserimento films
+- Utils:
+  - Conversione file sheets in dati per backend di film e carte

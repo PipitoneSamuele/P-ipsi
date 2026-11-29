@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { FilmComponent } from './components/film/film.component';
-import { FilmDetailComponent } from './components/film-detail/film-detail.component';
+import { FilmComponent } from './pages/film/film.component';
+import { FilmDetailComponent } from './pages/film-detail/film-detail.component';
 import { HomeComponent } from './pages/home/home.component';
 
 export const routes: Routes = [
