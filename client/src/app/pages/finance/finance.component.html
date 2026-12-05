@@ -1,0 +1,156 @@
+
+<div class="finance-page">
+
+  <section class="finance-header">
+    <span class="eyebrow">PERSONAL FINANCE</span>
+    <h1>Finance</h1>
+    <p>Un quadro personale delle tue finanze.</p>
+  </section>
+
+  <section class="finance-summary">
+
+    <div class="summary-card">
+      <span>Patrimonio netto</span>
+      <h2>—</h2>
+      <p>Lo aggiungeremo in seguito</p>
+    </div>
+
+    <div class="summary-card">
+      <span>Entrate</span>
+      <h2>
+        {{ getTotal('INCOME') | currency:'EUR':'symbol':'1.2-2' }}
+      </h2>
+      <p>Totale delle entrate registrate</p>
+    </div>
+
+    <div class="summary-card">
+      <span>Uscite</span>
+      <h2>
+        {{ getTotal('EXPENSE') | currency:'EUR':'symbol':'1.2-2' }}
+      </h2>
+      <p>Totale delle uscite registrate</p>
+    </div>
+
+  </section>
+
+  <section class="transaction-form-section">
+    <h2>Nuova transazione</h2>
+
+    <form (ngSubmit)="addTransaction()">
+
+      <label>
+        Descrizione
+        <input
+          type="text"
+          name="description"
+          [(ngModel)]="newTransaction.description"
+          required>
+      </label>
+
+      <label>
+        Importo (€)
+        <input
+          type="number"
+          name="amount"
+          [(ngModel)]="newTransaction.amount"
+          min="0.01"
+          step="0.01"
+          required>
+      </label>
+
+      <label>
+        Tipo
+        <select
+          name="type"
+          [(ngModel)]="newTransaction.type">
+          <option value="EXPENSE">Uscita</option>
+          <option value="INCOME">Entrata</option>
+        </select>
+      </label>
+
+      <label>
+        Categoria
+        <input
+          type="text"
+          name="category"
+          [(ngModel)]="newTransaction.category"
+          placeholder="Es. FOOD, SALARY, RENT"
+          required>
+      </label>
+
+      <label>
+        Data
+        <input
+          type="date"
+          name="date"
+          [(ngModel)]="newTransaction.date"
+          required>
+      </label>
+
+      <label>
+        Note
+        <input
+          type="text"
+          name="notes"
+          [(ngModel)]="newTransaction.notes">
+      </label>
+
+      <button type="submit">Aggiungi transazione</button>
+
+    </form>
+
+    <p class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+  </section>
+
+  <section class="transactions-section">
+    <h2>Transazioni</h2>
+
+    <p *ngIf="loading">Caricamento...</p>
+
+    <p *ngIf="!loading && transactions.length === 0">
+      Non hai ancora registrato transazioni.
+    </p>
+
+    <div class="transaction-list" *ngIf="!loading">
+
+      <div
+        class="transaction-item"
+        *ngFor="let transaction of transactions">
+
+        <div class="transaction-info">
+          <h3>{{ transaction.description }}</h3>
+          <p>
+            {{ transaction.category }} ·
+            {{ transaction.date | date:'dd/MM/yyyy' }}
+          </p>
+        </div>
+
+        <div class="transaction-actions">
+          <strong
+            [class.income]="transaction.type === 'INCOME'"
+            [class.expense]="transaction.type === 'EXPENSE'">
+
+            {{ transaction.type === 'INCOME' ? '+' : '-' }}
+            {{ transaction.amount | currency:'EUR':'symbol':'1.2-2' }}
+
+          </strong>
+
+          <button
+            type="button"
+            (click)="deleteTransaction(transaction.id)">
+            Elimina
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</div>
