@@ -1,15 +1,48 @@
-
 services:
   mongodb:
     image: mongo:8
-    container_name: movie-catalog-mongodb
+    container_name: pipsi-mongodb
     restart: unless-stopped
     ports:
       - "27017:27017"
-    environment:
-      MONGO_INITDB_DATABASE: movie_catalog
     volumes:
       - mongodb_data:/data/db
 
+  film-service:
+    build: ./film-service
+    container_name: pipsi-film-service
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_MONGODB_URI: mongodb://mongodb:27017/films
+    depends_on:
+      - mongodb
+
+  finance-service:
+    build: ./finance-service
+    container_name: pipsi-finance-service
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_MONGODB_URI: mongodb://mongodb:27017/finance_db
+    depends_on:
+      - mongodb
+  
+  client:
+    build: ./client
+    container_name: pipsi-client
+    restart: unless-stopped
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./client:/app
+      - client_node_modules:/app/node_modules
+    depends_on:
+      - film-service
+      - finance-service
+
 volumes:
   mongodb_data:
+  client_node_modules:
