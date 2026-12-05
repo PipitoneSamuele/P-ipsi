@@ -9,11 +9,60 @@
 
   <section class="finance-summary">
 
-    <div class="summary-card">
-      <span>Patrimonio netto</span>
-      <h2>—</h2>
-      <p>Lo aggiungeremo in seguito</p>
-    </div>
+  <div class="summary-card wealth-card">
+    <span>Patrimonio netto</span>
+
+    <h2>
+      {{ wealth.amount | currency:'EUR':'symbol':'1.2-2' }}
+    </h2>
+
+    <p *ngIf="wealth.updatedAt">
+      Ultimo aggiornamento:
+      {{ wealth.updatedAt | date:'dd/MM/yyyy' }}
+    </p>
+
+    <p *ngIf="!wealth.updatedAt">
+      Nessun aggiornamento effettuato
+    </p>
+
+    <button
+      type="button"
+      class="wealth-edit-button"
+      *ngIf="!editingWealth"
+      (click)="editWealth()">
+      Modifica patrimonio
+    </button>
+
+    <form
+      class="wealth-edit-form"
+      *ngIf="editingWealth"
+      (ngSubmit)="saveWealth()">
+
+      <label>
+        Patrimonio attuale (€)
+        <input
+          type="number"
+          name="wealthAmount"
+          [(ngModel)]="wealthAmount"
+          min="0"
+          step="0.01"
+          required>
+      </label>
+
+      <div class="wealth-edit-actions">
+        <button type="submit">
+          Salva
+        </button>
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancelWealthEdit()">
+          Annulla
+        </button>
+      </div>
+    </form>
+  </div>
 
     <div class="summary-card">
       <span>Entrate</span>

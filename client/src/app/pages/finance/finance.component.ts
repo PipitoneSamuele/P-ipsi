@@ -3,6 +3,8 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Transaction } from '../../models/transaction';
 import { TransactionService } from '../../services/transaction.service';
+import { Wealth } from '../../models/wealth';
+import { WealthService } from '../../services/wealth.service';
 
 @Component({
   selector: 'app-finance',
@@ -28,10 +30,21 @@ export class FinanceComponent {
     notes: ''
   };
 
-  constructor(private transactionService: TransactionService) {}
+  wealth: Wealth = {
+    amount: 0,
+    updatedAt: null
+  };
+
+  editingWealth = false;
+  wealthAmount = 0;
+
+  constructor(
+    private transactionService: TransactionService,
+    private wealthService: WealthService) {}
 
   ngOnInit(): void {
     this.loadTransactions();
+    this.loadWealth();
   }
 
   loadTransactions(): void {
@@ -109,4 +122,51 @@ export class FinanceComponent {
       .filter(transaction => transaction.type === type)
       .reduce((total, transaction) => total + transaction.amount, 0);
   }
+
+  loadWealth(): void {
+    this.wealthService.getWealth().subscribe({
+      next: (wealth) => {
+        this.wealth = wealth;
+        this.wealthAmount = wealth.amount;
+      },
+      error: (error) => {
+        console.error(error);
+        this.errorMessage = 'Impossibile caricare il patrimonio.';
+      }
+    });
+  }
+
+  editWealth(): void {
+    this.wealthAmount = this.wealth.amount;
+    this.editingWealth = true;
+  }
+
+  saveWealth(): void {
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    if (this.wealthAmount < 0 || !Number.isFinite(this.wealthAmount)) {
+      this.errorMessage = 'Inserisci un importo valido.';
+      return;
+    }
+
+    this.wealthService.updateWealth(this.wealthAmount).subscribe({
+      next: (wealth) => {
+        this.wealth = wealth;
+        this.wealthAmount = wealth.amount;
+        this.editingWealth = false;
+        this.successMessage = 'Patrimonio aggiornato!';
+      },
+      error: (error) => {
+        console.error(error);
+        this.errorMessage = 'Errore durante l’aggiornamento del patrimonio.';
+      }
+    });
+  }
+
+  cancelWealthEdit(): void {
+    this.editingWealth = false;
+    this.wealthAmount = this.wealth.amount;
+  }
+
 }
