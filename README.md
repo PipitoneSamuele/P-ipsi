@@ -9,6 +9,7 @@
   - Build various proxies and envs to create 2 environment, like local and dev
   - Secret for managing password and keys
   - Clean up code, especially FE code
+  - Remove .idea from repo
 - Homepage:
   - Migliora la homepage
 - Film:
