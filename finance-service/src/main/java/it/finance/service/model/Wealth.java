@@ -5,6 +5,9 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Document(collection = "wealth")
 public class Wealth {
@@ -15,6 +18,8 @@ public class Wealth {
     private BigDecimal amount;
 
     private LocalDate updatedAt;
+
+    private List<HistoryEntry> history = new ArrayList<>();
 
     public Wealth() {
     }
@@ -47,5 +52,43 @@ public class Wealth {
 
     public void setUpdatedAt(LocalDate updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public List<HistoryEntry> getHistory() {
+        return history;
+    }
+
+    public void setHistory(List<HistoryEntry> history) {
+        this.history = history;
+    }
+
+    public static class HistoryEntry {
+
+        private BigDecimal amount;
+        private LocalDateTime updatedAt;
+
+        public HistoryEntry() {
+        }
+
+        public HistoryEntry(BigDecimal amount, LocalDateTime updatedAt) {
+            this.amount = amount;
+            this.updatedAt = updatedAt;
+        }
+
+        public BigDecimal getAmount() {
+            return amount;
+        }
+
+        public void setAmount(BigDecimal amount) {
+            this.amount = amount;
+        }
+
+        public LocalDateTime getUpdatedAt() {
+            return updatedAt;
+        }
+
+        public void setUpdatedAt(LocalDateTime updatedAt) {
+            this.updatedAt = updatedAt;
+        }
     }
 }

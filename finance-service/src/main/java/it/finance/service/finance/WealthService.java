@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Service
 public class WealthService {
@@ -18,8 +19,14 @@ public class WealthService {
     }
 
     public Wealth getWealth() {
-        return wealthRepository.findById(WEALTH_ID)
+        Wealth wealth = wealthRepository.findById(WEALTH_ID)
                 .orElse(new Wealth(WEALTH_ID, BigDecimal.ZERO, null));
+
+        wealth.getHistory().sort(
+                (a, b) -> b.getUpdatedAt().compareTo(a.getUpdatedAt())
+        );
+
+        return wealth;
     }
 
     public Wealth updateWealth(BigDecimal amount) {
@@ -29,10 +36,14 @@ public class WealthService {
                     "Il patrimonio non può essere negativo");
         }
 
-        Wealth wealth = new Wealth(
-                WEALTH_ID,
-                amount,
-                LocalDate.now()
+        Wealth wealth = getWealth();
+
+        wealth.setId(WEALTH_ID);
+        wealth.setAmount(amount);
+        wealth.setUpdatedAt(LocalDate.now());
+
+        wealth.getHistory().add(
+                new Wealth.HistoryEntry(amount, LocalDateTime.now())
         );
 
         return wealthRepository.save(wealth);

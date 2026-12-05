@@ -32,7 +32,8 @@ export class FinanceComponent {
 
   wealth: Wealth = {
     amount: 0,
-    updatedAt: null
+    updatedAt: null,
+    history: []
   };
 
   editingWealth = false;
@@ -167,6 +168,20 @@ export class FinanceComponent {
   cancelWealthEdit(): void {
     this.editingWealth = false;
     this.wealthAmount = this.wealth.amount;
+  }
+
+  getWealthDifference(index: number): number | null {
+    const history = this.wealth.history;
+
+    // Lo storico è ordinato dal più recente al più vecchio.
+    const current = history[index];
+    const previous = history[index + 1];
+
+    if (!previous) {
+      return null;
+    }
+
+    return current.amount - previous.amount;
   }
 
 }
