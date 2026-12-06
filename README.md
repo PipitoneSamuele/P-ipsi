@@ -13,9 +13,10 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 ## WIP:
 - General:
   - Build various proxies and envs to create 2 environment, like local and dev
-  - Clean up code, especially FE code
+  - Clean up code, especially FE code (divide into reusable component)
+  - Choose app colours
 - Homepage:
-  - Migliora la homepage
+  - Modifica immagini homepage
 - Film:
   - Durata film e regista sono in una chiamata REST a parte, valuta se e quando inserirla
   - Fix flusso inserimento films
