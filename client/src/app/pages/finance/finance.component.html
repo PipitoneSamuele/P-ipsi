@@ -193,10 +193,10 @@
 
   </section>
 
-  <!-- LISTA TRANSAZIONI -->
+  <!-- STORICO TRANSAZIONI -->
   <section class="transactions-section">
 
-    <h2>Transazioni</h2>
+    <h2>Storico transazioni</h2>
 
     <p *ngIf="loading">
       Caricamento transazioni...
@@ -207,45 +207,133 @@
     </p>
 
     <div
-      class="transaction-list"
-      *ngIf="!loading && transactions.length > 0">
+      class="transaction-years"
+      *ngIf="!loading && groupedTransactions.length > 0">
 
+      <!-- CICLO ANNI -->
       <div
-        class="transaction-item"
-        *ngFor="let transaction of transactions">
+        class="transaction-year"
+        *ngFor="let yearGroup of groupedTransactions">
 
-        <div class="transaction-info">
+        <!-- INTESTAZIONE ANNO -->
+        <button
+          type="button"
+          class="year-header"
+          (click)="toggleYear(yearGroup.year)"
+          [attr.aria-expanded]="isYearExpanded(yearGroup.year)">
 
-          <h3>{{ transaction.description }}</h3>
+          <span class="year-title">
+            {{ yearGroup.year }}
+          </span>
 
-          <p>
-            {{ transaction.category }}
-            ·
-            {{ transaction.date | date:'dd/MM/yyyy' }}
-          </p>
+          <span class="year-totals">
 
-          <p *ngIf="transaction.notes">
-            {{ transaction.notes }}
-          </p>
+            <span class="income">
+              +{{ yearGroup.totalIncome | currency:'EUR':'symbol':'1.2-2' }}
+            </span>
 
-        </div>
+            <span class="expense">
+              -{{ yearGroup.totalExpense | currency:'EUR':'symbol':'1.2-2' }}
+            </span>
 
-        <div class="transaction-actions">
+          </span>
 
-          <strong
-            [class.income]="transaction.type === 'INCOME'"
-            [class.expense]="transaction.type === 'EXPENSE'">
+          <span class="expand-icon">
+            {{ isYearExpanded(yearGroup.year) ? '−' : '+' }}
+          </span>
 
-            {{ transaction.type === 'INCOME' ? '+' : '-' }}
-            {{ transaction.amount | currency:'EUR':'symbol':'1.2-2' }}
+        </button>
 
-          </strong>
+        <!-- CONTENUTO ANNO -->
+        <div
+          class="year-content"
+          *ngIf="isYearExpanded(yearGroup.year)">
 
-          <button
-            type="button"
-            (click)="deleteTransaction(transaction.id)">
-            Elimina
-          </button>
+          <!-- CICLO MESI -->
+          <div
+            class="transaction-month"
+            *ngFor="let monthGroup of yearGroup.months">
+
+            <!-- INTESTAZIONE MESE -->
+            <button
+              type="button"
+              class="month-header"
+              (click)="toggleMonth(yearGroup.year, monthGroup.month)"
+              [attr.aria-expanded]="isMonthExpanded(yearGroup.year, monthGroup.month)">
+
+              <span class="month-title">
+                {{ getMonthName(monthGroup.month) }}
+              </span>
+
+              <span class="month-totals">
+
+                <span class="income">
+                  +{{ monthGroup.totalIncome | currency:'EUR':'symbol':'1.2-2' }}
+                </span>
+
+                <span class="expense">
+                  -{{ monthGroup.totalExpense | currency:'EUR':'symbol':'1.2-2' }}
+                </span>
+
+              </span>
+
+              <span class="expand-icon">
+                {{ isMonthExpanded(yearGroup.year, monthGroup.month) ? '−' : '+' }}
+              </span>
+
+            </button>
+
+            <!-- TRANSAZIONI DEL MESE -->
+            <div
+              class="month-content"
+              *ngIf="isMonthExpanded(yearGroup.year, monthGroup.month)">
+
+              <div
+                class="transaction-item"
+                *ngFor="let transaction of monthGroup.transactions">
+
+                <div class="transaction-info">
+
+                  <h3>
+                    {{ transaction.description }}
+                  </h3>
+
+                  <p>
+                    {{ transaction.category }}
+                    ·
+                    {{ transaction.date | date:'dd/MM/yyyy' }}
+                  </p>
+
+                  <p *ngIf="transaction.notes">
+                    {{ transaction.notes }}
+                  </p>
+
+                </div>
+
+                <div class="transaction-actions">
+
+                  <strong
+                    [class.income]="transaction.type === 'INCOME'"
+                    [class.expense]="transaction.type === 'EXPENSE'">
+
+                    {{ transaction.type === 'INCOME' ? '+' : '-' }}
+                    {{ transaction.amount | currency:'EUR':'symbol':'1.2-2' }}
+
+                  </strong>
+
+                  <button
+                    type="button"
+                    (click)="deleteTransaction(transaction.id)">
+                    Elimina
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
 
         </div>
 

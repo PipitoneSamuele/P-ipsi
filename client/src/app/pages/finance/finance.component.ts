@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Transaction } from '../../models/transaction';
 import { TransactionService } from '../../services/transaction.service';
-import { Wealth } from '../../models/wealth';
+import { MonthGroup, Wealth, YearGroup } from '../../models/wealth';
 import { WealthService } from '../../services/wealth.service';
 
 @Component({
@@ -182,6 +182,123 @@ export class FinanceComponent {
     }
 
     return current.amount - previous.amount;
+  }
+
+  expandedYears = new Set<number>([
+    new Date().getFullYear()
+  ]);
+
+  expandedMonths = new Set<string>();
+
+  get groupedTransactions(): YearGroup[] {
+    const years = new Map<number, Map<number, Transaction[]>>();
+
+    for (const transaction of this.transactions) {
+      // La data del campo input date è nel formato yyyy-MM-dd
+      const dateParts = transaction.date.substring(0, 10).split('-');
+
+      const year = Number(dateParts[0]);
+      const month = Number(dateParts[1]);
+
+      if (!year || !month) {
+        continue;
+      }
+
+      if (!years.has(year)) {
+        years.set(year, new Map<number, Transaction[]>());
+      }
+
+      const months = years.get(year)!;
+
+      if (!months.has(month)) {
+        months.set(month, []);
+      }
+
+      months.get(month)!.push(transaction);
+    }
+
+    return Array.from(years.entries())
+      .map(([year, months]) => {
+        const monthGroups: MonthGroup[] = Array.from(months.entries())
+          .map(([month, transactions]) => {
+            transactions.sort((a, b) =>
+              b.date.localeCompare(a.date)
+            );
+
+            return {
+              month,
+              totalIncome: transactions
+                .filter(t => t.type === 'INCOME')
+                .reduce((sum, t) => sum + t.amount, 0),
+
+              totalExpense: transactions
+                .filter(t => t.type === 'EXPENSE')
+                .reduce((sum, t) => sum + t.amount, 0),
+
+              transactions
+            };
+          })
+          .sort((a, b) => b.month - a.month);
+
+        return {
+          year,
+          totalIncome: monthGroups.reduce(
+            (sum, month) => sum + month.totalIncome,
+            0
+          ),
+          totalExpense: monthGroups.reduce(
+            (sum, month) => sum + month.totalExpense,
+            0
+          ),
+          months: monthGroups
+        };
+      })
+      .sort((a, b) => b.year - a.year);
+  }
+
+  toggleYear(year: number): void {
+    if (this.expandedYears.has(year)) {
+      this.expandedYears.delete(year);
+    } else {
+      this.expandedYears.add(year);
+    }
+  }
+
+  toggleMonth(year: number, month: number): void {
+    const key = `${year}-${month}`;
+
+    if (this.expandedMonths.has(key)) {
+      this.expandedMonths.delete(key);
+    } else {
+      this.expandedMonths.add(key);
+    }
+  }
+
+  isYearExpanded(year: number): boolean {
+    return this.expandedYears.has(year);
+  }
+
+  isMonthExpanded(year: number, month: number): boolean {
+    return this.expandedMonths.has(`${year}-${month}`);
+  }
+
+  getMonthName(month: number): string {
+    const names = [
+      'Gennaio',
+      'Febbraio',
+      'Marzo',
+      'Aprile',
+      'Maggio',
+      'Giugno',
+      'Luglio',
+      'Agosto',
+      'Settembre',
+      'Ottobre',
+      'Novembre',
+      'Dicembre'
+    ];
+
+    return names[month - 1];
   }
 
 }
