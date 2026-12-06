@@ -14,7 +14,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 - General:
   - Build various proxies and envs to create 2 environment, like local and dev
   - Clean up code, especially FE code
-  - Remove .idea from repo
 - Homepage:
   - Migliora la homepage
 - Film:
