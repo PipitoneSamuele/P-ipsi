@@ -1,0 +1,204 @@
+
+.pokemon-page
+  padding: 32px
+  display: flex
+  flex-direction: column
+  gap: 36px
+  color: #222
+
+.page-header
+  h1
+    margin: 10px 0
+    font-size: 2.5rem
+    font-weight: 800
+
+  p
+    margin: 0
+    color: #777
+    font-size: 1rem
+
+.eyebrow
+  color: #7c3aed
+  font-size: 0.75rem
+  font-weight: 700
+  letter-spacing: 2px
+
+.pokemon-stats
+  display: grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+  gap: 18px
+
+.stat-card
+  padding: 22px
+  border: 1px solid #eee
+  border-radius: 16px
+  background: #fff
+
+  .stat-label
+    display: block
+    color: #888
+    font-size: 0.7rem
+    font-weight: 700
+    letter-spacing: 1px
+
+  strong
+    display: block
+    margin-top: 12px
+    color: #222
+    font-size: 2rem
+    font-weight: 800
+
+.collections-section
+  display: flex
+  flex-direction: column
+  gap: 22px
+
+.section-header
+  display: flex
+  justify-content: space-between
+  align-items: center
+
+  h2
+    margin: 8px 0 0
+    font-size: 1.6rem
+    font-weight: 800
+
+.add-button
+  display: flex
+  align-items: center
+  gap: 9px
+  padding: 11px 17px
+  border: none
+  border-radius: 10px
+  background: #7c3aed
+  color: white
+  font-size: 0.85rem
+  font-weight: 700
+  cursor: pointer
+  transition: background 0.2s ease
+
+  &:hover
+    background: #6d28d9
+
+  span
+    font-size: 1.2rem
+
+.collections-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 22px
+
+.collection-card
+  display: flex
+  flex-direction: column
+  overflow: hidden
+  border: 1px solid #eee
+  border-radius: 18px
+  background: white
+  color: #222
+  text-decoration: none
+  transition: transform 0.2s ease, box-shadow 0.2s ease
+
+  &:hover
+    transform: translateY(-4px)
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09)
+
+    .collection-arrow
+      transform: translate(3px, -3px)
+
+.collection-image
+  height: 170px
+  overflow: hidden
+  background: #f3f0fa
+
+  img
+    width: 100%
+    height: 100%
+    object-fit: cover
+
+.collection-content
+  display: flex
+  flex-direction: column
+  flex: 1
+  padding: 20px
+
+.collection-info
+  min-height: 75px
+
+  h3
+    margin: 0 0 8px
+    font-size: 1.15rem
+    font-weight: 800
+
+  p
+    margin: 0
+    color: #777
+    font-size: 0.85rem
+    line-height: 1.5
+
+.collection-progress
+  margin-top: 18px
+
+.progress-label
+  display: flex
+  justify-content: space-between
+  margin-bottom: 9px
+  font-size: 0.8rem
+
+  span
+    color: #777
+
+  strong
+    color: #7c3aed
+
+.progress-track
+  height: 7px
+  overflow: hidden
+  border-radius: 10px
+  background: #eee
+
+.progress-fill
+  height: 100%
+  border-radius: 10px
+  background: linear-gradient(90deg, #a78bfa, #7c3aed)
+
+.collection-footer
+  display: flex
+  justify-content: space-between
+  align-items: center
+  margin-top: 20px
+  padding-top: 15px
+  border-top: 1px solid #eee
+  color: #888
+  font-size: 0.8rem
+
+.collection-arrow
+  color: #7c3aed
+  font-size: 1.2rem
+  transition: transform 0.2s ease
+
+@media (max-width: 1000px)
+  .collections-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media (max-width: 700px)
+  .pokemon-page
+    padding: 20px
+
+  .pokemon-stats
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+  .collections-grid
+    grid-template-columns: 1fr
+
+  .section-header
+    align-items: flex-start
+    flex-direction: column
+    gap: 16px
+
+@media (max-width: 400px)
+  .pokemon-stats
+    grid-template-columns: 1fr
+
+  .page-header h1
+    font-size: 2rem

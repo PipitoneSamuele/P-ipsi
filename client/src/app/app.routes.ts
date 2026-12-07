@@ -4,6 +4,7 @@ import { FilmDetailComponent } from './pages/film-detail/film-detail.component';
 import { HomeComponent } from './pages/home/home.component';
 import { FinanceComponent } from './pages/finance/finance.component';
 import { CollectionsComponent } from './pages/collections/collections/collections.component';
+import { PokemonComponent } from './pages/collections/pokemon/pokemon.component';
 
 export const routes: Routes = [
     {
@@ -24,7 +25,16 @@ export const routes: Routes = [
     },
     {
         path: 'collections',
-        component: CollectionsComponent
+        children: [
+            {
+                path: '',
+                component: CollectionsComponent
+            },
+            {
+                path: 'pokemon',
+                component: PokemonComponent
+            },
+        ]   
     },
     {
         path: '**',

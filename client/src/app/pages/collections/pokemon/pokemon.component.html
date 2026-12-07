@@ -1,0 +1,121 @@
+
+<div class="pokemon-page">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">MY HOBBIES / COLLECTIONS</span>
+      <h1>Pokémon</h1>
+      <p>
+        Gestisci le tue carte e tieni traccia
+        di tutto quello che ti manca.
+      </p>
+    </div>
+  </header>
+
+  <!-- STATISTICS -->
+
+  <section class="pokemon-stats">
+
+    <div class="stat-card">
+      <span class="stat-label">COLLEZIONI</span>
+      <strong>{{ collections.length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">CARTE TOTALI</span>
+      <strong>{{ totalCards }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">CARTE POSSEDUTE</span>
+      <strong>{{ ownedCards }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">CARTE MANCANTI</span>
+      <strong>{{ missingCards }}</strong>
+    </div>
+
+  </section>
+
+  <!-- COLLECTIONS -->
+
+  <section class="collections-section">
+
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">YOUR LIBRARY</span>
+        <h2>Le mie collezioni</h2>
+      </div>
+
+      <button class="add-button" type="button">
+        <span>+</span>
+        Nuova collezione
+      </button>
+    </div>
+
+    <div class="collections-grid">
+
+      @for (collection of collections; track collection.id) {
+
+        <a
+          class="collection-card"
+          [routerLink]="['/collections/pokemon', collection.id]"
+        >
+
+          <div class="collection-image">
+            <img
+              [src]="collection.image"
+              [alt]="collection.name"
+            >
+          </div>
+
+          <div class="collection-content">
+
+            <div class="collection-info">
+              <h3>{{ collection.name }}</h3>
+              <p>{{ collection.description }}</p>
+            </div>
+
+            <div class="collection-progress">
+
+              <div class="progress-label">
+                <span>
+                  {{ collection.ownedCards }} /
+                  {{ collection.totalCards }} carte
+                </span>
+
+                <strong>
+                  {{ getCollectionPercentage(collection) }}%
+                </strong>
+              </div>
+
+              <div class="progress-track">
+                <div
+                  class="progress-fill"
+                  [style.width.%]="getCollectionPercentage(collection)"
+                ></div>
+              </div>
+
+            </div>
+
+            <div class="collection-footer">
+              <span>
+                {{ collection.totalCards - collection.ownedCards }}
+                carte mancanti
+              </span>
+
+              <span class="collection-arrow">↗</span>
+            </div>
+
+          </div>
+
+        </a>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>
