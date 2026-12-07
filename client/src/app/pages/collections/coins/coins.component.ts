@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 
 type CoinType = 'ordinary' | 'commemorative';
@@ -25,7 +26,8 @@ interface Coin {
   styleUrl: './coins.component.sass'
 })
 export class CoinsComponent {
-selectedType: TypeFilter = 'all';
+
+  selectedType: TypeFilter = 'all';
   selectedStatus: StatusFilter = 'all';
   selectedCountry = 'Tutti';
 
@@ -185,6 +187,34 @@ selectedType: TypeFilter = 'all';
       symbol: '2€'
     }
   ];
+
+  getOrdinaryCoins(): Coin[] {
+    return this.coins.filter(coin => coin.type === 'ordinary');
+  }
+
+  getCommemorativeCoins(): Coin[] {
+    return this.coins.filter(coin => coin.type === 'commemorative');
+  }
+
+  getOwnedCoinsByType(type: CoinType): number {
+    return this.coins.filter(
+      coin => coin.type === type && coin.status === 'possessed'
+    ).length;
+  }
+
+  getMissingCoinsByType(type: CoinType): number {
+    return this.coins.filter(
+      coin => coin.type === type && coin.status === 'missing'
+    ).length;
+  }
+
+  getCompletionByType(type: CoinType): number {
+    const total = this.coins.filter(coin => coin.type === type).length;
+
+    if (!total) return 0;
+
+    return Math.round((this.getOwnedCoinsByType(type) / total) * 100);
+  }
 
   get totalCoins(): number {
     return this.coins.length;

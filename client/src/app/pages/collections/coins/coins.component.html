@@ -1,7 +1,6 @@
 
 <div class="coins-page">
 
-  <!-- Header -->
   <header class="page-header">
     <div>
       <span class="eyebrow">MY HOBBIES / COLLECTIONS</span>
@@ -11,72 +10,114 @@
         e commemorative dei Paesi dell'Eurozona.
       </p>
     </div>
-
-    <div class="header-icon">🪙</div>
   </header>
 
-  <!-- Statistics -->
-  <section class="stats-grid">
+  <!-- Dashboard separata per tipologia -->
+  <section class="collection-overview">
 
-    <article class="stat-card">
-      <div class="stat-icon purple">🪙</div>
-      <div>
-        <span class="stat-label">Monete totali</span>
-        <strong>{{ totalCoins }}</strong>
+    <!-- Monete ordinarie -->
+    <article class="overview-card">
+
+      <div class="overview-header">
+        <div>
+          <h2>Monete ordinarie</h2>
+          <p>Gli otto tagli in euro</p>
+        </div>
+
+        <div class="overview-icon ordinary-icon">🪙</div>
       </div>
+
+      <div class="overview-main">
+        <strong class="overview-percentage">
+          {{ getCompletionByType('ordinary') }}%
+        </strong>
+        <span>completamento</span>
+      </div>
+
+      <div class="overview-progress">
+        <div
+          class="overview-progress-fill"
+          [style.width.%]="getCompletionByType('ordinary')">
+        </div>
+      </div>
+
+      <div class="overview-stats">
+        <div>
+          <span>Totali</span>
+          <strong>{{ getOrdinaryCoins().length }}</strong>
+        </div>
+
+        <div>
+          <span>Possedute</span>
+          <strong class="positive">
+            {{ getOwnedCoinsByType('ordinary') }}
+          </strong>
+        </div>
+
+        <div>
+          <span>Mancanti</span>
+          <strong class="negative">
+            {{ getMissingCoinsByType('ordinary') }}
+          </strong>
+        </div>
+      </div>
+
     </article>
 
-    <article class="stat-card">
-      <div class="stat-icon green">✓</div>
-      <div>
-        <span class="stat-label">Possedute</span>
-        <strong>{{ ownedCoins }}</strong>
+    <!-- Monete commemorative -->
+    <article class="overview-card">
+
+      <div class="overview-header">
+        <div>
+          <h2>Monete commemorative</h2>
+          <p>Le emissioni speciali da 2 euro</p>
+        </div>
+
+        <div class="overview-icon commemorative-icon">🏅</div>
       </div>
+
+      <div class="overview-main">
+        <strong class="overview-percentage">
+          {{ getCompletionByType('commemorative') }}%
+        </strong>
+        <span>completamento</span>
+      </div>
+
+      <div class="overview-progress">
+        <div
+          class="overview-progress-fill"
+          [style.width.%]="getCompletionByType('commemorative')">
+        </div>
+      </div>
+
+      <div class="overview-stats">
+        <div>
+          <span>Totali</span>
+          <strong>{{ getCommemorativeCoins().length }}</strong>
+        </div>
+
+        <div>
+          <span>Possedute</span>
+          <strong class="positive">
+            {{ getOwnedCoinsByType('commemorative') }}
+          </strong>
+        </div>
+
+        <div>
+          <span>Mancanti</span>
+          <strong class="negative">
+            {{ getMissingCoinsByType('commemorative') }}
+          </strong>
+        </div>
+      </div>
+
     </article>
 
-    <article class="stat-card">
-      <div class="stat-icon orange">＋</div>
-      <div>
-        <span class="stat-label">Mancanti</span>
-        <strong>{{ missingCoins }}</strong>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <div class="stat-icon blue">%</div>
-      <div>
-        <span class="stat-label">Completamento</span>
-        <strong>{{ completionPercentage }}%</strong>
-      </div>
-    </article>
-
-  </section>
-
-  <!-- Progress -->
-  <section class="progress-card">
-    <div class="progress-info">
-      <div>
-        <h2>La mia collezione</h2>
-        <p>Monete raccolte rispetto a quelle catalogate</p>
-      </div>
-
-      <strong>{{ ownedCoins }} / {{ totalCoins }}</strong>
-    </div>
-
-    <div class="progress-track">
-      <div
-        class="progress-fill"
-        [style.width.%]="completionPercentage">
-      </div>
-    </div>
-
-    <span class="progress-caption">
-      Hai completato il {{ completionPercentage }}% della collezione
-    </span>
   </section>
 
   <!-- Categories -->
   <section class="categories-section">
+
     <div class="section-heading">
       <h2>Le mie monete</h2>
       <p>Seleziona una categoria per esplorare la raccolta</p>
@@ -85,6 +126,7 @@
     <div class="category-cards">
 
       <button
+        type="button"
         class="category-card"
         [class.selected]="selectedType === 'all'"
         (click)="selectType('all')">
@@ -102,6 +144,7 @@
       </button>
 
       <button
+        type="button"
         class="category-card"
         [class.selected]="selectedType === 'ordinary'"
         (click)="selectType('ordinary')">
@@ -119,6 +162,7 @@
       </button>
 
       <button
+        type="button"
         class="category-card"
         [class.selected]="selectedType === 'commemorative'"
         (click)="selectType('commemorative')">
@@ -152,13 +196,13 @@
       </span>
     </div>
 
-    <!-- Country filters -->
     <div class="filter-group">
       <span class="filter-label">Paese</span>
 
       <div class="filter-list">
         @for (country of countries; track country) {
           <button
+            type="button"
             class="filter-button"
             [class.active]="selectedCountry === country"
             (click)="selectCountry(country)">
@@ -168,28 +212,29 @@
       </div>
     </div>
 
-    <!-- Status filters -->
     <div class="status-filters">
       <button
+        type="button"
         [class.active]="selectedStatus === 'all'"
         (click)="selectStatus('all')">
         Tutte
       </button>
 
       <button
+        type="button"
         [class.active]="selectedStatus === 'possessed'"
         (click)="selectStatus('possessed')">
         Possedute
       </button>
 
       <button
+        type="button"
         [class.active]="selectedStatus === 'missing'"
         (click)="selectStatus('missing')">
         Mancanti
       </button>
     </div>
 
-    <!-- Coins grid -->
     <div class="coins-grid">
 
       @for (coin of filteredCoins; track coin.id) {
@@ -237,6 +282,7 @@
             </div>
 
             <button
+              type="button"
               class="toggle-button"
               (click)="toggleStatus(coin)">
 
