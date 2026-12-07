@@ -2,7 +2,21 @@ export interface PokemonCollection {
   id: number;
   name: string;
   description: string;
-  totalCards: number;
-  ownedCards: number;
   image: string;
+  ownedCards: number;
+  totalCards: number;
+  spentAmount: number;
+  currentValue: number;
+  cards: PokemonCard[];
+}
+
+export interface PokemonCard {
+  id: number;
+  name: string;
+  number: string;
+  set: string;
+  image: string;
+  owned: boolean;
+  price: number;
+  value: number;
 }

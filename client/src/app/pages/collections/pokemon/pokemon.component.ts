@@ -1,73 +1,172 @@
+
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { PokemonCollection } from '../../../models/pokemon';
+import { CurrencyPipe } from '@angular/common';
+import { PokemonCard, PokemonCollection } from '../../../models/pokemon';
 
 @Component({
   selector: 'app-pokemon',
   standalone: true,
-  imports: [RouterLink],
+  imports: [CurrencyPipe],
   templateUrl: './pokemon.component.html',
   styleUrl: './pokemon.component.sass'
 })
 export class PokemonComponent {
 
+  selectedCollection: PokemonCollection | null = null;
+
   collections: PokemonCollection[] = [
-      {
-        id: 1,
-        name: 'Pokémon 151',
-        description: 'Una raccolta dei Pokémon della prima generazione.',
-        totalCards: 50,
-        ownedCards: 32,
-        image: 'assets/images/pokemon/151.jpg'
-      },
-      {
-        id: 2,
-        name: 'Carte di Charizard',
-        description: 'Tutte le carte dedicate a Charizard.',
-        totalCards: 15,
-        ownedCards: 8,
-        image: 'assets/images/pokemon/charizard.jpg'
-      },
-      {
-        id: 3,
-        name: 'Carte preferite',
-        description: 'Le carte che voglio assolutamente avere.',
-        totalCards: 30,
-        ownedCards: 24,
-        image: 'assets/images/pokemon/favorites.jpg'
-      }
-    ];
+    {
+      id: 1,
+      name: 'Scarlatto e Violetto',
+      description: 'La mia collezione principale',
+      image: 'https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=600',
+      ownedCards: 45,
+      totalCards: 198,
+      spentAmount: 320,
+      currentValue: 410,
+      cards: [
+        {
+          id: 1,
+          name: 'Pikachu',
+          number: '025',
+          set: 'Scarlatto e Violetto',
+          image: 'https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?w=400',
+          owned: true,
+          price: 5,
+          value: 8
+        },
+        {
+          id: 2,
+          name: 'Charizard',
+          number: '006',
+          set: 'Scarlatto e Violetto',
+          image: 'https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?w=400',
+          owned: false,
+          price: 0,
+          value: 25
+        },
+        {
+          id: 3,
+          name: 'Mewtwo',
+          number: '150',
+          set: 'Scarlatto e Violetto',
+          image: 'https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?w=400',
+          owned: true,
+          price: 12,
+          value: 15
+        }
+      ]
+    },
+    {
+      id: 2,
+      name: 'Pokémon 151',
+      description: 'I primi 151 Pokémon',
+      image: 'https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=600',
+      ownedCards: 80,
+      totalCards: 207,
+      spentAmount: 250,
+      currentValue: 290,
+      cards: [
+        {
+          id: 4,
+          name: 'Bulbasaur',
+          number: '001',
+          set: 'Pokémon 151',
+          image: 'https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?w=400',
+          owned: true,
+          price: 4,
+          value: 5
+        },
+        {
+          id: 5,
+          name: 'Squirtle',
+          number: '007',
+          set: 'Pokémon 151',
+          image: 'https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?w=400',
+          owned: false,
+          price: 0,
+          value: 6
+        }
+      ]
+    },
+    {
+      id: 3,
+      name: 'Spada e Scudo',
+      description: 'Le espansioni della serie',
+      image: 'https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=600',
+      ownedCards: 120,
+      totalCards: 300,
+      spentAmount: 180,
+      currentValue: 210,
+      cards: [
+        {
+          id: 6,
+          name: 'Eevee',
+          number: '133',
+          set: 'Spada e Scudo',
+          image: 'https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?w=400',
+          owned: true,
+          price: 3,
+          value: 4
+        }
+      ]
+    }
+  ];
 
-    get totalCards(): number {
-      return this.collections.reduce(
-        (total, collection) => total + collection.totalCards,
-        0
-      );
+  get totalSpent(): number {
+    return this.collections.reduce(
+      (total, collection) => total + collection.spentAmount,
+      0
+    );
+  }
+
+  get totalValue(): number {
+    return this.collections.reduce(
+      (total, collection) => total + collection.currentValue,
+      0
+    );
+  }
+
+  get totalDifference(): number {
+    return this.totalValue - this.totalSpent;
+  }
+
+  getCollectionPercentage(collection: PokemonCollection): number {
+    if (!collection.totalCards) return 0;
+
+    return Math.round(
+      (collection.ownedCards / collection.totalCards) * 100
+    );
+  }
+
+  openCollection(collection: PokemonCollection): void {
+    if (this.selectedCollection?.id === collection.id) {
+      this.selectedCollection = null;
+      return;
     }
 
-    get ownedCards(): number {
-      return this.collections.reduce(
-        (total, collection) => total + collection.ownedCards,
-        0
-      );
-    }
+    this.selectedCollection = collection;
+  }
 
-    get missingCards(): number {
-      return this.totalCards - this.ownedCards;
-    }
+  closeCollection(): void {
+    this.selectedCollection = null;
+  }
 
-    get completionPercentage(): number {
-      return this.totalCards
-        ? Math.round((this.ownedCards / this.totalCards) * 100)
-        : 0;
-    }
+  get ownedCards(): PokemonCard[] {
+    return this.selectedCollection?.cards.filter(card => card.owned) ?? [];
+  }
 
-    getCollectionPercentage(collection: PokemonCollection): number {
-      return collection.totalCards
-        ? Math.round(
-            (collection.ownedCards / collection.totalCards) * 100
-          )
-        : 0;
-    }
-    
+  get missingCards(): PokemonCard[] {
+    return this.selectedCollection?.cards.filter(card => !card.owned) ?? [];
+  }
+
+  toggleCard(card: PokemonCard): void {
+    if (!this.selectedCollection) return;
+
+    card.owned = !card.owned;
+
+    // Aggiorna il totale senza sostituirlo con il numero
+    // delle sole carte dimostrative presenti nel mock.
+    this.selectedCollection.ownedCards += card.owned ? 1 : -1;
+  }
 }
