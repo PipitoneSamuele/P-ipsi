@@ -31,7 +31,14 @@ services:
       SPRING_MONGODB_URI: mongodb://mongodb:27017/finance_db
     depends_on:
       - mongodb
-  
+
+  collection-service:
+    build: ./collection-service
+    container_name: pipsi-collection-service
+    restart: unless-stopped
+    ports:
+      - "8089:8089"
+
   client:
     build: ./client
     container_name: pipsi-client
@@ -44,6 +51,7 @@ services:
     depends_on:
       - film-service
       - finance-service
+      - collection-service
 
 volumes:
   mongodb_data:
