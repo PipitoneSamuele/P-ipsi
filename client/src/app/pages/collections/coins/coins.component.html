@@ -1,0 +1,264 @@
+
+<div class="coins-page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">MY HOBBIES / COLLECTIONS</span>
+      <h1>Monete Euro</h1>
+      <p>
+        La mia collezione numismatica: monete ordinarie
+        e commemorative dei Paesi dell'Eurozona.
+      </p>
+    </div>
+
+    <div class="header-icon">🪙</div>
+  </header>
+
+  <!-- Statistics -->
+  <section class="stats-grid">
+
+    <article class="stat-card">
+      <div class="stat-icon purple">🪙</div>
+      <div>
+        <span class="stat-label">Monete totali</span>
+        <strong>{{ totalCoins }}</strong>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon green">✓</div>
+      <div>
+        <span class="stat-label">Possedute</span>
+        <strong>{{ ownedCoins }}</strong>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon orange">＋</div>
+      <div>
+        <span class="stat-label">Mancanti</span>
+        <strong>{{ missingCoins }}</strong>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon blue">%</div>
+      <div>
+        <span class="stat-label">Completamento</span>
+        <strong>{{ completionPercentage }}%</strong>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Progress -->
+  <section class="progress-card">
+    <div class="progress-info">
+      <div>
+        <h2>La mia collezione</h2>
+        <p>Monete raccolte rispetto a quelle catalogate</p>
+      </div>
+
+      <strong>{{ ownedCoins }} / {{ totalCoins }}</strong>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="completionPercentage">
+      </div>
+    </div>
+
+    <span class="progress-caption">
+      Hai completato il {{ completionPercentage }}% della collezione
+    </span>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories-section">
+    <div class="section-heading">
+      <h2>Le mie monete</h2>
+      <p>Seleziona una categoria per esplorare la raccolta</p>
+    </div>
+
+    <div class="category-cards">
+
+      <button
+        class="category-card"
+        [class.selected]="selectedType === 'all'"
+        (click)="selectType('all')">
+
+        <div class="category-visual all-coins">
+          <span>€</span>
+          <span>2€</span>
+          <span>50</span>
+        </div>
+
+        <div>
+          <h3>Tutte le monete</h3>
+          <p>Ordinarie e commemorative</p>
+        </div>
+      </button>
+
+      <button
+        class="category-card"
+        [class.selected]="selectedType === 'ordinary'"
+        (click)="selectType('ordinary')">
+
+        <div class="category-visual ordinary-coins">
+          <span>1c</span>
+          <span>20c</span>
+          <span>1€</span>
+        </div>
+
+        <div>
+          <h3>Ordinarie</h3>
+          <p>Gli otto tagli in euro</p>
+        </div>
+      </button>
+
+      <button
+        class="category-card"
+        [class.selected]="selectedType === 'commemorative'"
+        (click)="selectType('commemorative')">
+
+        <div class="category-visual commemorative-coins">
+          <span>2€</span>
+          <span>2€</span>
+          <span>2€</span>
+        </div>
+
+        <div>
+          <h3>Commemorative</h3>
+          <p>Le emissioni da 2 euro</p>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- Coin catalogue -->
+  <section class="coins-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Catalogo monete</h2>
+        <p>Filtra le monete per tipologia, Paese e possesso</p>
+      </div>
+
+      <span class="results-count">
+        {{ filteredCoins.length }} monete
+      </span>
+    </div>
+
+    <!-- Country filters -->
+    <div class="filter-group">
+      <span class="filter-label">Paese</span>
+
+      <div class="filter-list">
+        @for (country of countries; track country) {
+          <button
+            class="filter-button"
+            [class.active]="selectedCountry === country"
+            (click)="selectCountry(country)">
+            {{ country }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Status filters -->
+    <div class="status-filters">
+      <button
+        [class.active]="selectedStatus === 'all'"
+        (click)="selectStatus('all')">
+        Tutte
+      </button>
+
+      <button
+        [class.active]="selectedStatus === 'possessed'"
+        (click)="selectStatus('possessed')">
+        Possedute
+      </button>
+
+      <button
+        [class.active]="selectedStatus === 'missing'"
+        (click)="selectStatus('missing')">
+        Mancanti
+      </button>
+    </div>
+
+    <!-- Coins grid -->
+    <div class="coins-grid">
+
+      @for (coin of filteredCoins; track coin.id) {
+        <article class="coin-card">
+
+          <div class="coin-visual">
+            <div
+              class="coin"
+              [class.copper]="coin.value.includes('cent') && !coin.value.includes('10') && !coin.value.includes('20') && !coin.value.includes('50')"
+              [class.gold]="coin.value.includes('cent') && (coin.value.includes('10') || coin.value.includes('20') || coin.value.includes('50'))"
+              [class.bimetallic]="coin.value.includes('euro')">
+
+              <div class="coin-inner">
+                <span class="coin-symbol">{{ coin.symbol }}</span>
+                <span class="coin-euro">
+                  {{ coin.value.includes('euro') ? 'EURO' : 'CENT' }}
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="coin-info">
+
+            <div class="coin-topline">
+              <span class="coin-type">
+                {{ coin.type === 'ordinary' ? 'Ordinaria' : 'Commemorativa' }}
+              </span>
+
+              <span class="coin-year">{{ coin.year }}</span>
+            </div>
+
+            <h3>{{ coin.country }}</h3>
+            <p class="coin-theme">{{ coin.theme }}</p>
+
+            <div class="coin-footer">
+              <strong class="coin-value">{{ coin.value }}</strong>
+
+              <span
+                class="coin-status"
+                [class.owned]="coin.status === 'possessed'"
+                [class.missing]="coin.status === 'missing'">
+                {{ coin.status === 'possessed' ? 'Posseduta' : 'Mancante' }}
+              </span>
+            </div>
+
+            <button
+              class="toggle-button"
+              (click)="toggleStatus(coin)">
+
+              {{ coin.status === 'possessed'
+                ? 'Segna come mancante'
+                : 'Segna come posseduta' }}
+
+            </button>
+
+          </div>
+
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <span>🪙</span>
+          <h3>Nessuna moneta trovata</h3>
+          <p>Prova a modificare i filtri selezionati.</p>
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+</div>
