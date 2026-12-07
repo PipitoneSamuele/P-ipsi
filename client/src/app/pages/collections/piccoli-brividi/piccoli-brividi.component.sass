@@ -1,0 +1,387 @@
+
+.books-page
+  padding: 32px
+  display: flex
+  flex-direction: column
+  gap: 32px
+  color: #222
+
+.page-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 24px
+
+  .eyebrow
+    color: #7c3aed
+    font-size: 0.75rem
+    font-weight: 800
+    letter-spacing: 1.5px
+
+  h1
+    margin: 10px 0
+    font-size: 2.5rem
+    font-weight: 800
+
+  p
+    margin: 0
+    color: #777
+    font-size: 1rem
+
+.header-icon
+  width: 90px
+  height: 90px
+  display: flex
+  align-items: center
+  justify-content: center
+  border-radius: 24px
+  background: #f3eaff
+  font-size: 2.8rem
+
+.stats-grid
+  display: grid
+  grid-template-columns: repeat(4, 1fr)
+  gap: 18px
+
+.stat-card
+  display: flex
+  align-items: center
+  gap: 16px
+  padding: 22px
+  background: #fff
+  border: 1px solid #eee
+  border-radius: 16px
+
+  strong
+    display: block
+    margin-top: 5px
+    font-size: 1.7rem
+    font-weight: 800
+
+.stat-label
+  color: #888
+  font-size: 0.85rem
+
+.stat-icon
+  width: 46px
+  height: 46px
+  display: flex
+  align-items: center
+  justify-content: center
+  border-radius: 13px
+  font-size: 1.3rem
+  font-weight: 800
+
+  &.purple
+    color: #7c3aed
+    background: #f3eaff
+
+  &.green
+    color: #16a34a
+    background: #e9f9ef
+
+  &.orange
+    color: #ea8a20
+    background: #fff3e4
+
+  &.blue
+    color: #3986d7
+    background: #eaf3ff
+
+.progress-card
+  padding: 26px
+  background: linear-gradient(120deg, #faf7ff, #fff)
+  border: 1px solid #eee
+  border-radius: 18px
+
+.progress-info
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+  margin-bottom: 20px
+
+  h2
+    margin: 0 0 6px
+    font-size: 1.2rem
+
+  p
+    margin: 0
+    color: #888
+    font-size: 0.9rem
+
+  strong
+    color: #7c3aed
+    font-size: 1.2rem
+
+.progress-track
+  height: 10px
+  overflow: hidden
+  background: #eee
+  border-radius: 20px
+
+.progress-fill
+  height: 100%
+  background: #7c3aed
+  border-radius: 20px
+  transition: width 0.3s ease
+
+.progress-caption
+  display: block
+  margin-top: 12px
+  color: #888
+  font-size: 0.8rem
+
+.books-section
+  display: flex
+  flex-direction: column
+  gap: 22px
+
+.section-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+
+  h2
+    margin: 0 0 6px
+    font-size: 1.5rem
+    font-weight: 800
+
+  p
+    margin: 0
+    color: #888
+    font-size: 0.9rem
+
+.results-count
+  padding: 7px 13px
+  color: #7c3aed
+  background: #f3eaff
+  border-radius: 20px
+  font-size: 0.8rem
+  font-weight: 700
+
+.filters
+  display: flex
+  flex-direction: column
+  gap: 12px
+
+.filter-label
+  color: #777
+  font-size: 0.85rem
+  font-weight: 700
+
+.filter-list
+  display: flex
+  flex-wrap: wrap
+  gap: 9px
+
+.filter-button,
+.status-filters button
+  padding: 9px 16px
+  color: #666
+  background: #fff
+  border: 1px solid #eee
+  border-radius: 22px
+  font-size: 0.85rem
+  cursor: pointer
+  transition: all 0.2s ease
+
+  &:hover
+    border-color: #7c3aed
+    color: #7c3aed
+
+  &.active
+    color: #fff
+    background: #7c3aed
+    border-color: #7c3aed
+
+.status-filters
+  display: flex
+  gap: 8px
+
+  button
+    padding: 8px 15px
+
+.books-grid
+  display: grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+  gap: 20px
+
+.book-card
+  overflow: hidden
+  background: #fff
+  border: 1px solid #eee
+  border-radius: 18px
+  transition: transform 0.2s ease, box-shadow 0.2s ease
+
+  &:hover
+    transform: translateY(-4px)
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08)
+
+.book-cover
+  position: relative
+  min-height: 230px
+  margin: 14px
+  padding: 17px
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: space-between
+  overflow: hidden
+  color: #fff
+  border-radius: 5px
+  box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.2)
+  text-align: center
+
+  &::before
+    content: ''
+    position: absolute
+    inset: 7px
+    border: 1px solid rgba(255, 255, 255, 0.35)
+    pointer-events: none
+
+.cover-series
+  font-size: 0.72rem
+  font-weight: 900
+  letter-spacing: 2px
+
+.cover-title
+  z-index: 1
+  max-width: 180px
+  font-size: 1.35rem
+  font-weight: 900
+  line-height: 1.15
+  text-transform: uppercase
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.35)
+
+.cover-number
+  font-size: 0.75rem
+  font-weight: 700
+
+.cover-decoration
+  position: absolute
+  right: 12px
+  bottom: 35px
+  opacity: 0.2
+  font-size: 3.5rem
+
+.book-info
+  padding: 4px 16px 16px
+
+.book-series
+  color: #7c3aed
+  font-size: 0.72rem
+  font-weight: 700
+
+  h3
+    margin: 8px 0 16px
+    font-size: 1rem
+    line-height: 1.4
+
+.book-info h3
+  min-height: 44px
+  margin: 8px 0 16px
+  font-size: 1rem
+  line-height: 1.4
+
+.book-footer
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 8px
+
+.book-status
+  padding: 6px 10px
+  border-radius: 20px
+  font-size: 0.72rem
+  font-weight: 700
+
+  &.owned
+    color: #16834a
+    background: #e9f9ef
+
+  &.missing
+    color: #d97706
+    background: #fff3e4
+
+.status-button
+  width: 32px
+  height: 32px
+  color: #7c3aed
+  background: #f3eaff
+  border: 0
+  border-radius: 50%
+  font-size: 1.1rem
+  font-weight: 700
+  cursor: pointer
+
+  &:hover
+    color: #fff
+    background: #7c3aed
+
+.empty-state
+  grid-column: 1 / -1
+  padding: 50px 20px
+  text-align: center
+  color: #888
+
+  span
+    font-size: 2.5rem
+
+  h3
+    color: #222
+
+@media (max-width: 1100px)
+  .books-grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+
+  .stats-grid
+    grid-template-columns: repeat(2, 1fr)
+
+@media (max-width: 700px)
+  .books-page
+    padding: 22px 16px
+
+  .page-header h1
+    font-size: 2rem
+
+  .header-icon
+    width: 65px
+    height: 65px
+    font-size: 2rem
+
+  .books-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 12px
+
+  .book-cover
+    min-height: 190px
+    margin: 10px
+    padding: 13px
+
+  .cover-title
+    font-size: 1.1rem
+
+  .book-info
+    padding: 4px 11px 12px
+
+@media (max-width: 420px)
+  .stats-grid
+    grid-template-columns: 1fr 1fr
+    gap: 10px
+
+  .stat-card
+    padding: 14px
+    gap: 10px
+
+  .stat-icon
+    width: 38px
+    height: 38px
+
+  .stat-card strong
+    font-size: 1.4rem
+
+  .section-header
+    align-items: flex-start
+    flex-direction: column

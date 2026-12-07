@@ -1,0 +1,195 @@
+
+<div class="books-page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">MY HOBBIES / COLLECTIONS</span>
+      <h1>Piccoli Brividi</h1>
+      <p>
+        La mia collezione di libri horror. Un viaggio tra mostri,
+        misteri e storie da brivido.
+      </p>
+    </div>
+
+    <div class="header-icon">
+      <span>👻</span>
+    </div>
+  </header>
+
+  <!-- Statistics -->
+  <section class="stats-grid">
+
+    <article class="stat-card">
+      <div class="stat-icon purple">📚</div>
+      <div>
+        <span class="stat-label">Libri totali</span>
+        <strong>{{ totalBooks }}</strong>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon green">✓</div>
+      <div>
+        <span class="stat-label">Posseduti</span>
+        <strong>{{ ownedBooks }}</strong>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon orange">＋</div>
+      <div>
+        <span class="stat-label">Da trovare</span>
+        <strong>{{ missingBooks }}</strong>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon blue">%</div>
+      <div>
+        <span class="stat-label">Completamento</span>
+        <strong>{{ completionPercentage }}%</strong>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Progress -->
+  <section class="progress-card">
+    <div class="progress-info">
+      <div>
+        <h2>La mia collezione</h2>
+        <p>Il tuo percorso per completare la raccolta</p>
+      </div>
+
+      <strong>{{ ownedBooks }} / {{ totalBooks }}</strong>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="completionPercentage">
+      </div>
+    </div>
+
+    <span class="progress-caption">
+      Hai completato il {{ completionPercentage }}% della collezione
+    </span>
+  </section>
+
+  <!-- Books section -->
+  <section class="books-section">
+
+    <div class="section-header">
+      <div>
+        <h2>I miei libri</h2>
+        <p>Esplora e tieni sotto controllo la tua raccolta</p>
+      </div>
+
+      <span class="results-count">
+        {{ filteredBooks.length }} libri
+      </span>
+    </div>
+
+    <!-- Series filters -->
+    <div class="filters">
+      <span class="filter-label">Serie</span>
+
+      <div class="filter-list">
+        @for (item of series; track item) {
+          <button
+            class="filter-button"
+            [class.active]="selectedSeries === item"
+            (click)="selectSeries(item)">
+            {{ item }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Status filters -->
+    <div class="status-filters">
+      <button
+        [class.active]="selectedStatus === 'all'"
+        (click)="selectStatus('all')">
+        Tutti
+      </button>
+
+      <button
+        [class.active]="selectedStatus === 'possessed'"
+        (click)="selectStatus('possessed')">
+        Posseduti
+      </button>
+
+      <button
+        [class.active]="selectedStatus === 'missing'"
+        (click)="selectStatus('missing')">
+        Mancanti
+      </button>
+    </div>
+
+    <!-- Books grid -->
+    <div class="books-grid">
+
+      @for (book of filteredBooks; track book.id) {
+        <article class="book-card">
+
+          <div
+            class="book-cover"
+            [style.background]="book.color">
+
+            <span class="cover-series">PICCOLI BRIVIDI</span>
+
+            <div class="cover-title">
+              {{ book.title }}
+            </div>
+
+            <span class="cover-number">
+              N. {{ book.number }}
+            </span>
+
+            <span class="cover-decoration">👻</span>
+          </div>
+
+          <div class="book-info">
+            <span class="book-series">{{ book.series }}</span>
+
+            <h3>{{ book.title }}</h3>
+
+            <div class="book-footer">
+              <span
+                class="book-status"
+                [class.owned]="book.status === 'possessed'"
+                [class.missing]="book.status === 'missing'">
+
+                {{ book.status === 'possessed' ? 'Posseduto' : 'Mancante' }}
+
+              </span>
+
+              <button
+                class="status-button"
+                [title]="book.status === 'possessed'
+                  ? 'Segna come mancante'
+                  : 'Segna come posseduto'"
+                (click)="toggleStatus(book)">
+
+                {{ book.status === 'possessed' ? '✓' : '+' }}
+
+              </button>
+            </div>
+          </div>
+
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <span>📚</span>
+          <h3>Nessun libro trovato</h3>
+          <p>Prova a modificare i filtri selezionati.</p>
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+</div>
