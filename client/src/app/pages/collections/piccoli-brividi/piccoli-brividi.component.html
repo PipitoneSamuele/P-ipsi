@@ -5,10 +5,6 @@
   <header class="page-header">
     <div>
       <h1>Piccoli Brividi</h1>
-      <p>
-        La mia collezione di libri horror. Un viaggio tra mostri,
-        misteri e storie da brivido.
-      </p>
     </div>
 
   </header>
@@ -55,7 +51,6 @@
     <div class="progress-info">
       <div>
         <h2>La mia collezione</h2>
-        <p>Il tuo percorso per completare la raccolta</p>
       </div>
 
       <strong>{{ ownedBooks }} / {{ totalBooks }}</strong>
@@ -69,7 +64,7 @@
     </div>
 
     <span class="progress-caption">
-      Hai completato il {{ completionPercentage }}% della collezione
+      {{ completionPercentage }}% 
     </span>
   </section>
 
@@ -81,10 +76,6 @@
         <h2>I miei libri</h2>
         <p>Esplora e tieni sotto controllo la tua raccolta</p>
       </div>
-
-      <span class="results-count">
-        {{ filteredBooks.length }} libri
-      </span>
     </div>
 
     <!-- Series filters -->
