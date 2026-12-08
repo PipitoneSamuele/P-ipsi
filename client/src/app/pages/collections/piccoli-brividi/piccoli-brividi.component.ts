@@ -1,16 +1,8 @@
-import { Component } from '@angular/core';
 
-type BookStatus = 'possessed' | 'missing';
+import { Component, OnInit } from '@angular/core';
+import { Book, BooksService, BookStatus } from '../../../services/books.service';
+
 type StatusFilter = 'all' | BookStatus;
-
-interface Book {
-  id: number;
-  title: string;
-  number: number;
-  series: string;
-  status: BookStatus;
-  color: string;
-}
 
 @Component({
   selector: 'app-piccoli-brividi',
@@ -19,7 +11,7 @@ interface Book {
   templateUrl: './piccoli-brividi.component.html',
   styleUrl: './piccoli-brividi.component.sass'
 })
-export class PiccoliBrividiComponent {
+export class PiccoliBrividiComponent implements OnInit {
 
   selectedSeries = 'Tutte';
   selectedStatus: StatusFilter = 'all';
@@ -33,96 +25,56 @@ export class PiccoliBrividiComponent {
     'Altre edizioni'
   ];
 
-  books: Book[] = [
-    {
-      id: 1,
-      title: 'Il pupazzo parlante',
-      number: 1,
-      series: 'Serie originale',
-      status: 'possessed',
-      color: '#563c8d'
-    },
-    {
-      id: 2,
-      title: 'La casa della morte',
-      number: 2,
-      series: 'Serie originale',
-      status: 'missing',
-      color: '#315b62'
-    },
-    {
-      id: 3,
-      title: 'Un barattolo mostruoso',
-      number: 3,
-      series: 'Serie originale',
-      status: 'possessed',
-      color: '#8b493e'
-    },
-    {
-      id: 4,
-      title: 'Il fantasma della porta accanto',
-      number: 4,
-      series: 'Serie originale',
-      status: 'missing',
-      color: '#3e527d'
-    },
-    {
-      id: 5,
-      title: 'Il campeggio degli orrori',
-      number: 1,
-      series: 'Super Brividi',
-      status: 'possessed',
-      color: '#6c4930'
-    },
-    {
-      id: 6,
-      title: 'La notte dei mostri',
-      number: 2,
-      series: 'Super Brividi',
-      status: 'missing',
-      color: '#65436f'
-    },
-    {
-      id: 7,
-      title: 'Benvenuti a Horrorland',
-      number: 1,
-      series: 'Horrorland',
-      status: 'possessed',
-      color: '#8b303b'
-    },
-    {
-      id: 8,
-      title: 'Il parco degli orrori',
-      number: 2,
-      series: 'Horrorland',
-      status: 'missing',
-      color: '#465b35'
-    },
-    {
-      id: 9,
-      title: 'Storie da brivido',
-      number: 1,
-      series: 'Presenta',
-      status: 'missing',
-      color: '#424b66'
-    }
-  ];
+  books: Book[] = [];
+
+  isLoading = true;
+  errorMessage: string | null = null;
+
+  constructor(private booksService: BooksService) {}
+
+  ngOnInit(): void {
+    this.loadBooks();
+  }
+
+  loadBooks(): void {
+    this.isLoading = true;
+    this.errorMessage = null;
+
+    this.booksService.getAllBooks().subscribe({
+      next: (books) => {
+        this.books = books;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Errore caricamento libri:', error);
+        this.errorMessage = 'Impossibile caricare i libri.';
+        this.isLoading = false;
+      }
+    });
+  }
 
   get totalBooks(): number {
     return this.books.length;
   }
 
   get ownedBooks(): number {
-    return this.books.filter(book => book.status === 'possessed').length;
+    return this.books.filter(
+      book => book.status === 'possessed'
+    ).length;
   }
 
   get missingBooks(): number {
-    return this.books.filter(book => book.status === 'missing').length;
+    return this.books.filter(
+      book => book.status === 'missing'
+    ).length;
   }
 
   get completionPercentage(): number {
     if (!this.totalBooks) return 0;
-    return Math.round((this.ownedBooks / this.totalBooks) * 100);
+
+    return Math.round(
+      (this.ownedBooks / this.totalBooks) * 100
+    );
   }
 
   get filteredBooks(): Book[] {
@@ -148,7 +100,18 @@ export class PiccoliBrividiComponent {
   }
 
   toggleStatus(book: Book): void {
-    book.status = book.status === 'possessed' ? 'missing' : 'possessed';
-  }
+    const newStatus: BookStatus =
+      book.status === 'possessed' ? 'missing' : 'possessed';
 
+    this.booksService.updateBookStatus(book.id, newStatus).subscribe({
+      next: (updatedBook) => {
+        book.status = updatedBook.status;
+        this.errorMessage = null;
+      },
+      error: (error) => {
+        console.error('Errore aggiornamento stato libro:', error);
+        this.errorMessage = 'Impossibile aggiornare il libro. Riprova.';
+      }
+    });
+  }
 }
