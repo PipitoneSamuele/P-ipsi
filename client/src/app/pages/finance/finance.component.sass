@@ -12,12 +12,6 @@
 .finance-header
   margin-bottom: 32px
 
-  .eyebrow
-    font-size: 11px
-    font-weight: 700
-    letter-spacing: 1.5px
-    color: #475569
-
   h1
     font-size: 32px
     margin: 8px 0
@@ -56,12 +50,6 @@
     font-size: 13px
     color: #64748b
     margin: 0
-
-.wealth-card
-  grid-column: span 1
-
-  h2
-    font-size: 30px
 
 .income
   color: #15803d !important
@@ -185,18 +173,6 @@
     font-size: 20px
     color: #0f172a
 
-  p
-    margin: 0
-    font-size: 13px
-    color: #64748b
-
-.pillar-label
-  font-size: 11px
-  text-transform: uppercase
-  letter-spacing: 1px
-  color: #475569
-  font-weight: 700
-
 .pillar-total
   font-size: 27px
   font-weight: 700
@@ -315,8 +291,7 @@
     color: #334155
 
   input,
-  select,
-  textarea
+  select
     width: 100%
     box-sizing: border-box
     padding: 12px
@@ -388,9 +363,32 @@
   font-weight: 500
 
 .success
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 12px
   background: #dcfce7
   border: 1px solid #86efac
   color: #166534
+
+.close-message
+  display: flex
+  align-items: center
+  justify-content: center
+  flex-shrink: 0
+  width: 24px
+  height: 24px
+  padding: 0
+  border: none
+  border-radius: 50%
+  background: transparent
+  color: #166534
+  font-size: 21px
+  line-height: 1
+  cursor: pointer
+
+  &:hover
+    background: rgba(22, 101, 52, 0.12)
 
 .error
   background: #fee2e2
@@ -503,9 +501,6 @@
   .finance-summary
     grid-template-columns: repeat(2, minmax(0, 1fr))
 
-  .wealth-card
-    grid-column: 1 / -1
-
 @media (max-width: 650px)
 
   .finance-page
@@ -517,9 +512,6 @@
   .finance-summary
     grid-template-columns: 1fr
     gap: 12px
-
-  .wealth-card
-    grid-column: auto
 
   .pillars-grid
     grid-template-columns: 1fr

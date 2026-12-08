@@ -3,8 +3,7 @@
 
   <!-- HEADER -->
   <header class="finance-header">
-    <span class="eyebrow">PERSONAL FINANCE</span>
-    <h1>Finance</h1>
+    <h1>PERSONAL FINANCE</h1>
     <p>Gestisci il tuo patrimonio e monitora le tue finanze.</p>
   </header>
 
@@ -17,8 +16,6 @@
       <h2>
         {{ totalWealth | currency:'EUR':'symbol':'1.2-2' }}
       </h2>
-
-      <p>{{ totalPositions }} posizioni registrate</p>
 
       <div class="wealth-distribution">
         <div
@@ -58,7 +55,15 @@
 
   <!-- MESSAGGI -->
   <div class="success" *ngIf="successMessage">
-    {{ successMessage }}
+    <span>{{ successMessage }}</span>
+
+    <button
+      type="button"
+      class="close-message"
+      aria-label="Chiudi messaggio"
+      (click)="successMessage = ''">
+      &times;
+    </button>
   </div>
 
   <div class="error" *ngIf="errorMessage">
@@ -88,9 +93,7 @@
 
         <div class="pillar-header">
           <div>
-            <span class="pillar-label">{{ pillar.name }}</span>
             <h3>{{ pillar.subtitle }}</h3>
-            <p>{{ pillar.description }}</p>
           </div>
         </div>
 
@@ -116,9 +119,6 @@
                 {{ position.institution }}
               </span>
 
-              <span *ngIf="position.notes">
-                {{ position.notes }}
-              </span>
             </div>
 
             <div class="position-actions">
@@ -223,16 +223,6 @@
           step="0.01"
           placeholder="0.00"
           required>
-      </label>
-
-      <label>
-        Note
-
-        <input
-          type="text"
-          name="notes"
-          [(ngModel)]="positionForm.notes"
-          placeholder="Note facoltative">
       </label>
 
       <div class="form-actions">
