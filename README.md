@@ -24,3 +24,5 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Conversione file sheets in dati per backend di film e carte
 - Collections:
   - Togli i metodi di inizializzazione del DB e trova un modo di aggiungere i dati
+- Finance:
+  - 

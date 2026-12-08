@@ -1,15 +1,5 @@
 import { Transaction } from "./transaction";
 
-export interface Wealth {
-  id?: string;
-  amount: number;
-  updatedAt: string | null;
-  history: {
-    amount: number;
-    updatedAt: string;
-  }[];
-}
-
 export interface MonthGroup {
   month: number;
   totalIncome: number;
@@ -23,7 +13,6 @@ export interface YearGroup {
   totalExpense: number;
   months: MonthGroup[];
 }
-
 
 export type PillarType =
   | 'LIQUIDITY'

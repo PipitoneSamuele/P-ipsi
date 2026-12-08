@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Position } from '../models/wealth';
+import { Position } from '../models/position';
 
 @Injectable({
   providedIn: 'root'

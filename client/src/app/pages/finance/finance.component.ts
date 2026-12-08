@@ -9,7 +9,7 @@ import {
   PillarType,
   Position,
   YearGroup
-} from '../../models/wealth';
+} from '../../models/position';
 
 
 import { TransactionService } from '../../services/transaction.service';
@@ -34,7 +34,6 @@ export class FinanceComponent implements OnInit {
   successMessage = '';
 
   // TRANSAZIONI
-
   newTransaction: Transaction = {
     description: '',
     amount: 0,
@@ -45,7 +44,6 @@ export class FinanceComponent implements OnInit {
   };
 
   // PILASTRI
-
   pillars: {
     id: PillarType;
     name: string;
@@ -84,18 +82,20 @@ export class FinanceComponent implements OnInit {
   ];
 
   // FORM POSIZIONI
-
   editingPositionId: string | null = null;
 
   positionForm: Position = this.emptyPositionForm();
 
   // STORICO TRANSAZIONI
-
   expandedYears = new Set<number>([
     new Date().getFullYear()
   ]);
 
   expandedMonths = new Set<string>();
+
+  showPositionModal = false;
+  showTransactionModal = false;
+  editingTransactionId: string | null = null;
 
   constructor(
     private transactionService: TransactionService,
@@ -118,11 +118,8 @@ export class FinanceComponent implements OnInit {
       notes: ''
     };
 
-    document.querySelector('.position-form-section')
-      ?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+    this.errorMessage = '';
+    this.showPositionModal = true;
   }
 
   private getToday(): string {
@@ -253,7 +250,8 @@ export class FinanceComponent implements OnInit {
           this.successMessage =
             'Posizione aggiunta correttamente!';
         }
-
+        
+        this.showPositionModal = false;
         this.cancelPositionEdit();
       },
 
@@ -278,19 +276,14 @@ export class FinanceComponent implements OnInit {
 
     this.positionForm = {
       name: position.name,
-      institution: position.institution,
+      institution: position.institution || '',
       pillar: position.pillar,
       amount: position.amount,
       notes: position.notes || ''
     };
 
-    setTimeout(() => {
-      document.querySelector('.position-form-section')
-        ?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-    });
+    this.errorMessage = '';
+    this.showPositionModal = true;
   }
 
   cancelPositionEdit(): void {
@@ -560,4 +553,56 @@ export class FinanceComponent implements OnInit {
   isMonthExpanded(year: number, month: number): boolean {
     return this.expandedMonths.has(`${year}-${month}`);
   }
+
+  closePositionModal(): void {
+    this.showPositionModal = false;
+    this.cancelPositionEdit();
+  }
+
+  openTransactionModal(): void {
+    this.editingTransactionId = null;
+
+    this.newTransaction = {
+      description: '',
+      amount: 0,
+      type: 'EXPENSE',
+      category: '',
+      date: this.getToday(),
+      notes: ''
+    };
+
+    this.errorMessage = '';
+    this.showTransactionModal = true;
+  }
+
+  closeTransactionModal(): void {
+    this.showTransactionModal = false;
+    this.editingTransactionId = null;
+
+    this.newTransaction = {
+      description: '',
+      amount: 0,
+      type: 'EXPENSE',
+      category: '',
+      date: this.getToday(),
+      notes: ''
+    };
+  }
+
+  editTransaction(transaction: Transaction): void {
+    if (!transaction.id) {
+      return;
+    }
+
+    this.editingTransactionId = transaction.id;
+
+    this.newTransaction = {
+      ...transaction,
+      notes: transaction.notes || ''
+    };
+
+    this.errorMessage = '';
+    this.showTransactionModal = true;
+  }
+
 }
