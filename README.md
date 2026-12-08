@@ -17,12 +17,14 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Choose app colours, apply styles to all element using rules
 - Homepage:
   - Modifica immagini homepage
+  - Aggiungi tabs mancanti
 - Film:
   - Durata film e regista sono in una chiamata REST a parte, valuta se e quando inserirla
   - Fix flusso inserimento films
 - Utils:
   - Conversione file sheets in dati per backend di film e carte
 - Collections:
-  - Togli i metodi di inizializzazione del DB e trova un modo di aggiungere i dati
+  - Togli i metodi di inizializzazione del DB
+  - Pagine ancora grezze, in particolare modi di aggiungere/togliere elementi nelle collezioni
 - Finance:
   - 

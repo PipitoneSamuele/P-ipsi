@@ -7,6 +7,9 @@ import { CollectionsComponent } from './pages/collections/collections/collection
 import { PokemonComponent } from './pages/collections/pokemon/pokemon.component';
 import { PiccoliBrividiComponent } from './pages/collections/piccoli-brividi/piccoli-brividi.component';
 import { CoinsComponent } from './pages/collections/coins/coins.component';
+import { PersonalComponent } from './pages/personal/personal.component';
+import { NotesComponent } from './pages/personal/notes/notes.component';
+import { GoalsComponent } from './pages/personal/goals/goals.component';
 
 export const routes: Routes = [
     {
@@ -33,6 +36,14 @@ export const routes: Routes = [
             { path: 'piccoli-brividi', component: PiccoliBrividiComponent },
             { path: 'coins', component: CoinsComponent }
         ]   
+    },
+    {
+        path: 'personal',
+        children: [
+            { path: '', component: PersonalComponent },
+            { path: 'notes', component: NotesComponent },
+            { path: 'goals', component: GoalsComponent },
+        ]
     },
     {
         path: '**',
