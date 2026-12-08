@@ -37,11 +37,31 @@
   color: white
   text-decoration: none
   overflow: hidden
-  transition: transform 0.2s ease, box-shadow 0.2s ease
+  isolation: isolate
+  transition: transform 0.25s ease, box-shadow 0.25s ease
 
   &:hover
     transform: translateY(-5px)
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15)
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2)
+
+  img
+    position: absolute
+    inset: 0
+    width: 100%
+    height: 100%
+    object-fit: cover
+    z-index: -2
+    transition: transform 0.5s ease
+
+  &::after
+    content: ""
+    position: absolute
+    inset: 0
+    background-color: rgba(0, 0, 0, 0.55)
+    z-index: -1
+
+  &:hover img
+    transform: scale(1.07)
 
 .collection-card-content
   position: relative
@@ -55,34 +75,42 @@
   p
     margin: 0
     max-width: 220px
-    color: rgba(255, 255, 255, 0.8)
+    color: rgba(255, 255, 255, 0.85)
     line-height: 1.5
 
 .collection-category
   font-size: 0.7rem
   font-weight: 700
   letter-spacing: 1.5px
-  opacity: 0.8
+  opacity: 0.9
 
 .collection-arrow
   position: absolute
   top: 24px
   right: 24px
+  z-index: 2
   font-size: 1.5rem
+  transition: transform 0.25s ease
 
+.collection-card:hover .collection-arrow
+  transform: translate(4px, -4px)
+
+// Colori di fallback
 .pokemon-card
-  background: linear-gradient(135deg, #eab308, #b45309)
+  background-color: #b45309
 
 .coins-card
-  background: linear-gradient(135deg, #64748b, #334155)
+  background-color: #334155
 
 .piccoli-brividi-card
-  background: linear-gradient(135deg, #7f1d1d, #450a0a)
+  background-color: #450a0a
 
+// Tablet
 @media (max-width: 1000px)
   .collections-grid
     grid-template-columns: repeat(2, minmax(0, 1fr))
 
+// Smartphone
 @media (max-width: 650px)
   .collections-page
     padding: 20px
@@ -96,3 +124,10 @@
 
   .collection-card
     min-height: 220px
+
+// Accessibilità
+@media (prefers-reduced-motion: reduce)
+  .collection-card,
+  .collection-card img,
+  .collection-arrow
+    transition: none
