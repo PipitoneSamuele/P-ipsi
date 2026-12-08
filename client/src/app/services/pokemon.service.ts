@@ -32,4 +32,19 @@ export class PokemonService {
       }
     );
   }
+
+
+  deleteCollection(collectionId: number): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiUrl}/collections/${collectionId}`
+    );
+  }
+
+  createCollection(collection: Partial<PokemonCollection>): Observable<PokemonCollection> {
+    return this.http.post<PokemonCollection>(
+      `${this.apiUrl}/collections`,
+      collection
+    );
+  }
+
 }

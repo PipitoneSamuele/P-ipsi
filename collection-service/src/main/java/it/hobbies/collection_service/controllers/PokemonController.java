@@ -48,4 +48,35 @@ public class PokemonController {
 
         return ResponseEntity.noContent().build();
     }
+
+    @DeleteMapping("/collections/{id}")
+    public ResponseEntity<Void> deleteCollection(@PathVariable Long id) {
+
+        boolean deleted = pokemonService.deleteCollection(id);
+
+        if (!deleted) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/collections")
+    public ResponseEntity<PokemonCollection> createCollection(
+            @RequestBody PokemonCollection collection) {
+
+        if (collection.getName() == null ||
+                collection.getName().isBlank()) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        if (collection.getTotalCards() < 0) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        PokemonCollection createdCollection =
+                pokemonService.createCollection(collection);
+
+        return ResponseEntity.status(201).body(createdCollection);
+    }
 }

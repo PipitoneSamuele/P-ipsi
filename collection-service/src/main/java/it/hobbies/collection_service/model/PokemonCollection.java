@@ -17,8 +17,8 @@ public class PokemonCollection {
     private String name;
     private String description;
     private String image;
-    private int ownedCards;
-    private int totalCards;
+    private Integer ownedCards = 0;
+    private Integer totalCards = 0;
     private BigDecimal spentAmount;
     private BigDecimal currentValue;
     private List<PokemonCard> cards = new ArrayList<>();
@@ -27,7 +27,7 @@ public class PokemonCollection {
     }
 
     public PokemonCollection(Long id, String name, String description,
-                             String image, int ownedCards, int totalCards,
+                             String image, Integer ownedCards, Integer totalCards,
                              BigDecimal spentAmount, BigDecimal currentValue,
                              List<PokemonCard> cards) {
         this.id = id;
@@ -73,19 +73,19 @@ public class PokemonCollection {
         this.image = image;
     }
 
-    public int getOwnedCards() {
+    public Integer getOwnedCards() {
         return ownedCards;
     }
 
-    public void setOwnedCards(int ownedCards) {
+    public void setOwnedCards(Integer ownedCards) {
         this.ownedCards = ownedCards;
     }
 
-    public int getTotalCards() {
+    public Integer getTotalCards() {
         return totalCards;
     }
 
-    public void setTotalCards(int totalCards) {
+    public void setTotalCards(Integer totalCards) {
         this.totalCards = totalCards;
     }
 

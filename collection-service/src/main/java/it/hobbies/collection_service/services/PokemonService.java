@@ -154,4 +154,42 @@ public class PokemonService {
 
         return true;
     }
+
+    public boolean deleteCollection(Long id) {
+
+        Optional<PokemonCollection> collection =
+                pokemonRepository.findById(id);
+
+        if (collection.isEmpty()) {
+            return false;
+        }
+
+        pokemonRepository.delete(collection.get());
+
+        return true;
+    }
+
+    public PokemonCollection createCollection(PokemonCollection collection) {
+
+        Long nextId = pokemonRepository.findAll()
+                .stream()
+                .map(PokemonCollection::getId)
+                .filter(id -> id != null)
+                .max(Long::compareTo)
+                .orElse(0L) + 1L;
+
+        PokemonCollection newCollection = new PokemonCollection();
+
+        newCollection.setId(nextId);
+        newCollection.setName(collection.getName().trim());
+        newCollection.setDescription(collection.getDescription());
+        newCollection.setImage(collection.getImage());
+        newCollection.setOwnedCards(0);
+        newCollection.setTotalCards(collection.getTotalCards());
+        newCollection.setSpentAmount(BigDecimal.ZERO);
+        newCollection.setCurrentValue(BigDecimal.ZERO);
+        newCollection.setCards(new ArrayList<>());
+
+        return pokemonRepository.save(newCollection);
+    }
 }

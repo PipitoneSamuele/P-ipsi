@@ -3,11 +3,12 @@ import { Component, OnInit } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { PokemonCard, PokemonCollection } from '../../../models/pokemon';
 import { PokemonService } from '../../../services/pokemon.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-pokemon',
   standalone: true,
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, FormsModule],
   templateUrl: './pokemon.component.html',
   styleUrl: './pokemon.component.sass'
 })
@@ -19,6 +20,17 @@ export class PokemonComponent implements OnInit {
 
   isLoading = true;
   errorMessage: string | null = null;
+
+  showNewCollectionModal = false;
+
+  newCollection = {
+    name: '',
+    description: '',
+    image: '',
+    totalCards: 0
+  };
+
+  isCreatingCollection = false;
 
   constructor(private pokemonService: PokemonService) {}
 
@@ -114,4 +126,73 @@ export class PokemonComponent implements OnInit {
       }
     });
   }
+
+  deleteCollection(collection: PokemonCollection): void {
+
+    const confirmed = window.confirm(
+      `Sei sicuro di voler eliminare la collezione "${collection.name}"?`
+    );
+
+    if (!confirmed) return;
+
+    this.pokemonService.deleteCollection(collection.id).subscribe({
+
+      next: () => {
+
+        this.collections = this.collections.filter(
+          c => c.id !== collection.id
+        );
+
+        if (this.selectedCollection?.id === collection.id) {
+          this.selectedCollection = null;
+        }
+
+        this.errorMessage = null;
+
+      },
+
+      error: (error: any) => {
+
+        console.error('Errore eliminazione collezione Pokémon:', error);
+
+        this.errorMessage = 'Impossibile eliminare la collezione. Riprova.';
+
+      }
+
+    });
+  }
+
+  createCollection(): void {
+    if (
+      !this.newCollection.name.trim() ||
+      this.newCollection.totalCards < 0
+    ) {
+      return;
+    }
+
+    this.isCreatingCollection = true;
+
+    this.pokemonService.createCollection(this.newCollection).subscribe({
+      next: (createdCollection) => {
+        this.collections = [...this.collections, createdCollection];
+
+        this.newCollection = {
+          name: '',
+          description: '',
+          image: '',
+          totalCards: 0
+        };
+
+        this.showNewCollectionModal = false;
+        this.isCreatingCollection = false;
+        this.errorMessage = null;
+      },
+      error: (error) => {
+        console.error('Errore creazione collezione:', error);
+        this.errorMessage = 'Impossibile creare la collezione.';
+        this.isCreatingCollection = false;
+      }
+    });
+  }
+
 }
