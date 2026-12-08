@@ -14,7 +14,7 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 - General:
   - Build various proxies and envs to create 2 environment, like local and dev
   - Clean up code, especially FE code (divide into reusable component)
-  - Choose app colours
+  - Choose app colours, apply styles to all element using rules
 - Homepage:
   - Modifica immagini homepage
 - Film:
