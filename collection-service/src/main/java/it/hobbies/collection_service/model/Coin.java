@@ -1,8 +1,15 @@
+
 package it.hobbies.collection_service.model;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "coins")
 public class Coin {
 
+    @Id
     private Long id;
+
     private String country;
     private int year;
     private String value;
@@ -14,7 +21,9 @@ public class Coin {
 
     public Coin() {}
 
-    public Coin(Long id, String country, int year, String value, String type, String status, String theme, String color, String symbol) {
+    public Coin(Long id, String country, int year, String value,
+                String type, String status, String theme,
+                String color, String symbol) {
         this.id = id;
         this.country = country;
         this.year = year;

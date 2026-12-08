@@ -1,3 +1,4 @@
+
 services:
   mongodb:
     image: mongo:8
@@ -38,6 +39,10 @@ services:
     restart: unless-stopped
     ports:
       - "8089:8089"
+    environment:
+      SPRING_MONGODB_URI: mongodb://mongodb:27017/hobbies_db
+    depends_on:
+      - mongodb
 
   client:
     build: ./client
