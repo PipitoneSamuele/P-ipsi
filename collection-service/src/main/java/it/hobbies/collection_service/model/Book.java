@@ -1,9 +1,15 @@
 
 package it.hobbies.collection_service.model;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "piccoli_brividi_books")
 public class Book {
 
+    @Id
     private Long id;
+
     private String title;
     private int number;
     private String series;
