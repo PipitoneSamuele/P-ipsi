@@ -1,22 +1,9 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Coin, CoinsService, CoinStatus, CoinType } from '../../../services/coin.service';
 
-type CoinType = 'ordinary' | 'commemorative';
-type CoinStatus = 'possessed' | 'missing';
 type TypeFilter = 'all' | CoinType;
 type StatusFilter = 'all' | CoinStatus;
-
-interface Coin {
-  id: number;
-  country: string;
-  year: number;
-  value: string;
-  type: CoinType;
-  status: CoinStatus;
-  theme: string;
-  color: string;
-  symbol: string;
-}
 
 @Component({
   selector: 'app-coins',
@@ -25,168 +12,39 @@ interface Coin {
   templateUrl: './coins.component.html',
   styleUrl: './coins.component.sass'
 })
-export class CoinsComponent {
+export class CoinsComponent implements OnInit {
 
   selectedType: TypeFilter = 'all';
   selectedStatus: StatusFilter = 'all';
   selectedCountry = 'Tutti';
 
-  coins: Coin[] = [
-    {
-      id: 1,
-      country: 'Italia',
-      year: 2022,
-      value: '1 cent',
-      type: 'ordinary',
-      status: 'possessed',
-      theme: 'Monumento a Castel del Monte',
-      color: '#b87333',
-      symbol: '1'
-    },
-    {
-      id: 2,
-      country: 'Italia',
-      year: 2021,
-      value: '2 cent',
-      type: 'ordinary',
-      status: 'missing',
-      theme: 'Mole Antonelliana',
-      color: '#b87333',
-      symbol: '2'
-    },
-    {
-      id: 3,
-      country: 'Italia',
-      year: 2023,
-      value: '5 cent',
-      type: 'ordinary',
-      status: 'possessed',
-      theme: 'Colosseo',
-      color: '#b87333',
-      symbol: '5'
-    },
-    {
-      id: 4,
-      country: 'Italia',
-      year: 2022,
-      value: '10 cent',
-      type: 'ordinary',
-      status: 'possessed',
-      theme: 'Venere di Botticelli',
-      color: '#d5a900',
-      symbol: '10'
-    },
-    {
-      id: 5,
-      country: 'Francia',
-      year: 2023,
-      value: '20 cent',
-      type: 'ordinary',
-      status: 'missing',
-      theme: 'Seminatrice',
-      color: '#d5a900',
-      symbol: '20'
-    },
-    {
-      id: 6,
-      country: 'Germania',
-      year: 2022,
-      value: '50 cent',
-      type: 'ordinary',
-      status: 'possessed',
-      theme: 'Porta di Brandeburgo',
-      color: '#d5a900',
-      symbol: '50'
-    },
-    {
-      id: 7,
-      country: 'Italia',
-      year: 2023,
-      value: '1 euro',
-      type: 'ordinary',
-      status: 'possessed',
-      theme: 'Uomo vitruviano',
-      color: '#d5a900',
-      symbol: '1€'
-    },
-    {
-      id: 8,
-      country: 'Spagna',
-      year: 2021,
-      value: '2 euro',
-      type: 'ordinary',
-      status: 'missing',
-      theme: 'Re Felipe VI',
-      color: '#d5a900',
-      symbol: '2€'
-    },
-    {
-      id: 9,
-      country: 'Italia',
-      year: 2022,
-      value: '2 euro',
-      type: 'commemorative',
-      status: 'possessed',
-      theme: 'Giovanni Falcone e Paolo Borsellino',
-      color: '#d5a900',
-      symbol: '2€'
-    },
-    {
-      id: 10,
-      country: 'Italia',
-      year: 2023,
-      value: '2 euro',
-      type: 'commemorative',
-      status: 'missing',
-      theme: 'Alessandro Manzoni',
-      color: '#d5a900',
-      symbol: '2€'
-    },
-    {
-      id: 11,
-      country: 'Francia',
-      year: 2022,
-      value: '2 euro',
-      type: 'commemorative',
-      status: 'possessed',
-      theme: 'Jacques Chirac',
-      color: '#d5a900',
-      symbol: '2€'
-    },
-    {
-      id: 12,
-      country: 'Germania',
-      year: 2023,
-      value: '2 euro',
-      type: 'commemorative',
-      status: 'missing',
-      theme: 'Amburgo - Elbphilharmonie',
-      color: '#d5a900',
-      symbol: '2€'
-    },
-    {
-      id: 13,
-      country: 'Spagna',
-      year: 2022,
-      value: '2 euro',
-      type: 'commemorative',
-      status: 'possessed',
-      theme: 'Parco nazionale di Garajonay',
-      color: '#d5a900',
-      symbol: '2€'
-    },
-    {
-      id: 14,
-      country: 'Portogallo',
-      year: 2023,
-      value: '2 euro',
-      type: 'commemorative',
-      status: 'missing',
-      theme: 'Pace',
-      color: '#d5a900',
-      symbol: '2€'
-    }
-  ];
+  coins: Coin[] = [];
+
+  isLoading = true;
+  errorMessage: string | null = null;
+
+  constructor(private coinsService: CoinsService) {}
+
+  ngOnInit(): void {
+    this.loadCoins();
+  }
+
+  loadCoins(): void {
+    this.isLoading = true;
+    this.errorMessage = null;
+
+    this.coinsService.getAllCoins().subscribe({
+      next: (coins) => {
+        this.coins = coins;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Errore caricamento monete:', error);
+        this.errorMessage = 'Impossibile caricare le monete.';
+        this.isLoading = false;
+      }
+    });
+  }
 
   getOrdinaryCoins(): Coin[] {
     return this.coins.filter(coin => coin.type === 'ordinary');
@@ -272,7 +130,18 @@ export class CoinsComponent {
   }
 
   toggleStatus(coin: Coin): void {
-    coin.status =
+    const newStatus: CoinStatus =
       coin.status === 'possessed' ? 'missing' : 'possessed';
+
+    this.coinsService.updateCoinStatus(coin.id, newStatus).subscribe({
+      next: (updatedCoin) => {
+        coin.status = updatedCoin.status;
+        this.errorMessage = null;
+      },
+      error: (error) => {
+        console.error('Errore aggiornamento stato moneta:', error);
+        this.errorMessage = 'Impossibile aggiornare la moneta. Riprova.';
+      }
+    });
   }
 }
