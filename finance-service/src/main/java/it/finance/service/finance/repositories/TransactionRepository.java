@@ -1,4 +1,4 @@
-package it.finance.service.finance;
+package it.finance.service.finance.repositories;
 
 import it.finance.service.model.Transaction;
 import org.springframework.data.mongodb.repository.MongoRepository;

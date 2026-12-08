@@ -1,10 +1,19 @@
+
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+
 import { Transaction } from '../../models/transaction';
+import {
+  MonthGroup,
+  PillarType,
+  Position,
+  YearGroup
+} from '../../models/wealth';
+
+
 import { TransactionService } from '../../services/transaction.service';
-import { MonthGroup, Wealth, YearGroup } from '../../models/wealth';
-import { WealthService } from '../../services/wealth.service';
+import { PositionService } from '../../services/position.service';
 
 @Component({
   selector: 'app-finance',
@@ -13,40 +22,320 @@ import { WealthService } from '../../services/wealth.service';
   templateUrl: './finance.component.html',
   styleUrl: './finance.component.sass'
 })
-export class FinanceComponent {
+export class FinanceComponent implements OnInit {
 
   transactions: Transaction[] = [];
+  positions: Position[] = [];
 
   loading = true;
+  loadingPositions = true;
+
   errorMessage = '';
   successMessage = '';
+
+  // TRANSAZIONI
 
   newTransaction: Transaction = {
     description: '',
     amount: 0,
     type: 'EXPENSE',
     category: '',
-    date: new Date().toISOString().substring(0, 10),
+    date: this.getToday(),
     notes: ''
   };
 
-  wealth: Wealth = {
-    amount: 0,
-    updatedAt: null,
-    history: []
-  };
+  // PILASTRI
 
-  editingWealth = false;
-  wealthAmount = 0;
+  pillars: {
+    id: PillarType;
+    name: string;
+    subtitle: string;
+    description: string;
+    color: string;
+  }[] = [
+    {
+      id: 'LIQUIDITY',
+      name: 'Primo pilastro',
+      subtitle: 'Liquidità',
+      description: 'Conti correnti, carte e contanti',
+      color: 'liquidity'
+    },
+    {
+      id: 'DEPOSITS',
+      name: 'Secondo pilastro',
+      subtitle: 'Conti deposito',
+      description: 'Depositi liberi e vincolati',
+      color: 'deposits'
+    },
+    {
+      id: 'BONDS',
+      name: 'Terzo pilastro',
+      subtitle: 'Obbligazioni',
+      description: 'BTP, BOT e obbligazioni',
+      color: 'bonds'
+    },
+    {
+      id: 'STOCKS_ETF',
+      name: 'Quarto pilastro',
+      subtitle: 'Stock e ETF',
+      description: 'Azioni ed ETF',
+      color: 'stocks'
+    }
+  ];
+
+  // FORM POSIZIONI
+
+  editingPositionId: string | null = null;
+
+  positionForm: Position = this.emptyPositionForm();
+
+  // STORICO TRANSAZIONI
+
+  expandedYears = new Set<number>([
+    new Date().getFullYear()
+  ]);
+
+  expandedMonths = new Set<string>();
 
   constructor(
     private transactionService: TransactionService,
-    private wealthService: WealthService) {}
+    private positionService: PositionService
+  ) {}
 
   ngOnInit(): void {
     this.loadTransactions();
-    this.loadWealth();
+    this.loadPositions();
   }
+
+  startPositionForPillar(pillar: PillarType): void {
+    this.editingPositionId = null;
+
+    this.positionForm = {
+      name: '',
+      institution: '',
+      pillar,
+      amount: 0,
+      notes: ''
+    };
+
+    document.querySelector('.position-form-section')
+      ?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+  }
+
+  private getToday(): string {
+    const date = new Date();
+    const offset = date.getTimezoneOffset() * 60000;
+
+    return new Date(date.getTime() - offset)
+      .toISOString()
+      .substring(0, 10);
+  }
+
+  private emptyPositionForm(): Position {
+    return {
+      name: '',
+      institution: '',
+      pillar: 'LIQUIDITY',
+      amount: 0,
+      notes: ''
+    };
+  }
+
+  // ==========================
+  // PATRIMONIO
+  // ==========================
+
+  loadPositions(): void {
+    this.loadingPositions = true;
+
+    this.positionService.getPositions().subscribe({
+      next: (positions) => {
+        this.positions = positions;
+        this.loadingPositions = false;
+      },
+      error: (error) => {
+        console.error(error);
+        this.errorMessage = 'Impossibile caricare le posizioni.';
+        this.loadingPositions = false;
+      }
+    });
+  }
+
+  get totalWealth(): number {
+    return this.positions.reduce(
+      (total, position) => total + Number(position.amount || 0),
+      0
+    );
+  }
+
+  getPillarTotal(pillar: PillarType): number {
+    return this.positions
+      .filter(position => position.pillar === pillar)
+      .reduce(
+        (total, position) => total + Number(position.amount || 0),
+        0
+      );
+  }
+
+  getPillarPercentage(pillar: PillarType): number {
+    if (this.totalWealth <= 0) {
+      return 0;
+    }
+
+    return (
+      this.getPillarTotal(pillar) / this.totalWealth
+    ) * 100;
+  }
+
+  getPositions(pillar: PillarType): Position[] {
+    return this.positions.filter(
+      position => position.pillar === pillar
+    );
+  }
+
+  get totalPositions(): number {
+    return this.positions.length;
+  }
+
+  // ==========================
+  // AGGIUNTA POSIZIONE
+  // ==========================
+
+  addPosition(): void {
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    if (
+      !this.positionForm.name.trim() ||
+      !Number.isFinite(Number(this.positionForm.amount)) ||
+      Number(this.positionForm.amount) < 0 ||
+      !this.positionForm.pillar
+    ) {
+      this.errorMessage =
+        'Inserisci un nome e un importo valido.';
+      return;
+    }
+
+    const position: Position = {
+      ...this.positionForm,
+      name: this.positionForm.name.trim(),
+      amount: Number(this.positionForm.amount),
+      institution: this.positionForm.institution.trim(),
+      notes: this.positionForm.notes.trim()
+    };
+
+    const editingId = this.editingPositionId;
+
+    const request = editingId
+      ? this.positionService.updatePosition(editingId, position)
+      : this.positionService.createPosition(position);
+
+    request.subscribe({
+      next: (savedPosition) => {
+
+        if (editingId) {
+          this.positions = this.positions.map(p =>
+            p.id === editingId ? savedPosition : p
+          );
+
+          this.successMessage =
+            'Posizione aggiornata correttamente!';
+
+        } else {
+          this.positions = [
+            ...this.positions,
+            savedPosition
+          ];
+
+          this.successMessage =
+            'Posizione aggiunta correttamente!';
+        }
+
+        this.cancelPositionEdit();
+      },
+
+      error: (error) => {
+        console.error(error);
+        this.errorMessage =
+          'Errore durante il salvataggio della posizione.';
+      }
+    });
+  }
+
+  // ==========================
+  // MODIFICA POSIZIONE
+  // ==========================
+
+  editPosition(position: Position): void {
+    if (!position.id) {
+      return;
+    }
+
+    this.editingPositionId = position.id;
+
+    this.positionForm = {
+      name: position.name,
+      institution: position.institution,
+      pillar: position.pillar,
+      amount: position.amount,
+      notes: position.notes || ''
+    };
+
+    setTimeout(() => {
+      document.querySelector('.position-form-section')
+        ?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+    });
+  }
+
+  cancelPositionEdit(): void {
+    this.editingPositionId = null;
+    this.positionForm = this.emptyPositionForm();
+  }
+
+  // ==========================
+  // ELIMINAZIONE POSIZIONE
+  // ==========================
+
+  deletePosition(id?: string): void {
+    if (!id) {
+      return;
+    }
+
+    if (!confirm('Vuoi eliminare questa posizione?')) {
+      return;
+    }
+
+    this.positionService.deletePosition(id).subscribe({
+      next: () => {
+        this.positions = this.positions.filter(
+          position => position.id !== id
+        );
+
+        if (this.editingPositionId === id) {
+          this.cancelPositionEdit();
+        }
+
+        this.successMessage =
+          'Posizione eliminata correttamente!';
+      },
+
+      error: (error) => {
+        console.error(error);
+        this.errorMessage =
+          'Errore durante l’eliminazione della posizione.';
+      }
+    });
+  }
+
+  // ==========================
+  // TRANSAZIONI
+  // ==========================
 
   loadTransactions(): void {
     this.loading = true;
@@ -58,7 +347,8 @@ export class FinanceComponent {
       },
       error: (error) => {
         console.error(error);
-        this.errorMessage = 'Impossibile caricare le transazioni.';
+        this.errorMessage =
+          'Impossibile caricare le transazioni.';
         this.loading = false;
       }
     });
@@ -71,37 +361,49 @@ export class FinanceComponent {
     if (
       !this.newTransaction.description.trim() ||
       this.newTransaction.amount <= 0 ||
-      !this.newTransaction.category ||
+      !this.newTransaction.category.trim() ||
       !this.newTransaction.date
     ) {
-      this.errorMessage = 'Compila tutti i campi obbligatori.';
+      this.errorMessage =
+        'Compila tutti i campi obbligatori.';
       return;
     }
 
-    this.transactionService.createTransaction(this.newTransaction).subscribe({
-      next: (transaction) => {
-        this.transactions = [transaction, ...this.transactions];
+    this.transactionService
+      .createTransaction(this.newTransaction)
+      .subscribe({
+        next: (transaction) => {
+          this.transactions = [
+            transaction,
+            ...this.transactions
+          ];
 
-        this.successMessage = 'Transazione aggiunta!';
+          this.successMessage = 'Transazione aggiunta!';
 
-        this.newTransaction = {
-          description: '',
-          amount: 0,
-          type: 'EXPENSE',
-          category: '',
-          date: new Date().toISOString().substring(0, 10),
-          notes: ''
-        };
-      },
-      error: (error) => {
-        console.error(error);
-        this.errorMessage = 'Errore durante il salvataggio.';
-      }
-    });
+          this.newTransaction = {
+            description: '',
+            amount: 0,
+            type: 'EXPENSE',
+            category: '',
+            date: this.getToday(),
+            notes: ''
+          };
+        },
+
+        error: (error) => {
+          console.error(error);
+          this.errorMessage =
+            'Errore durante il salvataggio.';
+        }
+      });
   }
 
   deleteTransaction(id?: string): void {
     if (!id) {
+      return;
+    }
+
+    if (!confirm('Vuoi eliminare questa transazione?')) {
       return;
     }
 
@@ -110,10 +412,14 @@ export class FinanceComponent {
         this.transactions = this.transactions.filter(
           transaction => transaction.id !== id
         );
+
+        this.successMessage = 'Transazione eliminata!';
       },
+
       error: (error) => {
         console.error(error);
-        this.errorMessage = 'Errore durante l’eliminazione.';
+        this.errorMessage =
+          'Errore durante l’eliminazione.';
       }
     });
   }
@@ -121,81 +427,28 @@ export class FinanceComponent {
   getTotal(type: 'INCOME' | 'EXPENSE'): number {
     return this.transactions
       .filter(transaction => transaction.type === type)
-      .reduce((total, transaction) => total + transaction.amount, 0);
+      .reduce(
+        (total, transaction) => total + transaction.amount,
+        0
+      );
   }
 
-  loadWealth(): void {
-    this.wealthService.getWealth().subscribe({
-      next: (wealth) => {
-        this.wealth = wealth;
-        this.wealthAmount = wealth.amount;
-      },
-      error: (error) => {
-        console.error(error);
-        this.errorMessage = 'Impossibile caricare il patrimonio.';
-      }
-    });
-  }
-
-  editWealth(): void {
-    this.wealthAmount = this.wealth.amount;
-    this.editingWealth = true;
-  }
-
-  saveWealth(): void {
-    this.errorMessage = '';
-    this.successMessage = '';
-
-    if (this.wealthAmount < 0 || !Number.isFinite(this.wealthAmount)) {
-      this.errorMessage = 'Inserisci un importo valido.';
-      return;
-    }
-
-    this.wealthService.updateWealth(this.wealthAmount).subscribe({
-      next: (wealth) => {
-        this.wealth = wealth;
-        this.wealthAmount = wealth.amount;
-        this.editingWealth = false;
-        this.successMessage = 'Patrimonio aggiornato!';
-      },
-      error: (error) => {
-        console.error(error);
-        this.errorMessage = 'Errore durante l’aggiornamento del patrimonio.';
-      }
-    });
-  }
-
-  cancelWealthEdit(): void {
-    this.editingWealth = false;
-    this.wealthAmount = this.wealth.amount;
-  }
-
-  getWealthDifference(index: number): number | null {
-    const history = this.wealth.history;
-
-    // Lo storico è ordinato dal più recente al più vecchio.
-    const current = history[index];
-    const previous = history[index + 1];
-
-    if (!previous) {
-      return null;
-    }
-
-    return current.amount - previous.amount;
-  }
-
-  expandedYears = new Set<number>([
-    new Date().getFullYear()
-  ]);
-
-  expandedMonths = new Set<string>();
+  // ==========================
+  // RAGGRUPPAMENTO TRANSAZIONI
+  // ==========================
 
   get groupedTransactions(): YearGroup[] {
-    const years = new Map<number, Map<number, Transaction[]>>();
+
+    const years = new Map<
+      number,
+      Map<number, Transaction[]>
+    >();
 
     for (const transaction of this.transactions) {
-      // La data del campo input date è nel formato yyyy-MM-dd
-      const dateParts = transaction.date.substring(0, 10).split('-');
+
+      const dateParts = transaction.date
+        .substring(0, 10)
+        .split('-');
 
       const year = Number(dateParts[0]);
       const month = Number(dateParts[1]);
@@ -219,41 +472,67 @@ export class FinanceComponent {
 
     return Array.from(years.entries())
       .map(([year, months]) => {
-        const monthGroups: MonthGroup[] = Array.from(months.entries())
-          .map(([month, transactions]) => {
-            transactions.sort((a, b) =>
-              b.date.localeCompare(a.date)
-            );
 
-            return {
-              month,
-              totalIncome: transactions
-                .filter(t => t.type === 'INCOME')
-                .reduce((sum, t) => sum + t.amount, 0),
+        const monthGroups: MonthGroup[] =
+          Array.from(months.entries())
+            .map(([month, transactions]) => {
 
-              totalExpense: transactions
-                .filter(t => t.type === 'EXPENSE')
-                .reduce((sum, t) => sum + t.amount, 0),
+              transactions.sort((a, b) =>
+                b.date.localeCompare(a.date)
+              );
 
-              transactions
-            };
-          })
-          .sort((a, b) => b.month - a.month);
+              return {
+                month,
+
+                totalIncome: transactions
+                  .filter(t => t.type === 'INCOME')
+                  .reduce((sum, t) => sum + t.amount, 0),
+
+                totalExpense: transactions
+                  .filter(t => t.type === 'EXPENSE')
+                  .reduce((sum, t) => sum + t.amount, 0),
+
+                transactions
+              };
+            })
+            .sort((a, b) => b.month - a.month);
 
         return {
           year,
+
           totalIncome: monthGroups.reduce(
             (sum, month) => sum + month.totalIncome,
             0
           ),
+
           totalExpense: monthGroups.reduce(
             (sum, month) => sum + month.totalExpense,
             0
           ),
+
           months: monthGroups
         };
       })
       .sort((a, b) => b.year - a.year);
+  }
+
+  getMonthName(month: number): string {
+    const names = [
+      'Gennaio',
+      'Febbraio',
+      'Marzo',
+      'Aprile',
+      'Maggio',
+      'Giugno',
+      'Luglio',
+      'Agosto',
+      'Settembre',
+      'Ottobre',
+      'Novembre',
+      'Dicembre'
+    ];
+
+    return names[month - 1];
   }
 
   toggleYear(year: number): void {
@@ -281,24 +560,4 @@ export class FinanceComponent {
   isMonthExpanded(year: number, month: number): boolean {
     return this.expandedMonths.has(`${year}-${month}`);
   }
-
-  getMonthName(month: number): string {
-    const names = [
-      'Gennaio',
-      'Febbraio',
-      'Marzo',
-      'Aprile',
-      'Maggio',
-      'Giugno',
-      'Luglio',
-      'Agosto',
-      'Settembre',
-      'Ottobre',
-      'Novembre',
-      'Dicembre'
-    ];
-
-    return names[month - 1];
-  }
-
 }

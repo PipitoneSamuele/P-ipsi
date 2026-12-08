@@ -23,3 +23,28 @@ export interface YearGroup {
   totalExpense: number;
   months: MonthGroup[];
 }
+
+
+export type PillarType =
+  | 'LIQUIDITY'
+  | 'DEPOSITS'
+  | 'BONDS'
+  | 'STOCKS_ETF';
+
+export interface Position {
+  id?: string;
+  name: string;
+  institution: string;
+  pillar: PillarType;
+  amount: number;
+  notes: string;
+  updatedAt?: string;
+}
+
+export interface Pillar {
+  id: PillarType;
+  name: string;
+  subtitle: string;
+  description: string;
+  color: string;
+}

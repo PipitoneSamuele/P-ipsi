@@ -1,5 +1,6 @@
-package it.finance.service.finance;
+package it.finance.service.finance.services;
 
+import it.finance.service.finance.repositories.WealthRepository;
 import it.finance.service.model.Wealth;
 import org.springframework.stereotype.Service;
 

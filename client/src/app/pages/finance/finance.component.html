@@ -8,94 +8,50 @@
     <p>Gestisci il tuo patrimonio e monitora le tue finanze.</p>
   </header>
 
-  <!-- RIEPILOGO -->
+  <!-- RIEPILOGO PATRIMONIO -->
   <section class="finance-summary">
 
-    <!-- PATRIMONIO -->
     <div class="summary-card wealth-card">
-
-      <span>Patrimonio netto</span>
+      <span>Patrimonio complessivo</span>
 
       <h2>
-        {{ wealth.amount | currency:'EUR':'symbol':'1.2-2' }}
+        {{ totalWealth | currency:'EUR':'symbol':'1.2-2' }}
       </h2>
 
-      <p *ngIf="wealth.updatedAt">
-        Ultimo aggiornamento:
-        {{ wealth.updatedAt | date:'dd/MM/yyyy' }}
-      </p>
+      <p>{{ totalPositions }} posizioni registrate</p>
 
-      <p *ngIf="!wealth.updatedAt">
-        Nessun aggiornamento effettuato
-      </p>
-
-      <button
-        type="button"
-        class="wealth-edit-button"
-        *ngIf="!editingWealth"
-        (click)="editWealth()">
-        Modifica patrimonio
-      </button>
-
-      <form
-        class="wealth-edit-form"
-        *ngIf="editingWealth"
-        (ngSubmit)="saveWealth()">
-
-        <label>
-          Patrimonio attuale (€)
-
-          <input
-            type="number"
-            name="wealthAmount"
-            [(ngModel)]="wealthAmount"
-            min="0"
-            step="0.01"
-            required>
-        </label>
-
-        <div class="wealth-edit-actions">
-
-          <button type="submit">
-            Salva
-          </button>
-
-          <button
-            type="button"
-            class="cancel-button"
-            (click)="cancelWealthEdit()">
-            Annulla
-          </button>
-
+      <div class="wealth-distribution">
+        <div
+          *ngFor="let pillar of pillars"
+          class="distribution-segment"
+          [ngClass]="pillar.color"
+          [style.width.%]="getPillarPercentage(pillar.id)">
         </div>
-      </form>
+      </div>
 
+      <div class="distribution-legend">
+        <div *ngFor="let pillar of pillars" class="legend-item">
+          <span class="legend-dot" [ngClass]="pillar.color"></span>
+          <span>{{ pillar.subtitle }}</span>
+          <strong>{{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%</strong>
+        </div>
+      </div>
     </div>
 
-    <!-- ENTRATE -->
     <div class="summary-card">
-
       <span>Entrate totali</span>
-
       <h2 class="income">
         {{ getTotal('INCOME') | currency:'EUR':'symbol':'1.2-2' }}
       </h2>
-
       <p>Totale delle entrate registrate</p>
-
     </div>
 
-    <!-- USCITE -->
     <div class="summary-card">
-
       <span>Uscite totali</span>
-
       <h2 class="expense">
         {{ getTotal('EXPENSE') | currency:'EUR':'symbol':'1.2-2' }}
       </h2>
-
       <p>Totale delle uscite registrate</p>
-
     </div>
 
   </section>
@@ -108,6 +64,196 @@
   <div class="error" *ngIf="errorMessage">
     {{ errorMessage }}
   </div>
+
+  <!-- PILASTRI PATRIMONIALI -->
+  <section class="pillars-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Il mio patrimonio</h2>
+        <p>Distribuzione delle tue posizioni finanziarie.</p>
+      </div>
+    </div>
+
+    <div *ngIf="loadingPositions" class="loading-message">
+      Caricamento posizioni...
+    </div>
+
+    <div class="pillars-grid" *ngIf="!loadingPositions">
+
+      <div
+        class="pillar-card"
+        *ngFor="let pillar of pillars"
+        [ngClass]="pillar.color">
+
+        <div class="pillar-header">
+          <div>
+            <span class="pillar-label">{{ pillar.name }}</span>
+            <h3>{{ pillar.subtitle }}</h3>
+            <p>{{ pillar.description }}</p>
+          </div>
+        </div>
+
+        <div class="pillar-total">
+          {{ getPillarTotal(pillar.id) | currency:'EUR':'symbol':'1.2-2' }}
+        </div>
+
+        <div class="pillar-percentage">
+          {{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%
+          del patrimonio
+        </div>
+
+        <div class="pillar-positions">
+
+          <div
+            class="position-item"
+            *ngFor="let position of getPositions(pillar.id)">
+
+            <div class="position-info">
+              <strong>{{ position.name }}</strong>
+
+              <span *ngIf="position.institution">
+                {{ position.institution }}
+              </span>
+
+              <span *ngIf="position.notes">
+                {{ position.notes }}
+              </span>
+            </div>
+
+            <div class="position-actions">
+              <strong>
+                {{ position.amount | currency:'EUR':'symbol':'1.2-2' }}
+              </strong>
+
+              <button
+                type="button"
+                class="icon-button"
+                title="Modifica"
+                (click)="editPosition(position)">
+                Modifica
+              </button>
+
+              <button
+                type="button"
+                class="icon-button delete-action"
+                title="Elimina"
+                (click)="deletePosition(position.id)">
+                Elimina
+              </button>
+            </div>
+
+          </div>
+
+          <p
+            class="empty-positions"
+            *ngIf="getPositions(pillar.id).length === 0">
+            Nessuna posizione registrata.
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="add-pillar-button"
+          (click)="startPositionForPillar(pillar.id)">
+          + Aggiungi posizione
+      </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FORM POSIZIONE -->
+  <section class="position-form-section">
+
+    <h2>
+      {{ editingPositionId ? 'Modifica posizione' : 'Nuova posizione' }}
+    </h2>
+
+    <form (ngSubmit)="addPosition()">
+
+      <label>
+        Pilastro
+
+        <select
+          name="pillar"
+          [(ngModel)]="positionForm.pillar"
+          required>
+
+          <option value="LIQUIDITY">Primo pilastro - Liquidità</option>
+          <option value="DEPOSITS">Secondo pilastro - Conti deposito</option>
+          <option value="BONDS">Terzo pilastro - Obbligazioni</option>
+          <option value="STOCKS_ETF">Quarto pilastro - Stock e ETF</option>
+
+        </select>
+      </label>
+
+      <label>
+        Nome posizione
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="positionForm.name"
+          placeholder="Es. Conto corrente principale"
+          required>
+      </label>
+
+      <label>
+        Banca / Broker
+
+        <input
+          type="text"
+          name="institution"
+          [(ngModel)]="positionForm.institution"
+          placeholder="Es. Fineco, Intesa Sanpaolo">
+      </label>
+
+      <label>
+        Valore attuale (€)
+
+        <input
+          type="number"
+          name="amount"
+          [(ngModel)]="positionForm.amount"
+          min="0"
+          step="0.01"
+          placeholder="0.00"
+          required>
+      </label>
+
+      <label>
+        Note
+
+        <input
+          type="text"
+          name="notes"
+          [(ngModel)]="positionForm.notes"
+          placeholder="Note facoltative">
+      </label>
+
+      <div class="form-actions">
+
+        <button type="submit">
+          {{ editingPositionId ? 'Salva modifiche' : 'Aggiungi posizione' }}
+        </button>
+
+        <button
+          type="button"
+          class="cancel-button"
+          *ngIf="editingPositionId"
+          (click)="cancelPositionEdit()">
+          Annulla
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
 
   <!-- FORM NUOVA TRANSAZIONE -->
   <section class="transaction-form-section">
@@ -210,12 +356,10 @@
       class="transaction-years"
       *ngIf="!loading && groupedTransactions.length > 0">
 
-      <!-- CICLO ANNI -->
       <div
         class="transaction-year"
         *ngFor="let yearGroup of groupedTransactions">
 
-        <!-- INTESTAZIONE ANNO -->
         <button
           type="button"
           class="year-header"
@@ -244,17 +388,14 @@
 
         </button>
 
-        <!-- CONTENUTO ANNO -->
         <div
           class="year-content"
           *ngIf="isYearExpanded(yearGroup.year)">
 
-          <!-- CICLO MESI -->
           <div
             class="transaction-month"
             *ngFor="let monthGroup of yearGroup.months">
 
-            <!-- INTESTAZIONE MESE -->
             <button
               type="button"
               class="month-header"
@@ -283,7 +424,6 @@
 
             </button>
 
-            <!-- TRANSAZIONI DEL MESE -->
             <div
               class="month-content"
               *ngIf="isMonthExpanded(yearGroup.year, monthGroup.month)">
@@ -294,9 +434,7 @@
 
                 <div class="transaction-info">
 
-                  <h3>
-                    {{ transaction.description }}
-                  </h3>
+                  <h3>{{ transaction.description }}</h3>
 
                   <p>
                     {{ transaction.category }}
@@ -336,66 +474,6 @@
           </div>
 
         </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- STORICO PATRIMONIO -->
-  <section class="wealth-history-section">
-
-    <h2>Storico patrimonio</h2>
-
-    <p *ngIf="!wealth.history || wealth.history.length === 0">
-      Non ci sono ancora aggiornamenti registrati.
-    </p>
-
-    <div
-      class="wealth-history-list"
-      *ngIf="wealth.history && wealth.history.length > 0">
-
-      <div
-        class="wealth-history-item"
-        *ngFor="let entry of wealth.history; let i = index">
-
-        <div class="wealth-history-info">
-
-          <h3>
-            {{ entry.amount | currency:'EUR':'symbol':'1.2-2' }}
-          </h3>
-
-          <p>
-            {{ entry.updatedAt | date:'dd/MM/yyyy - HH:mm' }}
-          </p>
-
-        </div>
-
-        <div
-          class="wealth-history-difference"
-          *ngIf="i < wealth.history.length - 1">
-
-          <span
-            [class.income]="entry.amount - wealth.history[i + 1].amount > 0"
-            [class.expense]="entry.amount - wealth.history[i + 1].amount < 0">
-
-            {{ entry.amount - wealth.history[i + 1].amount > 0 ? '+' : '' }}
-
-            {{
-              (entry.amount - wealth.history[i + 1].amount)
-                | currency:'EUR':'symbol':'1.2-2'
-            }}
-
-          </span>
-
-        </div>
-
-        <span
-          class="first-record"
-          *ngIf="i === wealth.history.length - 1">
-          Primo aggiornamento
-        </span>
 
       </div>
 

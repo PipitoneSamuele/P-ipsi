@@ -1,5 +1,6 @@
-package it.finance.service.finance;
+package it.finance.service.finance.controllers;
 
+import it.finance.service.finance.services.WealthService;
 import it.finance.service.model.Wealth;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
