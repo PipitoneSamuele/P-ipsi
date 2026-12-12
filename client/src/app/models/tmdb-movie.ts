@@ -5,4 +5,6 @@ export interface TmdbMovie {
   overview: string;
   poster_path: string | null;
   genre: string;
+  runtime: number;
+  director: string;
 }

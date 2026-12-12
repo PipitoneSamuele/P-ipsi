@@ -77,6 +77,7 @@ public class TmdbService {
 
             if (movie instanceof ObjectNode movieObject) {
 
+                // Recupero generi
                 JsonNode genreIds = movie.get("genre_ids");
 
                 List<String> genreNames = new ArrayList<>();
@@ -100,9 +101,58 @@ public class TmdbService {
                 }
 
                 movieObject.put("genre", String.join(", ", genreNames));
+
+                // Recupero dettagli film
+                int movieId = movieObject.get("id").asInt();
+
+                JsonNode details = getMovieDetails(movieId);
+
+                // Durata
+                JsonNode runtime = details.get("runtime");
+
+                if (runtime != null && !runtime.isNull()) {
+                    movieObject.put("runtime", runtime.asInt());
+                }
+
+                // Regista
+                JsonNode credits = details.get("credits");
+
+                if (credits != null) {
+
+                    JsonNode crew = credits.get("crew");
+
+                    if (crew != null && crew.isArray()) {
+
+                        for (JsonNode person : crew) {
+
+                            if ("Director".equals(person.path("job").asText())) {
+
+                                movieObject.put(
+                                        "director",
+                                        person.path("name").asText()
+                                );
+
+                                break;
+                            }
+                        }
+                    }
+                }
             }
         }
 
         return result;
+    }
+
+    private JsonNode getMovieDetails(int movieId) {
+
+        return restClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/movie/{id}")
+                        .queryParam("language", "it-IT")
+                        .queryParam("append_to_response", "credits")
+                        .queryParam("api_key", apiKey)
+                        .build(movieId))
+                .retrieve()
+                .body(JsonNode.class);
     }
 }

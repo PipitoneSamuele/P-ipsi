@@ -20,8 +20,7 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Ristruttura homepage, non so ancora come. Prendi spunto online
   - Aggiungi tabs mancanti
 - Film:
-  - Migliora filtri e ricerca. Puoi copiare da /collections che son fatte bene
-  - Durata film e regista sono in una chiamata REST a parte, inserisci la gestione
+  - Durata film e regista sono in una chiamata REST a parte, fixed ma da gestire meglio le chiamate perche' ora e' lento e ne partono troppe
   - In ricerca quando aggiungi un film che hai gia' visto ti blocca subito, non quando lo devi inserire
   - Quando selezioni un film togli la scritta nessun risultato disponibile. (bug)
   - Voto da 1 a 10, senza stelline
@@ -47,3 +46,8 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
+
+## Idee future
+
+- Note personali, magari divise per argomento/tag e ricercabili
+- Libri letti con frasi sottolineate e commentabili

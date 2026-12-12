@@ -1,4 +1,3 @@
-
 import { WatchEntry } from './watch-entry';
 
 export interface Film {

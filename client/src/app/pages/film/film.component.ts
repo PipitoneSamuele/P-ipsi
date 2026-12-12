@@ -322,7 +322,12 @@ export class FilmComponent implements OnInit {
 
     this.newFilm.genre = movie.genre || '';
 
+    // Nuovi campi: regista e durata
+    this.newFilm.director = movie.director || '';
+    this.newFilm.duration = movie.runtime || 0;
+
     this.tmdbResults = [];
     this.tmdbSearchTerm = movie.title;
   }
+
 }

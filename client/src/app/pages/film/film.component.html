@@ -172,6 +172,14 @@
                       <span>{{ movie.genre }}</span>
                     }
 
+                    @if (movie.director) {
+                      <span>Regia: {{ movie.director }}</span>
+                    }
+
+                    @if (movie.runtime) {
+                      <span>Durata: {{ movie.runtime }} min</span>
+                    }
+
                   </div>
 
                   <span class="tmdb-select-label">
@@ -504,6 +512,22 @@
           />
 
           <h3>{{ film.title }}</h3>
+
+          <div class="film-info">
+
+            @if (film.director) {
+              <span class="film-director">
+                {{ film.director }}
+              </span>
+            }
+
+            @if (film.duration) {
+              <span class="film-duration">
+                {{ film.duration }} min
+              </span>
+            }
+
+          </div>
 
           <!-- Voto dell'ultima visione -->
           @if (film.watchHistory.length > 0) {
