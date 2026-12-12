@@ -2,8 +2,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { PokemonCard, PokemonCollection } from '../../../core/models/pokemon';
-import { PokemonService } from '../../../services/pokemon.service';
 import { FormsModule } from '@angular/forms';
+import { PokemonService } from '../../../core/services/pokemon.service';
 
 @Component({
   selector: 'app-pokemon',

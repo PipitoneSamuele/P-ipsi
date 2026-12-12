@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { Book, BooksService, BookStatus } from '../../../services/books.service';
+import { Book, BooksService, BookStatus } from '../../../core/services/books.service';
 
 type StatusFilter = 'all' | BookStatus;
 

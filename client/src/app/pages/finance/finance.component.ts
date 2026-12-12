@@ -10,10 +10,8 @@ import {
   Position,
   YearGroup
 } from '../../core/models/position';
-
-
-import { TransactionService } from '../../services/transaction.service';
-import { PositionService } from '../../services/position.service';
+import { TransactionService } from '../../core/services/transaction.service';
+import { PositionService } from '../../core/services/position.service';
 
 @Component({
   selector: 'app-finance',

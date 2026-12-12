@@ -6,8 +6,8 @@ import { RouterLink } from '@angular/router';
 
 import { Film } from '../../core/models/film';
 import { WatchEntry } from '../../core/models/watch-entry';
-import { FilmService } from '../../services/film.service';
 import { TmdbMovie } from '../../core/models/tmdb-movie';
+import { FilmService } from '../../core/services/film.service';
 
 @Component({
   selector: 'app-film',
