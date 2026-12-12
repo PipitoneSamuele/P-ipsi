@@ -1,6 +1,7 @@
 
 import { Component, OnInit } from '@angular/core';
-import { Coin, CoinsService, CoinStatus, CoinType } from '../../../services/coin.service';
+import { Coin, CoinStatus, CoinType } from '../../../models/coin';
+import { CoinsService } from '../../../services/coin.service';
 
 type TypeFilter = 'all' | CoinType;
 type StatusFilter = 'all' | CoinStatus;

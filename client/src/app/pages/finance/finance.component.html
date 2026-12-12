@@ -3,7 +3,6 @@
   <!-- HEADER -->
   <header class="finance-header">
     <h1>PERSONAL FINANCE</h1>
-    <p>Gestisci il tuo patrimonio e monitora le tue finanze.</p>
   </header>
 
   <!-- RIEPILOGO PATRIMONIO -->
@@ -30,22 +29,6 @@
       </div>
     </div>
 
-    <div class="summary-card">
-      <span>Entrate totali</span>
-      <h2 class="income">
-        {{ getTotal('INCOME') | currency:'EUR':'symbol':'1.2-2' }}
-      </h2>
-      <p>Totale delle entrate registrate</p>
-    </div>
-
-    <div class="summary-card">
-      <span>Uscite totali</span>
-      <h2 class="expense">
-        {{ getTotal('EXPENSE') | currency:'EUR':'symbol':'1.2-2' }}
-      </h2>
-      <p>Totale delle uscite registrate</p>
-    </div>
-
   </section>
 
   <!-- MESSAGGI -->
@@ -67,7 +50,6 @@
     <div class="section-heading">
       <div>
         <h2>Il mio patrimonio</h2>
-        <p>Distribuzione delle tue posizioni finanziarie.</p>
       </div>
     </div>
 
@@ -212,7 +194,7 @@
       </button>
 
       <h2 id="transaction-modal-title">
-        {{ editingTransactionId ? 'Modifica transazione' : 'Nuova transazione' }}
+        {{ editingTransactionId ? 'Modifica uscita' : 'Nuova uscita' }}
       </h2>
 
       <form (ngSubmit)="addTransaction()">
@@ -260,7 +242,7 @@
 
         <div class="form-actions">
           <button type="submit">
-            {{ editingTransactionId ? 'Salva modifiche' : 'Aggiungi transazione' }}
+            {{ editingTransactionId ? 'Salva modifiche' : 'Aggiungi uscita' }}
           </button>
 
           <button type="button" class="cancel-button" (click)="closeTransactionModal()">
@@ -273,26 +255,25 @@
     </section>
   </div>
 
-  <!-- STORICO TRANSAZIONI -->
+  <!-- STORICO USCITE -->
   <section class="transactions-section">
 
     <div class="section-heading">
       <div>
-        <h2>Storico transazioni</h2>
-        <p>Consulta e gestisci le tue entrate e uscite.</p>
+        <h2>Storico uscite</h2>
       </div>
 
       <button type="button" class="add-pillar-button" (click)="openTransactionModal()">
-        + Nuova transazione
+        + Nuova uscita
       </button>
     </div>
 
     <p *ngIf="loading">
-      Caricamento transazioni...
+      Caricamento uscite...
     </p>
 
     <p *ngIf="!loading && transactions.length === 0">
-      Non hai ancora registrato transazioni.
+      Non hai ancora registrato uscite.
     </p>
 
     <div class="transaction-years" *ngIf="!loading && groupedTransactions.length > 0">

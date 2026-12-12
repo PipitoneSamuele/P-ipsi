@@ -341,7 +341,7 @@ export class FinanceComponent implements OnInit {
       error: (error) => {
         console.error(error);
         this.errorMessage =
-          'Impossibile caricare le transazioni.';
+          'Impossibile caricare le uscite.';
         this.loading = false;
       }
     });
