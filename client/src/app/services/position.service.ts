@@ -22,10 +22,7 @@ export class PositionService {
     return this.http.post<Position>(this.apiUrl, position);
   }
 
-  updatePosition(
-    id: string,
-    position: Position
-  ): Observable<Position> {
+  updatePosition(id: string, position: Position): Observable<Position> {
     return this.http.put<Position>(
       `${this.apiUrl}/${id}`,
       position

@@ -1,4 +1,3 @@
-
 <div class="books-page">
 
   <!-- Header -->
@@ -57,14 +56,12 @@
     </div>
 
     <div class="progress-track">
-      <div
-        class="progress-fill"
-        [style.width.%]="completionPercentage">
+      <div class="progress-fill" [style.width.%]="completionPercentage">
       </div>
     </div>
 
     <span class="progress-caption">
-      {{ completionPercentage }}% 
+      {{ completionPercentage }}%
     </span>
   </section>
 
@@ -84,33 +81,24 @@
 
       <div class="filter-list">
         @for (item of series; track item) {
-          <button
-            class="filter-button"
-            [class.active]="selectedSeries === item"
-            (click)="selectSeries(item)">
-            {{ item }}
-          </button>
+        <button class="filter-button" [class.active]="selectedSeries === item" (click)="selectSeries(item)">
+          {{ item }}
+        </button>
         }
       </div>
     </div>
 
     <!-- Status filters -->
     <div class="status-filters">
-      <button
-        [class.active]="selectedStatus === 'all'"
-        (click)="selectStatus('all')">
+      <button [class.active]="selectedStatus === 'all'" (click)="selectStatus('all')">
         Tutti
       </button>
 
-      <button
-        [class.active]="selectedStatus === 'possessed'"
-        (click)="selectStatus('possessed')">
+      <button [class.active]="selectedStatus === 'possessed'" (click)="selectStatus('possessed')">
         Posseduti
       </button>
 
-      <button
-        [class.active]="selectedStatus === 'missing'"
-        (click)="selectStatus('missing')">
+      <button [class.active]="selectedStatus === 'missing'" (click)="selectStatus('missing')">
         Mancanti
       </button>
     </div>
@@ -119,60 +107,52 @@
     <div class="books-grid">
 
       @for (book of filteredBooks; track book.id) {
-        <article class="book-card">
+      <article class="book-card">
 
-          <div
-            class="book-cover"
-            [style.background]="book.color">
+        <div class="book-cover" [style.background]="book.color">
 
-            <span class="cover-series">PICCOLI BRIVIDI</span>
+          <span class="cover-series">PICCOLI BRIVIDI</span>
 
-            <div class="cover-title">
-              {{ book.title }}
-            </div>
+          <div class="cover-title">
+            {{ book.title }}
+          </div>
 
-            <span class="cover-number">
-              N. {{ book.number }}
+          <span class="cover-number">
+            N. {{ book.number }}
+          </span>
+
+          <span class="cover-decoration">👻</span>
+        </div>
+
+        <div class="book-info">
+          <span class="book-series">{{ book.series }}</span>
+
+          <h3>{{ book.title }}</h3>
+
+          <div class="book-footer">
+            <span class="book-status" [class.owned]="book.status === 'possessed'" [class.missing]="book.status === 'missing'">
+
+              {{ book.status === 'possessed' ? 'Posseduto' : 'Mancante' }}
+
             </span>
 
-            <span class="cover-decoration">👻</span>
-          </div>
-
-          <div class="book-info">
-            <span class="book-series">{{ book.series }}</span>
-
-            <h3>{{ book.title }}</h3>
-
-            <div class="book-footer">
-              <span
-                class="book-status"
-                [class.owned]="book.status === 'possessed'"
-                [class.missing]="book.status === 'missing'">
-
-                {{ book.status === 'possessed' ? 'Posseduto' : 'Mancante' }}
-
-              </span>
-
-              <button
-                class="status-button"
-                [title]="book.status === 'possessed'
+            <button class="status-button" [title]="book.status === 'possessed'
                   ? 'Segna come mancante'
-                  : 'Segna come posseduto'"
-                (click)="toggleStatus(book)">
+                  : 'Segna come posseduto'" (click)="toggleStatus(book)">
 
-                {{ book.status === 'possessed' ? '✓' : '+' }}
+              {{ book.status === 'possessed' ? '✓' : '+' }}
 
-              </button>
-            </div>
+            </button>
           </div>
-
-        </article>
-      } @empty {
-        <div class="empty-state">
-          <span>📚</span>
-          <h3>Nessun libro trovato</h3>
-          <p>Prova a modificare i filtri selezionati.</p>
         </div>
+
+      </article>
+      } @empty {
+      <div class="empty-state">
+        <span>📚</span>
+        <h3>Nessun libro trovato</h3>
+        <p>Prova a modificare i filtri selezionati.</p>
+      </div>
       }
 
     </div>

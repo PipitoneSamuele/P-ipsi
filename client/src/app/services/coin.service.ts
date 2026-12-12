@@ -2,21 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
-export type CoinType = 'ordinary' | 'commemorative';
-export type CoinStatus = 'possessed' | 'missing';
-
-export interface Coin {
-  id: number;
-  country: string;
-  year: number;
-  value: string;
-  type: CoinType;
-  status: CoinStatus;
-  theme: string;
-  color: string;
-  symbol: string;
-}
+import { Coin, CoinStatus } from '../models/coin';
 
 @Injectable({
   providedIn: 'root'

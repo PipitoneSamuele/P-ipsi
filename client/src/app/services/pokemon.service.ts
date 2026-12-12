@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Transaction } from '../models/transaction';
 import { PokemonCollection } from '../models/pokemon';
 
 @Injectable({
@@ -19,20 +18,13 @@ export class PokemonService {
     );
   }
 
-  updateCardOwnership(
-    collectionId: number,
-    cardId: number,
-    owned: boolean
-  ): Observable<void> {
+  updateCardOwnership(collectionId: number, cardId: number, owned: boolean): Observable<void> {
     return this.http.put<void>(
       `${this.apiUrl}/collections/${collectionId}/cards/${cardId}`,
       null,
-      {
-        params: { owned }
-      }
+      { params: { owned } }
     );
   }
-
 
   deleteCollection(collectionId: number): Observable<void> {
     return this.http.delete<void>(

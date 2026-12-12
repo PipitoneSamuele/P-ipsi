@@ -1,4 +1,3 @@
-
 <div class="finance-page">
 
   <!-- HEADER -->
@@ -18,11 +17,7 @@
       </h2>
 
       <div class="wealth-distribution">
-        <div
-          *ngFor="let pillar of pillars"
-          class="distribution-segment"
-          [ngClass]="pillar.color"
-          [style.width.%]="getPillarPercentage(pillar.id)">
+        <div *ngFor="let pillar of pillars" class="distribution-segment" [ngClass]="pillar.color" [style.width.%]="getPillarPercentage(pillar.id)">
         </div>
       </div>
 
@@ -57,11 +52,7 @@
   <div class="success" *ngIf="successMessage">
     <span>{{ successMessage }}</span>
 
-    <button
-      type="button"
-      class="close-message"
-      aria-label="Chiudi messaggio"
-      (click)="successMessage = ''">
+    <button type="button" class="close-message" aria-label="Chiudi messaggio" (click)="successMessage = ''">
       &times;
     </button>
   </div>
@@ -86,10 +77,7 @@
 
     <div class="pillars-grid" *ngIf="!loadingPositions">
 
-      <div
-        class="pillar-card"
-        *ngFor="let pillar of pillars"
-        [ngClass]="pillar.color">
+      <div class="pillar-card" *ngFor="let pillar of pillars" [ngClass]="pillar.color">
 
         <div class="pillar-header">
           <div>
@@ -108,9 +96,7 @@
 
         <div class="pillar-positions">
 
-          <div
-            class="position-item"
-            *ngFor="let position of getPositions(pillar.id)">
+          <div class="position-item" *ngFor="let position of getPositions(pillar.id)">
 
             <div class="position-info">
               <strong>{{ position.name }}</strong>
@@ -126,39 +112,26 @@
                 {{ position.amount | currency:'EUR':'symbol':'1.2-2' }}
               </strong>
 
-              <button
-                type="button"
-                class="icon-button"
-                title="Modifica"
-                (click)="editPosition(position)">
+              <button type="button" class="icon-button" title="Modifica" (click)="editPosition(position)">
                 Modifica
               </button>
 
-              <button
-                type="button"
-                class="icon-button delete-action"
-                title="Elimina"
-                (click)="deletePosition(position.id)">
+              <button type="button" class="icon-button delete-action" title="Elimina" (click)="deletePosition(position.id)">
                 Elimina
               </button>
             </div>
 
           </div>
 
-          <p
-            class="empty-positions"
-            *ngIf="getPositions(pillar.id).length === 0">
+          <p class="empty-positions" *ngIf="getPositions(pillar.id).length === 0">
             Nessuna posizione registrata.
           </p>
 
         </div>
 
-        <button
-          type="button"
-          class="add-pillar-button"
-          (click)="startPositionForPillar(pillar.id)">
+        <button type="button" class="add-pillar-button" (click)="startPositionForPillar(pillar.id)">
           + Aggiungi posizione
-      </button>
+        </button>
 
       </div>
 
@@ -167,23 +140,11 @@
   </section>
 
   <!-- MODAL POSIZIONE -->
-  <div
-    class="modal-overlay"
-    *ngIf="showPositionModal"
-    (click)="closePositionModal()">
+  <div class="modal-overlay" *ngIf="showPositionModal" (click)="closePositionModal()">
 
-    <section
-      class="modal-content position-form-section"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="position-modal-title"
-      (click)="$event.stopPropagation()">
+    <section class="modal-content position-form-section" role="dialog" aria-modal="true" aria-labelledby="position-modal-title" (click)="$event.stopPropagation()">
 
-      <button
-        type="button"
-        class="modal-close"
-        aria-label="Chiudi finestra"
-        (click)="closePositionModal()">
+      <button type="button" class="modal-close" aria-label="Chiudi finestra" (click)="closePositionModal()">
         &times;
       </button>
 
@@ -196,10 +157,7 @@
         <label>
           Pilastro
 
-          <select
-            name="pillar"
-            [(ngModel)]="positionForm.pillar"
-            required>
+          <select name="pillar" [(ngModel)]="positionForm.pillar" required>
 
             <option value="LIQUIDITY">Primo pilastro - Liquidità</option>
             <option value="DEPOSITS">Secondo pilastro - Conti deposito</option>
@@ -212,35 +170,19 @@
         <label>
           Nome posizione
 
-          <input
-            type="text"
-            name="name"
-            [(ngModel)]="positionForm.name"
-            placeholder="Es. Conto corrente principale"
-            required>
+          <input type="text" name="name" [(ngModel)]="positionForm.name" placeholder="Es. Conto corrente principale" required>
         </label>
 
         <label>
           Banca / Broker
 
-          <input
-            type="text"
-            name="institution"
-            [(ngModel)]="positionForm.institution"
-            placeholder="Es. Fineco, Intesa Sanpaolo">
+          <input type="text" name="institution" [(ngModel)]="positionForm.institution" placeholder="Es. Fineco, Intesa Sanpaolo">
         </label>
 
         <label>
           Valore attuale (€)
 
-          <input
-            type="number"
-            name="amount"
-            [(ngModel)]="positionForm.amount"
-            min="0"
-            step="0.01"
-            placeholder="0.00"
-            required>
+          <input type="number" name="amount" [(ngModel)]="positionForm.amount" min="0" step="0.01" placeholder="0.00" required>
         </label>
 
         <div class="form-actions">
@@ -249,10 +191,7 @@
             {{ editingPositionId ? 'Salva modifiche' : 'Aggiungi posizione' }}
           </button>
 
-          <button
-            type="button"
-            class="cancel-button"
-            (click)="closePositionModal()">
+          <button type="button" class="cancel-button" (click)="closePositionModal()">
             Annulla
           </button>
 
@@ -264,23 +203,11 @@
   </div>
 
   <!-- MODAL NUOVA / MODIFICA TRANSAZIONE -->
-  <div
-    class="modal-overlay"
-    *ngIf="showTransactionModal"
-    (click)="closeTransactionModal()">
+  <div class="modal-overlay" *ngIf="showTransactionModal" (click)="closeTransactionModal()">
 
-    <section
-      class="modal-content transaction-form-section"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="transaction-modal-title"
-      (click)="$event.stopPropagation()">
+    <section class="modal-content transaction-form-section" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title" (click)="$event.stopPropagation()">
 
-      <button
-        type="button"
-        class="modal-close"
-        aria-label="Chiudi finestra"
-        (click)="closeTransactionModal()">
+      <button type="button" class="modal-close" aria-label="Chiudi finestra" (click)="closeTransactionModal()">
         &times;
       </button>
 
@@ -293,34 +220,19 @@
         <label>
           Descrizione
 
-          <input
-            type="text"
-            name="description"
-            [(ngModel)]="newTransaction.description"
-            placeholder="Es. Stipendio, spesa supermercato"
-            required>
+          <input type="text" name="description" [(ngModel)]="newTransaction.description" placeholder="Es. Stipendio, spesa supermercato" required>
         </label>
 
         <label>
           Importo (€)
 
-          <input
-            type="number"
-            name="amount"
-            [(ngModel)]="newTransaction.amount"
-            min="0.01"
-            step="0.01"
-            placeholder="0.00"
-            required>
+          <input type="number" name="amount" [(ngModel)]="newTransaction.amount" min="0.01" step="0.01" placeholder="0.00" required>
         </label>
 
         <label>
           Tipo
 
-          <select
-            name="type"
-            [(ngModel)]="newTransaction.type"
-            required>
+          <select name="type" [(ngModel)]="newTransaction.type" required>
 
             <option value="INCOME">Entrata</option>
             <option value="EXPENSE">Uscita</option>
@@ -331,32 +243,19 @@
         <label>
           Categoria
 
-          <input
-            type="text"
-            name="category"
-            [(ngModel)]="newTransaction.category"
-            placeholder="Es. Casa, Alimentari, Lavoro"
-            required>
+          <input type="text" name="category" [(ngModel)]="newTransaction.category" placeholder="Es. Casa, Alimentari, Lavoro" required>
         </label>
 
         <label>
           Data
 
-          <input
-            type="date"
-            name="date"
-            [(ngModel)]="newTransaction.date"
-            required>
+          <input type="date" name="date" [(ngModel)]="newTransaction.date" required>
         </label>
 
         <label>
           Note
 
-          <input
-            type="text"
-            name="notes"
-            [(ngModel)]="newTransaction.notes"
-            placeholder="Note facoltative">
+          <input type="text" name="notes" [(ngModel)]="newTransaction.notes" placeholder="Note facoltative">
         </label>
 
         <div class="form-actions">
@@ -364,10 +263,7 @@
             {{ editingTransactionId ? 'Salva modifiche' : 'Aggiungi transazione' }}
           </button>
 
-          <button
-            type="button"
-            class="cancel-button"
-            (click)="closeTransactionModal()">
+          <button type="button" class="cancel-button" (click)="closeTransactionModal()">
             Annulla
           </button>
         </div>
@@ -386,10 +282,7 @@
         <p>Consulta e gestisci le tue entrate e uscite.</p>
       </div>
 
-      <button
-        type="button"
-        class="add-pillar-button"
-        (click)="openTransactionModal()">
+      <button type="button" class="add-pillar-button" (click)="openTransactionModal()">
         + Nuova transazione
       </button>
     </div>
@@ -402,19 +295,11 @@
       Non hai ancora registrato transazioni.
     </p>
 
-    <div
-      class="transaction-years"
-      *ngIf="!loading && groupedTransactions.length > 0">
+    <div class="transaction-years" *ngIf="!loading && groupedTransactions.length > 0">
 
-      <div
-        class="transaction-year"
-        *ngFor="let yearGroup of groupedTransactions">
+      <div class="transaction-year" *ngFor="let yearGroup of groupedTransactions">
 
-        <button
-          type="button"
-          class="year-header"
-          (click)="toggleYear(yearGroup.year)"
-          [attr.aria-expanded]="isYearExpanded(yearGroup.year)">
+        <button type="button" class="year-header" (click)="toggleYear(yearGroup.year)" [attr.aria-expanded]="isYearExpanded(yearGroup.year)">
 
           <span class="year-title">
             {{ yearGroup.year }}
@@ -438,19 +323,11 @@
 
         </button>
 
-        <div
-          class="year-content"
-          *ngIf="isYearExpanded(yearGroup.year)">
+        <div class="year-content" *ngIf="isYearExpanded(yearGroup.year)">
 
-          <div
-            class="transaction-month"
-            *ngFor="let monthGroup of yearGroup.months">
+          <div class="transaction-month" *ngFor="let monthGroup of yearGroup.months">
 
-            <button
-              type="button"
-              class="month-header"
-              (click)="toggleMonth(yearGroup.year, monthGroup.month)"
-              [attr.aria-expanded]="isMonthExpanded(yearGroup.year, monthGroup.month)">
+            <button type="button" class="month-header" (click)="toggleMonth(yearGroup.year, monthGroup.month)" [attr.aria-expanded]="isMonthExpanded(yearGroup.year, monthGroup.month)">
 
               <span class="month-title">
                 {{ getMonthName(monthGroup.month) }}
@@ -474,13 +351,9 @@
 
             </button>
 
-            <div
-              class="month-content"
-              *ngIf="isMonthExpanded(yearGroup.year, monthGroup.month)">
+            <div class="month-content" *ngIf="isMonthExpanded(yearGroup.year, monthGroup.month)">
 
-              <div
-                class="transaction-item"
-                *ngFor="let transaction of monthGroup.transactions">
+              <div class="transaction-item" *ngFor="let transaction of monthGroup.transactions">
 
                 <div class="transaction-info">
 
@@ -500,28 +373,18 @@
 
                 <div class="transaction-actions">
 
-                  <strong
-                    [class.income]="transaction.type === 'INCOME'"
-                    [class.expense]="transaction.type === 'EXPENSE'">
+                  <strong [class.income]="transaction.type === 'INCOME'" [class.expense]="transaction.type === 'EXPENSE'">
 
                     {{ transaction.type === 'INCOME' ? '+' : '-' }}
                     {{ transaction.amount | currency:'EUR':'symbol':'1.2-2' }}
 
                   </strong>
 
-                  <button
-                    type="button"
-                    class="icon-button"
-                    title="Modifica"
-                    (click)="editTransaction(transaction)">
+                  <button type="button" class="icon-button" title="Modifica" (click)="editTransaction(transaction)">
                     Modifica
                   </button>
 
-                  <button
-                    type="button"
-                    class="icon-button delete-action"
-                    title="Elimina"
-                    (click)="deleteTransaction(transaction.id)">
+                  <button type="button" class="icon-button delete-action" title="Elimina" (click)="deleteTransaction(transaction.id)">
                     Elimina
                   </button>
 

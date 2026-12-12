@@ -1,4 +1,3 @@
-
 <div class="coins-page">
 
   <header class="page-header">
@@ -27,9 +26,7 @@
       </div>
 
       <div class="overview-progress">
-        <div
-          class="overview-progress-fill"
-          [style.width.%]="getCompletionByType('ordinary')">
+        <div class="overview-progress-fill" [style.width.%]="getCompletionByType('ordinary')">
         </div>
       </div>
 
@@ -73,9 +70,7 @@
       </div>
 
       <div class="overview-progress">
-        <div
-          class="overview-progress-fill"
-          [style.width.%]="getCompletionByType('commemorative')">
+        <div class="overview-progress-fill" [style.width.%]="getCompletionByType('commemorative')">
         </div>
       </div>
 
@@ -114,11 +109,7 @@
 
     <div class="category-cards">
 
-      <button
-        type="button"
-        class="category-card"
-        [class.selected]="selectedType === 'all'"
-        (click)="selectType('all')">
+      <button type="button" class="category-card" [class.selected]="selectedType === 'all'" (click)="selectType('all')">
 
         <div class="category-visual all-coins">
           <span>€</span>
@@ -132,11 +123,7 @@
         </div>
       </button>
 
-      <button
-        type="button"
-        class="category-card"
-        [class.selected]="selectedType === 'ordinary'"
-        (click)="selectType('ordinary')">
+      <button type="button" class="category-card" [class.selected]="selectedType === 'ordinary'" (click)="selectType('ordinary')">
 
         <div class="category-visual ordinary-coins">
           <span>1c</span>
@@ -150,11 +137,7 @@
         </div>
       </button>
 
-      <button
-        type="button"
-        class="category-card"
-        [class.selected]="selectedType === 'commemorative'"
-        (click)="selectType('commemorative')">
+      <button type="button" class="category-card" [class.selected]="selectedType === 'commemorative'" (click)="selectType('commemorative')">
 
         <div class="category-visual commemorative-coins">
           <span>2€</span>
@@ -186,36 +169,23 @@
 
       <div class="filter-list">
         @for (country of countries; track country) {
-          <button
-            type="button"
-            class="filter-button"
-            [class.active]="selectedCountry === country"
-            (click)="selectCountry(country)">
-            {{ country }}
-          </button>
+        <button type="button" class="filter-button" [class.active]="selectedCountry === country" (click)="selectCountry(country)">
+          {{ country }}
+        </button>
         }
       </div>
     </div>
 
     <div class="status-filters">
-      <button
-        type="button"
-        [class.active]="selectedStatus === 'all'"
-        (click)="selectStatus('all')">
+      <button type="button" [class.active]="selectedStatus === 'all'" (click)="selectStatus('all')">
         Tutte
       </button>
 
-      <button
-        type="button"
-        [class.active]="selectedStatus === 'possessed'"
-        (click)="selectStatus('possessed')">
+      <button type="button" [class.active]="selectedStatus === 'possessed'" (click)="selectStatus('possessed')">
         Possedute
       </button>
 
-      <button
-        type="button"
-        [class.active]="selectedStatus === 'missing'"
-        (click)="selectStatus('missing')">
+      <button type="button" [class.active]="selectedStatus === 'missing'" (click)="selectStatus('missing')">
         Mancanti
       </button>
     </div>
@@ -223,69 +193,59 @@
     <div class="coins-grid">
 
       @for (coin of filteredCoins; track coin.id) {
-        <article class="coin-card">
+      <article class="coin-card">
 
-          <div class="coin-visual">
-            <div
-              class="coin"
-              [class.copper]="coin.value.includes('cent') && !coin.value.includes('10') && !coin.value.includes('20') && !coin.value.includes('50')"
-              [class.gold]="coin.value.includes('cent') && (coin.value.includes('10') || coin.value.includes('20') || coin.value.includes('50'))"
-              [class.bimetallic]="coin.value.includes('euro')">
+        <div class="coin-visual">
+          <div class="coin" [class.copper]="coin.value.includes('cent') && !coin.value.includes('10') && !coin.value.includes('20') && !coin.value.includes('50')" [class.gold]="coin.value.includes('cent') && (coin.value.includes('10') || coin.value.includes('20') || coin.value.includes('50'))" [class.bimetallic]="coin.value.includes('euro')">
 
-              <div class="coin-inner">
-                <span class="coin-symbol">{{ coin.symbol }}</span>
-                <span class="coin-euro">
-                  {{ coin.value.includes('euro') ? 'EURO' : 'CENT' }}
-                </span>
-              </div>
-
+            <div class="coin-inner">
+              <span class="coin-symbol">{{ coin.symbol }}</span>
+              <span class="coin-euro">
+                {{ coin.value.includes('euro') ? 'EURO' : 'CENT' }}
+              </span>
             </div>
+
+          </div>
+        </div>
+
+        <div class="coin-info">
+
+          <div class="coin-topline">
+            <span class="coin-type">
+              {{ coin.type === 'ordinary' ? 'Ordinaria' : 'Commemorativa' }}
+            </span>
+
+            <span class="coin-year">{{ coin.year }}</span>
           </div>
 
-          <div class="coin-info">
+          <h3>{{ coin.country }}</h3>
+          <p class="coin-theme">{{ coin.theme }}</p>
 
-            <div class="coin-topline">
-              <span class="coin-type">
-                {{ coin.type === 'ordinary' ? 'Ordinaria' : 'Commemorativa' }}
-              </span>
+          <div class="coin-footer">
+            <strong class="coin-value">{{ coin.value }}</strong>
 
-              <span class="coin-year">{{ coin.year }}</span>
-            </div>
+            <span class="coin-status" [class.owned]="coin.status === 'possessed'" [class.missing]="coin.status === 'missing'">
+              {{ coin.status === 'possessed' ? 'Posseduta' : 'Mancante' }}
+            </span>
+          </div>
 
-            <h3>{{ coin.country }}</h3>
-            <p class="coin-theme">{{ coin.theme }}</p>
+          <button type="button" class="toggle-button" (click)="toggleStatus(coin)">
 
-            <div class="coin-footer">
-              <strong class="coin-value">{{ coin.value }}</strong>
-
-              <span
-                class="coin-status"
-                [class.owned]="coin.status === 'possessed'"
-                [class.missing]="coin.status === 'missing'">
-                {{ coin.status === 'possessed' ? 'Posseduta' : 'Mancante' }}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              class="toggle-button"
-              (click)="toggleStatus(coin)">
-
-              {{ coin.status === 'possessed'
+            {{ coin.status === 'possessed'
                 ? 'Segna come mancante'
                 : 'Segna come posseduta' }}
 
-            </button>
+          </button>
 
-          </div>
-
-        </article>
-      } @empty {
-        <div class="empty-state">
-          <span>🪙</span>
-          <h3>Nessuna moneta trovata</h3>
-          <p>Prova a modificare i filtri selezionati.</p>
         </div>
+
+      </article>
+      } @empty {
+      <div class="empty-state">
+        <span>🪙</span>
+        <h3>Nessuna moneta trovata</h3>
+        <p>Prova a modificare i filtri selezionati.</p>
+      </div>
       }
 
     </div>

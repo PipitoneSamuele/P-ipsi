@@ -7,6 +7,4 @@ import { Component } from '@angular/core';
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.sass'
 })
-export class FooterComponent {
-
-}
+export class FooterComponent {}
