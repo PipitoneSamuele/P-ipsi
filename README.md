@@ -10,6 +10,60 @@ Basta fare una modifica e si dovrebbe aggiornare automaticamente l'app nel brows
 ### Microservizi
 Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 
+## REFACTOR:
+
+### Fase 1 — Fondamenta
+
+Obiettivo: stabilire le regole comuni.
+
+- Creare design tokens SaSS.
+- Creare MainLayout.
+- Sistemare sidebar e header.
+
+### Fase 2 — UI Components
+
+Obiettivo: eliminare le incoerenze grafiche.
+
+- Button
+- Input e Textarea
+- Select
+- Modal / Dialog
+- Card
+- Badge
+- EmptyState
+- Loading
+- PageHeader
+
+### Fase 3 — Prima feature pilota
+
+Obiettivo: validare l'architettura su una funzionalità reale.
+
+- Scegliere la sezione Film.
+- Separare Pages e Components.
+- Separare servizi e presentazione.
+- Uniformare gli stili.
+- Verificare che tutte le funzionalità esistenti continuino a funzionare.
+
+### Fase 4 — Migrazione
+
+Obiettivo: portare le altre funzionalità sulla nuova architettura.
+
+- Refactoring Monete.
+- Refactoring Note.
+- Refactoring Dashboard.
+- Eliminazione delle duplicazioni.
+
+### Fase 5 — Consolidamento
+
+Obiettivo: rendere sostenibile l'architettura.
+
+- Test dei componenti condivisi.
+- Test delle funzionalità principali.
+- Controllo responsive.
+- Controllo accessibilità.
+- Eliminazione codice inutilizzato.
+- Documentazione delle convenzioni.
+
 ## WIP:
 - General:
   - Build various proxies and envs to create 2 environment, like local and dev

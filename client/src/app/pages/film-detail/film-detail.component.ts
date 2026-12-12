@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { Film } from '../../models/film';
+import { Film } from '../../core/models/film';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FilmService } from '../../services/film.service';
 import { DatePipe } from '@angular/common';

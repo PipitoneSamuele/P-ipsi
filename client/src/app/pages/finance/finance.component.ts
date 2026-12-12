@@ -3,13 +3,13 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { Transaction } from '../../models/transaction';
+import { Transaction } from '../../core/models/transaction';
 import {
   MonthGroup,
   PillarType,
   Position,
   YearGroup
-} from '../../models/position';
+} from '../../core/models/position';
 
 
 import { TransactionService } from '../../services/transaction.service';

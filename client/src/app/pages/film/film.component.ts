@@ -4,10 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
-import { Film } from '../../models/film';
-import { WatchEntry } from '../../models/watch-entry';
+import { Film } from '../../core/models/film';
+import { WatchEntry } from '../../core/models/watch-entry';
 import { FilmService } from '../../services/film.service';
-import { TmdbMovie } from '../../models/tmdb-movie';
+import { TmdbMovie } from '../../core/models/tmdb-movie';
 
 @Component({
   selector: 'app-film',
