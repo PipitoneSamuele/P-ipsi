@@ -466,3 +466,62 @@
 .film-duration
   font-size: 0.8rem
   color: #888
+
+.rating
+  display: flex
+  gap: 3px
+
+.star
+  font-size: 1.2rem
+  color: #555
+
+  &.full
+    color: #f5b301
+
+  &.half
+    background: linear-gradient(90deg, #f5b301 50%, #555 50%)
+    background-clip: text
+    -webkit-background-clip: text
+    -webkit-text-fill-color: transparent
+
+  &.empty
+    color: #555
+
+.rating-selector
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+
+.rating-option
+  padding: 6px 10px
+  border: 1px solid #555
+  border-radius: 6px
+  background: transparent
+  color: inherit
+  cursor: pointer
+
+  &.selected
+    border-color: #f5b301
+    background: #f5b301
+    color: #222
+
+.rating-preview
+  display: flex
+  gap: 3px
+  margin-top: 8px
+
+.star
+  font-size: 1.2rem
+  color: #555
+
+  &.full
+    color: #f5b301
+
+  &.half
+    background: linear-gradient(90deg, #f5b301 50%, #555 50%)
+    background-clip: text
+    -webkit-background-clip: text
+    -webkit-text-fill-color: transparent
+
+  &.empty
+    color: #555

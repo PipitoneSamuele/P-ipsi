@@ -22,8 +22,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 - Film:
   - Durata film e regista sono in una chiamata REST a parte, fixed ma da gestire meglio le chiamate perche' ora e' lento e ne partono troppe
   - In ricerca quando aggiungi un film che hai gia' visto ti blocca subito, non quando lo devi inserire
-  - Quando selezioni un film togli la scritta nessun risultato disponibile. (bug)
-  - Voto da 1 a 10, senza stelline
   - Migliora graficamente il form di inserimento dati (si puo' creare uno stile condiviso)
   - Migliora graficamente e funzionalmente la cronologia delle visioni. (Puoi creare un componente angular a parte)
   - Migliora graficamente il dettaglio del film

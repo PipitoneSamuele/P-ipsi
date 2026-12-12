@@ -126,10 +126,15 @@ export class FilmComponent implements OnInit {
     });
   }
 
-  getStars(rating: number): string[] {
-    return Array.from({ length: 5 }, (_, index) =>
-      index < rating ? '★' : '☆'
-    );
+  getStars(rating: number): ('full' | 'half' | 'empty')[] {
+    return Array.from({ length: 5 }, (_, index) => {
+      const difference = rating - index;
+
+      if (difference >= 1) return 'full';
+      if (difference >= 0.5) return 'half';
+
+      return 'empty';
+    });
   }
 
   toggleForm(): void {
@@ -205,6 +210,10 @@ export class FilmComponent implements OnInit {
         }
       }
     });
+  }
+
+  setRating(rating: number): void {
+    this.newWatchEntry.rating = rating;
   }
 
   // Conferma il rewatch

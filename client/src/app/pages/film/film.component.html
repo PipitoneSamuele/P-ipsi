@@ -40,11 +40,16 @@
       name="minRatingFilter"
     >
       <option [ngValue]="0">Tutte le valutazioni</option>
-      <option [ngValue]="1">★ 1 stella</option>
-      <option [ngValue]="2">★ 2 stelle</option>
-      <option [ngValue]="3">★ 3 stelle</option>
-      <option [ngValue]="4">★ 4 stelle</option>
-      <option [ngValue]="5">★ 5 stelle</option>
+      <option [ngValue]="0.5">0,5 stelle</option>
+      <option [ngValue]="1">1 stella</option>
+      <option [ngValue]="1.5">1,5 stelle</option>
+      <option [ngValue]="2">2 stelle</option>
+      <option [ngValue]="2.5">2,5 stelle</option>
+      <option [ngValue]="3">3 stelle</option>
+      <option [ngValue]="3.5">3,5 stelle</option>
+      <option [ngValue]="4">4 stelle</option>
+      <option [ngValue]="4.5">4,5 stelle</option>
+      <option [ngValue]="5">5 stelle</option>
     </select>
 
     <!-- Filtro decennio -->
@@ -241,20 +246,32 @@
             Prima visione
           </h3>
 
-          <label for="rating">Voto</label>
+          <label>Voto</label>
 
-          <select
-            id="rating"
-            [(ngModel)]="newWatchEntry.rating"
-            name="rating"
-            required
-          >
-            <option [ngValue]="1">★☆☆☆☆</option>
-            <option [ngValue]="2">★★☆☆☆</option>
-            <option [ngValue]="3">★★★☆☆</option>
-            <option [ngValue]="4">★★★★☆</option>
-            <option [ngValue]="5">★★★★★</option>
-          </select>
+          <div class="rating-selector">
+            @for (rating of [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]; track rating) {
+              <button
+                type="button"
+                class="rating-option"
+                [class.selected]="newWatchEntry.rating === rating"
+                (click)="newWatchEntry.rating = rating"
+                [attr.aria-label]="rating + ' stelle'"
+              >
+                {{ rating }}
+              </button>
+            }
+          </div>
+
+          <div class="rating-preview">
+            @for (star of getStars(newWatchEntry.rating); track $index) {
+              <span
+                class="star"
+                [class.full]="star === 'full'"
+                [class.half]="star === 'half'"
+                [class.empty]="star === 'empty'"
+              >★</span>
+            }
+          </div>
 
           <label for="watchDate">Data di visione</label>
 
@@ -416,22 +433,32 @@
             required
           />
 
-          <label for="rewatchRating">
-            Nuovo voto
-          </label>
+          <label>Nuovo voto</label>
 
-          <select
-            id="rewatchRating"
-            [(ngModel)]="newWatchEntry.rating"
-            name="rewatchRating"
-            required
-          >
-            <option [ngValue]="1">★☆☆☆☆</option>
-            <option [ngValue]="2">★★☆☆☆</option>
-            <option [ngValue]="3">★★★☆☆</option>
-            <option [ngValue]="4">★★★★☆</option>
-            <option [ngValue]="5">★★★★★</option>
-          </select>
+          <div class="rating-selector">
+            @for (rating of [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]; track rating) {
+              <button
+                type="button"
+                class="rating-option"
+                [class.selected]="newWatchEntry.rating === rating"
+                (click)="newWatchEntry.rating = rating"
+                [attr.aria-label]="rating + ' stelle'"
+              >
+                {{ rating }}
+              </button>
+            }
+          </div>
+
+          <div class="rating-preview">
+            @for (star of getStars(newWatchEntry.rating); track $index) {
+              <span
+                class="star"
+                [class.full]="star === 'full'"
+                [class.half]="star === 'half'"
+                [class.empty]="star === 'empty'"
+              >★</span>
+            }
+          </div>
 
           <label for="rewatchReview">
             Recensione della nuova visione
@@ -539,7 +566,14 @@
                 );
                 track $index
               ) {
-                <span>{{ star }}</span>
+
+                <span
+                  class="star"
+                  [class.full]="star === 'full'"
+                  [class.half]="star === 'half'"
+                  [class.empty]="star === 'empty'"
+                >★</span>
+
               }
             </div>
 
