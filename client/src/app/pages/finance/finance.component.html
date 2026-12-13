@@ -86,7 +86,6 @@
               <span *ngIf="position.institution">
                 {{ position.institution }}
               </span>
-
             </div>
 
             <div class="position-actions">
@@ -122,17 +121,9 @@
   </section>
 
   <!-- MODAL POSIZIONE -->
-  <div class="modal-overlay" *ngIf="showPositionModal" (click)="closePositionModal()">
+  <app-modal *ngIf="showPositionModal" [title]="editingPositionId ? 'Modifica posizione' : 'Nuova posizione'" (close)="closePositionModal()">
 
-    <section class="modal-content position-form-section" role="dialog" aria-modal="true" aria-labelledby="position-modal-title" (click)="$event.stopPropagation()">
-
-      <button type="button" class="modal-close" aria-label="Chiudi finestra" (click)="closePositionModal()">
-        &times;
-      </button>
-
-      <h2 id="position-modal-title">
-        {{ editingPositionId ? 'Modifica posizione' : 'Nuova posizione' }}
-      </h2>
+    <section class="position-form-section">
 
       <form (ngSubmit)="addPosition()">
 
@@ -182,20 +173,13 @@
       </form>
 
     </section>
-  </div>
+
+  </app-modal>
 
   <!-- MODAL NUOVA / MODIFICA TRANSAZIONE -->
-  <div class="modal-overlay" *ngIf="showTransactionModal" (click)="closeTransactionModal()">
+  <app-modal *ngIf="showTransactionModal" [title]="editingTransactionId ? 'Modifica uscita' : 'Nuova uscita'" (close)="closeTransactionModal()">
 
-    <section class="modal-content transaction-form-section" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title" (click)="$event.stopPropagation()">
-
-      <button type="button" class="modal-close" aria-label="Chiudi finestra" (click)="closeTransactionModal()">
-        &times;
-      </button>
-
-      <h2 id="transaction-modal-title">
-        {{ editingTransactionId ? 'Modifica uscita' : 'Nuova uscita' }}
-      </h2>
+    <section class="transaction-form-section">
 
       <form (ngSubmit)="addTransaction()">
 
@@ -241,6 +225,7 @@
         </label>
 
         <div class="form-actions">
+
           <button type="submit">
             {{ editingTransactionId ? 'Salva modifiche' : 'Aggiungi uscita' }}
           </button>
@@ -248,12 +233,14 @@
           <button type="button" class="cancel-button" (click)="closeTransactionModal()">
             Annulla
           </button>
+
         </div>
 
       </form>
 
     </section>
-  </div>
+
+  </app-modal>
 
   <!-- STORICO USCITE -->
   <section class="transactions-section">

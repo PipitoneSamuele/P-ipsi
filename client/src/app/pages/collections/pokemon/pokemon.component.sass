@@ -442,46 +442,6 @@
       background: colors.$color-danger
       transform: scale(1.1)
 
-.modal-overlay
-  position: fixed
-  inset: 0
-  z-index: 9999
-  display: flex
-  align-items: center
-  justify-content: center
-  padding: 20px
-  background: rgba(0, 0, 0, 0.75)
-  backdrop-filter: blur(5px)
-
-.collection-modal
-  width: 100%
-  max-width: 520px
-  max-height: 90vh
-  overflow-y: auto
-  padding: 30px
-  border-radius: 20px
-  background: colors.$color-surface
-  color: colors.$color-text-primary
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3)
-  animation: modalAppear 0.2s ease-out
-
-.modal-header
-  display: flex
-  align-items: flex-start
-  justify-content: space-between
-  gap: 20px
-  margin-bottom: 25px
-
-  h2
-    margin: 0 0 8px
-    font-size: 24px
-    color: colors.$color-text-primary
-
-  p
-    margin: 0
-    color: colors.$color-text-secondary
-    font-size: 14px
-
 .collection-form
   display: flex
   flex-direction: column
@@ -516,12 +476,6 @@
   textarea
     resize: vertical
 
-.modal-actions
-  display: flex
-  justify-content: flex-end
-  gap: 12px
-  margin-top: 10px
-
 .cancel-button,
 .save-button
   padding: 11px 20px
@@ -545,26 +499,6 @@
   &:hover
     background: colors.$color-primary-hover
 
-@keyframes modalAppear
-  from
-    opacity: 0
-    transform: translateY(12px) scale(0.97)
-
-  to
-    opacity: 1
-    transform: translateY(0) scale(1)
-
-@media (max-width: 600px)
-  .collection-modal
-    padding: 22px
-    border-radius: 16px
-
-  .modal-actions
-    flex-direction: column-reverse
-
-    button
-      width: 100%
-
 @media (prefers-reduced-motion: reduce)
   .add-button,
   .collection-card,
@@ -578,6 +512,5 @@
   .delete-collection-button:hover
     transform: none
 
-  .collection-detail,
-  .collection-modal
+  .collection-detail
     animation: none

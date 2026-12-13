@@ -9,10 +9,12 @@ import { WatchEntry } from '../../core/models/watch-entry';
 import { TmdbMovie } from '../../core/models/tmdb-movie';
 import { FilmService } from '../../core/services/film.service';
 
+import { ModalComponent } from '../../shared/modal/modal.component';
+
 @Component({
   selector: 'app-film',
   standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink],
+  imports: [FormsModule, DatePipe, RouterLink, ModalComponent],
   templateUrl: './film.component.html',
   styleUrl: './film.component.sass'
 })

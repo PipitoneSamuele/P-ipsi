@@ -1,14 +1,16 @@
 
 import { Component, OnInit } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgIf } from '@angular/common';
 import { PokemonCard, PokemonCollection } from '../../../core/models/pokemon';
 import { FormsModule } from '@angular/forms';
 import { PokemonService } from '../../../core/services/pokemon.service';
 
+import { ModalComponent } from '../../../shared/modal/modal.component';
+
 @Component({
   selector: 'app-pokemon',
   standalone: true,
-  imports: [CurrencyPipe, FormsModule],
+  imports: [CurrencyPipe, FormsModule, ModalComponent, NgIf],
   templateUrl: './pokemon.component.html',
   styleUrl: './pokemon.component.sass'
 })

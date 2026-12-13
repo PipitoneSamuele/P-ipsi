@@ -33,8 +33,10 @@
       </div>
 
       <button class="add-button" type="button" (click)="showNewCollectionModal = true">
+
         <span>+</span>
         Nuova collezione
+
       </button>
     </div>
 
@@ -63,6 +65,7 @@
                 <span>
                   {{ collection.ownedCards }} / {{ collection.totalCards }} carte
                 </span>
+
                 <strong>{{ getCollectionPercentage(collection) }}%</strong>
               </div>
 
@@ -88,7 +91,9 @@
         </button>
 
         <button type="button" class="delete-collection-button" title="Elimina collezione" aria-label="Elimina collezione" (click)="deleteCollection(collection)">
+
           ×
+
         </button>
 
       </div>
@@ -111,7 +116,9 @@
       </div>
 
       <button type="button" class="close-button" (click)="closeCollection()">
+
         ✕
+
       </button>
 
     </div>
@@ -187,62 +194,72 @@
 
   }
 
-  @if (showNewCollectionModal) {
-  <div class="modal-overlay" (click)="showNewCollectionModal = false">
+  <!-- MODAL NUOVA COLLEZIONE -->
+  <app-modal *ngIf="showNewCollectionModal" title="Nuova collezione" (close)="showNewCollectionModal = false">
 
-    <div class="collection-modal" (click)="$event.stopPropagation()">
+    <p>Crea una nuova collezione Pokémon.</p>
 
-      <div class="modal-header">
-        <div>
-          <h2>Nuova collezione</h2>
-          <p>Crea una nuova collezione Pokémon.</p>
-        </div>
+    <form class="collection-form" (ngSubmit)="createCollection()">
 
-        <button type="button" class="close-button" aria-label="Chiudi" (click)="showNewCollectionModal = false">
-          ✕
-        </button>
+      <div class="form-group">
+
+        <label for="collectionName">
+          Nome collezione
+        </label>
+
+        <input id="collectionName" type="text" name="name" [(ngModel)]="newCollection.name" placeholder="Es. Pokémon 151" required>
+
       </div>
 
-      <form class="collection-form" (ngSubmit)="createCollection()">
+      <div class="form-group">
 
-        <div class="form-group">
-          <label for="collectionName">Nome collezione</label>
-          <input id="collectionName" type="text" name="name" [(ngModel)]="newCollection.name" placeholder="Es. Pokémon 151" required>
-        </div>
+        <label for="collectionDescription">
+          Descrizione
+        </label>
 
-        <div class="form-group">
-          <label for="collectionDescription">Descrizione</label>
-          <textarea id="collectionDescription" name="description" [(ngModel)]="newCollection.description" rows="3" placeholder="Descrivi la tua collezione...">
-            </textarea>
-        </div>
+        <textarea id="collectionDescription" name="description" [(ngModel)]="newCollection.description" rows="3" placeholder="Descrivi la tua collezione...">
+        </textarea>
 
-        <div class="form-group">
-          <label for="collectionImage">Immagine</label>
-          <input id="collectionImage" type="text" name="image" [(ngModel)]="newCollection.image" placeholder="URL dell'immagine">
-        </div>
+      </div>
 
-        <div class="form-group">
-          <label for="totalCards">Numero totale di carte</label>
-          <input id="totalCards" type="number" name="totalCards" [(ngModel)]="newCollection.totalCards" min="0" placeholder="Es. 165" required>
-        </div>
+      <div class="form-group">
 
-        <div class="modal-actions">
+        <label for="collectionImage">
+          Immagine
+        </label>
 
-          <button type="button" class="cancel-button" (click)="showNewCollectionModal = false">
-            Annulla
-          </button>
+        <input id="collectionImage" type="text" name="image" [(ngModel)]="newCollection.image" placeholder="URL dell'immagine">
 
-          <button type="submit" class="save-button" [disabled]="isCreatingCollection">
-            {{ isCreatingCollection ? 'Creazione...' : 'Crea collezione' }}
-          </button>
+      </div>
 
-        </div>
+      <div class="form-group">
 
-      </form>
+        <label for="totalCards">
+          Numero totale di carte
+        </label>
 
-    </div>
+        <input id="totalCards" type="number" name="totalCards" [(ngModel)]="newCollection.totalCards" min="0" placeholder="Es. 165" required>
 
-  </div>
-  }
+      </div>
+
+      <div class="modal-actions">
+
+        <button type="button" class="cancel-button" (click)="showNewCollectionModal = false">
+
+          Annulla
+
+        </button>
+
+        <button type="submit" class="save-button" [disabled]="isCreatingCollection">
+
+          {{ isCreatingCollection ? 'Creazione...' : 'Crea collezione' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </app-modal>
 
 </div>

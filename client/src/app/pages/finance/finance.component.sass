@@ -551,60 +551,6 @@
       color: #b91c1c
 
 // ==========================================
-// MODALE
-// ==========================================
-
-.modal-overlay
-  position: fixed
-  inset: 0
-  z-index: 1000
-  display: flex
-  align-items: center
-  justify-content: center
-  padding: 20px
-  background: rgba(15, 23, 42, 0.55)
-  backdrop-filter: blur(3px)
-
-.modal-content
-  position: relative
-  width: 100%
-  max-width: 600px
-  max-height: 90vh
-  overflow-y: auto
-  box-sizing: border-box
-  padding: 28px
-  background: colors.$color-surface
-  border: 1px solid colors.$color-border
-  border-radius: 14px
-  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.2)
-
-  h2
-    margin: 0 40px 24px 0
-    font-size: 25px
-    color: colors.$color-text-primary
-
-.modal-close
-  position: absolute
-  top: 16px
-  right: 16px
-  width: 36px
-  height: 36px
-  display: flex
-  align-items: center
-  justify-content: center
-  border: 1px solid colors.$color-border
-  border-radius: 10px
-  background: colors.$color-background
-  color: colors.$color-text-secondary
-  font-size: 24px
-  cursor: pointer
-  transition: background 0.2s, color 0.2s
-
-  &:hover
-    background: colors.$color-border
-    color: colors.$color-text-primary
-
-// ==========================================
 // RESPONSIVE
 // ==========================================
 
@@ -669,12 +615,3 @@
 
   .transaction-actions
     flex-shrink: 0
-
-  .modal-overlay
-    padding: 12px
-    align-items: flex-end
-
-  .modal-content
-    max-height: 92vh
-    padding: 24px 18px
-    border-radius: 18px 18px 12px 12px
