@@ -97,6 +97,8 @@ export class FinanceComponent implements OnInit {
   showTransactionModal = false;
   editingTransactionId: string | null = null;
 
+  expandedPillars: string[] = [];
+
   constructor(
     private transactionService: TransactionService,
     private positionService: PositionService
@@ -105,6 +107,20 @@ export class FinanceComponent implements OnInit {
   ngOnInit(): void {
     this.loadTransactions();
     this.loadPositions();
+  }
+
+  togglePillar(id: string): void {
+    if (this.isPillarExpanded(id)) {
+      this.expandedPillars = this.expandedPillars.filter(
+        pillarId => pillarId !== id
+      );
+    } else {
+      this.expandedPillars = [...this.expandedPillars, id];
+    }
+  }
+
+  isPillarExpanded(id: string): boolean {
+    return this.expandedPillars.includes(id);
   }
 
   startPositionForPillar(pillar: PillarType): void {

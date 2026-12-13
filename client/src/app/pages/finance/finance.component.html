@@ -5,18 +5,27 @@
     <h1>PERSONAL FINANCE</h1>
   </header>
 
-  <!-- RIEPILOGO PATRIMONIO -->
+  <!-- RIEPILOGO PATRIMONIO E PILASTRI -->
   <section class="finance-summary">
 
     <div class="summary-card wealth-card">
-      <span>Patrimonio complessivo</span>
 
-      <h2>
-        {{ totalWealth | currency:'EUR':'symbol':'1.2-2' }}
-      </h2>
+      <div class="wealth-header">
+        <div>
+          <span>Patrimonio complessivo</span>
+          <h2>
+            {{ totalWealth | currency:'EUR':'symbol':'1.2-2' }}
+          </h2>
+        </div>
+      </div>
 
+      <!-- DISTRIBUZIONE -->
       <div class="wealth-distribution">
-        <div *ngFor="let pillar of pillars" class="distribution-segment" [ngClass]="pillar.color" [style.width.%]="getPillarPercentage(pillar.id)">
+        <div
+          *ngFor="let pillar of pillars"
+          class="distribution-segment"
+          [ngClass]="pillar.color"
+          [style.width.%]="getPillarPercentage(pillar.id)">
         </div>
       </div>
 
@@ -24,95 +33,109 @@
         <div *ngFor="let pillar of pillars" class="legend-item">
           <span class="legend-dot" [ngClass]="pillar.color"></span>
           <span>{{ pillar.subtitle }}</span>
-          <strong>{{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%</strong>
+          <strong>
+            {{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%
+          </strong>
         </div>
       </div>
-    </div>
 
-  </section>
+      <div class="wealth-divider"></div>
 
-  <!-- MESSAGGI -->
-  <div class="success" *ngIf="successMessage">
-    <span>{{ successMessage }}</span>
+      <!-- QUATTRO PILASTRI -->
+      <div class="compact-pillars">
 
-    <button type="button" class="close-message" aria-label="Chiudi messaggio" (click)="successMessage = ''">
-      &times;
-    </button>
-  </div>
+        <div
+          class="compact-pillar"
+          *ngFor="let pillar of pillars"
+          [ngClass]="pillar.color">
 
-  <div class="error" *ngIf="errorMessage">
-    {{ errorMessage }}
-  </div>
+          <!-- INTESTAZIONE ESPANDIBILE -->
+          <button
+            type="button"
+            class="compact-pillar-header"
+            (click)="togglePillar(pillar.id)"
+            [attr.aria-expanded]="isPillarExpanded(pillar.id)">
 
-  <!-- PILASTRI PATRIMONIALI -->
-  <section class="pillars-section">
+            <div class="compact-pillar-info">
+              <span class="pillar-color-dot"></span>
 
-    <div class="section-heading">
-      <div>
-        <h2>Il mio patrimonio</h2>
-      </div>
-    </div>
+              <div>
+                <strong>{{ pillar.subtitle }}</strong>
 
-    <div *ngIf="loadingPositions" class="loading-message">
-      Caricamento posizioni...
-    </div>
+                <span class="compact-pillar-percentage">
+                  {{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%
+                  del patrimonio
+                </span>
+              </div>
+            </div>
 
-    <div class="pillars-grid" *ngIf="!loadingPositions">
+            <div class="compact-pillar-total">
+              <strong>
+                {{ getPillarTotal(pillar.id) | currency:'EUR':'symbol':'1.2-2' }}
+              </strong>
 
-      <div class="pillar-card" *ngFor="let pillar of pillars" [ngClass]="pillar.color">
-
-        <div class="pillar-header">
-          <div>
-            <h3>{{ pillar.subtitle }}</h3>
-          </div>
-        </div>
-
-        <div class="pillar-total">
-          {{ getPillarTotal(pillar.id) | currency:'EUR':'symbol':'1.2-2' }}
-        </div>
-
-        <div class="pillar-percentage">
-          {{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%
-          del patrimonio
-        </div>
-
-        <div class="pillar-positions">
-
-          <div class="position-item" *ngFor="let position of getPositions(pillar.id)">
-
-            <div class="position-info">
-              <strong>{{ position.name }}</strong>
-
-              <span *ngIf="position.institution">
-                {{ position.institution }}
+              <span class="expand-icon">
+                {{ isPillarExpanded(pillar.id) ? '−' : '+' }}
               </span>
             </div>
 
-            <div class="position-actions">
-              <strong>
-                {{ position.amount | currency:'EUR':'symbol':'1.2-2' }}
-              </strong>
+          </button>
 
-              <button type="button" class="icon-button" title="Modifica" (click)="editPosition(position)">
-                Modifica
-              </button>
+          <!-- POSIZIONI ESPANDIBILI -->
+          <div
+            class="compact-pillar-content"
+            *ngIf="isPillarExpanded(pillar.id)">
 
-              <button type="button" class="icon-button delete-action" title="Elimina" (click)="deletePosition(position.id)">
-                Elimina
-              </button>
+            <div
+              class="position-item"
+              *ngFor="let position of getPositions(pillar.id)">
+
+              <div class="position-info">
+                <strong>{{ position.name }}</strong>
+
+                <span *ngIf="position.institution">
+                  {{ position.institution }}
+                </span>
+              </div>
+
+              <div class="position-actions">
+                <strong>
+                  {{ position.amount | currency:'EUR':'symbol':'1.2-2' }}
+                </strong>
+
+                <button
+                  type="button"
+                  class="icon-button"
+                  (click)="editPosition(position)">
+                  Modifica
+                </button>
+
+                <button
+                  type="button"
+                  class="icon-button delete-action"
+                  (click)="deletePosition(position.id)">
+                  Elimina
+                </button>
+              </div>
+
             </div>
+
+            <p
+              class="empty-positions"
+              *ngIf="getPositions(pillar.id).length === 0">
+              Nessuna posizione registrata.
+            </p>
+
+            <button
+              type="button"
+              class="add-pillar-button"
+              (click)="startPositionForPillar(pillar.id)">
+              + Aggiungi posizione
+            </button>
 
           </div>
 
-          <p class="empty-positions" *ngIf="getPositions(pillar.id).length === 0">
-            Nessuna posizione registrata.
-          </p>
-
         </div>
-
-        <button type="button" class="add-pillar-button" (click)="startPositionForPillar(pillar.id)">
-          + Aggiungi posizione
-        </button>
 
       </div>
 

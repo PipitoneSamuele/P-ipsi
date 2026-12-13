@@ -19,15 +19,11 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Ristruttura homepage, non so ancora come. Prendi spunto online
   - Aggiungi tabs mancanti
 - Film:
-  - Migliora graficamente il form di inserimento dati (si puo' creare uno stile condiviso)
-  - Migliora graficamente e funzionalmente la cronologia delle visioni. (Puoi creare un componente angular a parte)
+  - Migliora graficamente il form di inserimento dati
   - Migliora graficamente il dettaglio del film
-  - Il dettaglio film non mantiene le mezze stelle
+    - Il dettaglio film non mantiene le mezze stelle
+  - Fix in generale delle stelle
 - Finance:
-  - Tab del patrimonio da rivedere, sia graficamente che funzionalmente (troppo ingombranti e dati ridondanti rispetto al tab principale)
-  - Tab del patrimonio bug visivo quando aggiungi piu' posizione in uno rispetto ad un altro
-  - Togli notifica di posizione aggiunta correttamente
-  - Togli notifica di transazione aggiunta
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
 - Collections:
   - Togli i metodi di inizializzazione del DB
@@ -42,3 +38,4 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 
 - Note personali, magari divise per argomento/tag e ricercabili
 - Libri letti con frasi sottolineate e commentabili
+- Aggiungi a film il flag: isCineForum
