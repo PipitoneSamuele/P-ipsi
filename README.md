@@ -30,8 +30,14 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Pagine ancora grezze, in particolare modi di aggiungere/togliere elementi nelle collezioni
   - Pokemon togli il valore economico?
   - Pokemon se non presenti collezioni rimane pagina bianca
+  - Le carte devono poter essere aggiunte per creare la collezione, va collegato un service esterno?
+  - Il numero di carte non deve essere inserito nel form, deve essere dinamico in base a quante carte vengono aggiunte
+  - Monete, il numero monete deve essere contato in base a quelle inserite, non deve essere statico..
+  - Monete, metodo per aggiungerle
+  - Monete, segna come posseduta bad. Fai uno switch cliccando direttamente su mancante/posseduta
+  - P. Brividi stessa cosa monete
 - Personal:
-  - Crea le sottosezioni
+  - Copia struttura esterna da collections imho
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
