@@ -64,7 +64,10 @@
 
   <!-- Modal aggiunta film -->
   @if (showForm) {
-  <app-modal title="Aggiungi un film" saveLabel="Salva film" (close)="toggleForm()" (save)="addFilm()">
+  <app-modal title="Aggiungi un film"
+    [saveLabel]="duplicateFilm ? 'Registra rewatch' : 'Salva film'"
+    (close)="toggleForm()"
+    (save)="duplicateFilm ? confirmRewatch() : addFilm()">
 
     <!-- Ricerca TMDB -->
     <div class="tmdb-search">
@@ -134,13 +137,29 @@
     <!-- Form inserimento film -->
     <form class="film-form">
 
+      @if (duplicateFilm) {
+        <div class="duplicate-notice">
+          <div class="duplicate-icon">!</div>
+
+          <div class="duplicate-message">
+            <strong>Film già presente nel catalogo</strong>
+            <span>
+              "{{ duplicateFilm.title }}" è già nella tua raccolta.
+              Puoi registrare una nuova visione!
+            </span>
+          </div>
+        </div>
+      }
+
+      <h3 class="watch-section-title">
+        {{ duplicateFilm ? 'Rewatch' : 'Prima visione' }}
+      </h3>
+
       <label for="title">Titolo</label>
       <input id="title" type="text" [(ngModel)]="newFilm.title" name="title" placeholder="Inserisci il titolo" required />
 
       <label for="posterUrl">URL locandina</label>
       <input id="posterUrl" type="url" [(ngModel)]="newFilm.posterUrl" name="posterUrl" placeholder="https://..." />
-
-      <h3 class="watch-section-title">Prima visione</h3>
 
       <label>Voto</label>
 
@@ -182,66 +201,6 @@
 
       <label for="plot">Trama</label>
       <textarea id="plot" [(ngModel)]="newFilm.plot" name="plot" placeholder="Inserisci la trama..." rows="4"></textarea>
-
-    </form>
-
-  </app-modal>
-  }
-
-  <!-- Finestra duplicato / rewatch -->
-
-  @if (showDuplicateDialog && duplicateFilm) {
-
-  <app-modal title="Film già presente!" saveLabel="Registra rewatch" (close)="cancelDuplicateDialog()" (save)="confirmRewatch()">
-
-    <p>
-      <strong>{{ duplicateFilm.title }}</strong>
-      è già presente nel tuo catalogo.
-    </p>
-
-    <p>
-      Vuoi registrare una nuova visione?
-    </p>
-
-    <form class="film-form">
-
-      <label for="rewatchDate">
-        Data della nuova visione
-      </label>
-
-      <input id="rewatchDate" type="date" [(ngModel)]="newWatchEntry.watchDate" name="rewatchDate" required />
-
-      <label>Nuovo voto</label>
-
-      <div class="rating-selector">
-
-        @for (rating of [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]; track rating) {
-
-        <button type="button" class="rating-option" [class.selected]="newWatchEntry.rating === rating" (click)="newWatchEntry.rating = rating" [attr.aria-label]="rating + ' stelle'">
-          {{ rating }}
-        </button>
-
-        }
-
-      </div>
-
-      <div class="rating-preview">
-
-        @for (star of getStars(newWatchEntry.rating); track $index) {
-
-        <span class="star" [class.full]="star === 'full'" [class.half]="star === 'half'" [class.empty]="star === 'empty'">
-          ★
-        </span>
-
-        }
-
-      </div>
-
-      <label for="rewatchReview">
-        Recensione della nuova visione
-      </label>
-
-      <textarea id="rewatchReview" [(ngModel)]="newWatchEntry.personalReview" name="rewatchReview" placeholder="Come ti è sembrato questa volta?" rows="4"></textarea>
 
     </form>
 

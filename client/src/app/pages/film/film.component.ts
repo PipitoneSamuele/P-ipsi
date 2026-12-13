@@ -43,7 +43,6 @@ export class FilmComponent implements OnInit {
 
   // Gestione duplicati e rewatch
   duplicateFilm: Film | null = null;
-  showDuplicateDialog = false;
 
   // Dati della nuova visione
   newWatchEntry: WatchEntry = this.createEmptyWatchEntry();
@@ -149,7 +148,6 @@ export class FilmComponent implements OnInit {
       this.tmdbResults = [];
       this.tmdbSearchTerm = '';
       this.duplicateFilm = null;
-      this.showDuplicateDialog = false;
     }
   }
 
@@ -179,7 +177,6 @@ export class FilmComponent implements OnInit {
 
     if (duplicate) {
       this.duplicateFilm = duplicate;
-      this.showDuplicateDialog = true;
       return;
     }
 
@@ -247,16 +244,10 @@ export class FilmComponent implements OnInit {
     });
   }
 
-  cancelDuplicateDialog(): void {
-    this.showDuplicateDialog = false;
-    this.duplicateFilm = null;
-  }
-
   private resetForm(): void {
     this.newFilm = this.createEmptyFilm();
     this.newWatchEntry = this.createEmptyWatchEntry();
     this.showForm = false;
-    this.showDuplicateDialog = false;
     this.duplicateFilm = null;
     this.tmdbResults = [];
     this.tmdbSearchTerm = '';
@@ -342,15 +333,26 @@ export class FilmComponent implements OnInit {
     this.tmdbSearchTerm = movie.title;
     this.tmdbSearched = false;
 
+    // Controlla immediatamente se il film è già presente
+    this.duplicateFilm = this.findDuplicateFilm() ?? null;
+
+    // Se è un duplicato, non serve recuperare nuovamente i dettagli
+    if (this.duplicateFilm) {
+      this.newFilm.director = this.duplicateFilm.director;
+      this.newFilm.duration = this.duplicateFilm.duration;
+      this.newFilm.genre = this.duplicateFilm.genre;
+      this.newFilm.plot = this.duplicateFilm.plot;
+      this.newFilm.posterUrl = this.duplicateFilm.posterUrl;
+
+      return;
+    }
+
+    // Recupera i dettagli solo per i nuovi film
     this.filmService.getTmdbMovieDetails(movie.id).subscribe({
 
       next: (details) => {
-
-        console.log('Dettagli ricevuti:', details);
-
         this.newFilm.director = details.director || '';
         this.newFilm.duration = details.runtime || 0;
-
       },
 
       error: (error) => {

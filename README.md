@@ -19,7 +19,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Ristruttura homepage, non so ancora come. Prendi spunto online
   - Aggiungi tabs mancanti
 - Film:
-  - In ricerca quando aggiungi un film che hai gia' visto ti blocca subito, non quando lo devi inserire
   - Migliora graficamente il form di inserimento dati (si puo' creare uno stile condiviso)
   - Migliora graficamente e funzionalmente la cronologia delle visioni. (Puoi creare un componente angular a parte)
   - Migliora graficamente il dettaglio del film
