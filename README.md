@@ -28,7 +28,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Testo troppo piccolo
 - Collections:
   - Pagine ancora grezze, in particolare modi di aggiungere/togliere elementi nelle collezioni
-  - Pulsante indietro per vedere le altre collezioni
   - Stile grafico pagina, ora e' grigio con card bianche, dovrebbe essere il contrario
 - Personal:
   - Crea le sottosezioni

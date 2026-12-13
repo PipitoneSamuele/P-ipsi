@@ -2,12 +2,14 @@
 import { Component, OnInit } from '@angular/core';
 import { Book, BooksService, BookStatus } from '../../../core/services/books.service';
 
+import { BackButtonComponent } from '../../../shared/back-button/back-button.component';
+
 type StatusFilter = 'all' | BookStatus;
 
 @Component({
   selector: 'app-piccoli-brividi',
   standalone: true,
-  imports: [],
+  imports: [BackButtonComponent],
   templateUrl: './piccoli-brividi.component.html',
   styleUrl: './piccoli-brividi.component.sass'
 })

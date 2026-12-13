@@ -6,11 +6,12 @@ import { FormsModule } from '@angular/forms';
 import { PokemonService } from '../../../core/services/pokemon.service';
 
 import { ModalComponent } from '../../../shared/modal/modal.component';
+import { BackButtonComponent } from '../../../shared/back-button/back-button.component';
 
 @Component({
   selector: 'app-pokemon',
   standalone: true,
-  imports: [CurrencyPipe, FormsModule, ModalComponent, NgIf],
+  imports: [CurrencyPipe, FormsModule, ModalComponent, NgIf, BackButtonComponent],
   templateUrl: './pokemon.component.html',
   styleUrl: './pokemon.component.sass'
 })
