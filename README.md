@@ -12,20 +12,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 
 ## REFACTOR:
 
-### Fase 2 — UI Components
-
-Obiettivo: eliminare le incoerenze grafiche.
-
-- Button
-- Input e Textarea
-- Select
-- Modal / Dialog
-- Card
-- Badge
-- EmptyState
-- Loading
-- PageHeader
-
 ### Fase 3 — Prima feature pilota
 
 Obiettivo: validare l'architettura su una funzionalità reale.
@@ -72,6 +58,7 @@ Obiettivo: rendere sostenibile l'architettura.
   - Migliora graficamente il form di inserimento dati (si puo' creare uno stile condiviso)
   - Migliora graficamente e funzionalmente la cronologia delle visioni. (Puoi creare un componente angular a parte)
   - Migliora graficamente il dettaglio del film
+  - Il dettaglio film non mantiene le mezze stelle
 - Finance:
   - Tab del patrimonio da rivedere, sia graficamente che funzionalmente (troppo ingombranti e dati ridondanti rispetto al tab principale)
   - Tab del patrimonio bug visivo quando aggiungi piu' posizione in uno rispetto ad un altro

@@ -1,18 +1,38 @@
 
+@use '../../../style/colors' as colors
+
+// ============================
+// CONTENITORE
+// ============================
+
 .detail-container
   max-width: 1000px
+  width: 100%
   margin: 40px auto
   padding: 20px
+  box-sizing: border-box
+
+// ============================
+// NAVIGAZIONE
+// ============================
 
 .back-button
-  display: inline-block
+  display: inline-flex
+  align-items: center
+  gap: 8px
   margin-bottom: 30px
-  color: inherit
+  color: colors.$color-text-secondary
   text-decoration: none
+  font-size: 14px
   font-weight: 600
+  transition: color 0.2s
 
   &:hover
-    opacity: 0.7
+    color: colors.$color-primary
+
+// ============================
+// HEADER FILM
+// ============================
 
 .film-header
   display: flex
@@ -20,58 +40,95 @@
   align-items: flex-start
 
 .film-poster
+  display: block
+  flex-shrink: 0
   width: 260px
   height: auto
   border-radius: 12px
   object-fit: cover
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25)
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15)
+
+// ============================
+// INFORMAZIONI
+// ============================
 
 .film-info
   flex: 1
+  min-width: 0
 
   h1
-    font-size: 2.5rem
     margin-top: 0
     margin-bottom: 10px
+    color: colors.$color-text-primary
+    font-size: 2.5rem
+    font-weight: 700
+    line-height: 1.2
 
 .film-subtitle
-  opacity: 0.7
   margin-bottom: 25px
+  color: colors.$color-text-secondary
+  font-size: 15px
+  line-height: 1.5
+
+// ============================
+// VALUTAZIONE
+// ============================
 
 .rating
   display: flex
   align-items: center
   gap: 4px
-  color: #e6a23c
-  font-size: 1.5rem
   margin: 20px 0
+  color: #f5b301
+  font-size: 1.5rem
 
   small
-    font-size: 0.9rem
-    color: inherit
     margin-left: 8px
+    color: colors.$color-text-secondary
+    font-size: 0.9rem
+
+// ============================
+// SEZIONI DETTAGLIO
+// ============================
 
 .detail-section
   margin-top: 40px
 
   h2
-    font-size: 1.5rem
     margin-bottom: 15px
+    color: colors.$color-text-primary
+    font-size: 1.5rem
+    font-weight: 600
 
   p
+    color: colors.$color-text-secondary
+    font-size: 15px
     line-height: 1.7
     white-space: pre-line
 
+// ============================
+// RESPONSIVE
+// ============================
+
 @media (max-width: 600px)
+  .detail-container
+    margin: 20px auto
+    padding: 15px
+
   .film-header
     flex-direction: column
     align-items: center
+    gap: 25px
 
   .film-poster
     width: 200px
+    max-width: 100%
 
   .film-info
     width: 100%
 
     h1
       font-size: 2rem
+
+  .detail-section
+    margin-top: 30px

@@ -1,13 +1,15 @@
 
+@use '../../../../style/_colors' as colors
+
 .collections-page
   padding: 32px
-  color: #222
+  color: colors.$color-text-primary
 
 .collections-header
   margin-bottom: 36px
 
   .eyebrow
-    color: #7c3aed
+    color: colors.$color-primary
     font-size: 0.75rem
     font-weight: 700
     letter-spacing: 2px
@@ -16,10 +18,11 @@
     margin: 10px 0
     font-size: 2.5rem
     font-weight: 800
+    color: colors.$color-text-primary
 
   p
     margin: 0
-    color: #777
+    color: colors.$color-text-secondary
     font-size: 1rem
 
 .collections-grid
@@ -37,12 +40,15 @@
   color: white
   text-decoration: none
   overflow: hidden
-  isolation: isolate
   transition: transform 0.25s ease, box-shadow 0.25s ease
 
   &:hover
     transform: translateY(-5px)
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2)
+
+  &:focus-visible
+    outline: 3px solid colors.$color-primary
+    outline-offset: 4px
 
   img
     position: absolute
@@ -50,7 +56,7 @@
     width: 100%
     height: 100%
     object-fit: cover
-    z-index: -2
+    z-index: 0
     transition: transform 0.5s ease
 
   &::after
@@ -58,19 +64,21 @@
     position: absolute
     inset: 0
     background-color: rgba(0, 0, 0, 0.55)
-    z-index: -1
+    z-index: 1
+    pointer-events: none
 
   &:hover img
     transform: scale(1.07)
 
 .collection-card-content
   position: relative
-  z-index: 1
+  z-index: 2
 
   h2
     margin: 12px 0
     font-size: 1.8rem
     font-weight: 800
+    color: #ffffff
 
   p
     margin: 0
@@ -88,8 +96,9 @@
   position: absolute
   top: 24px
   right: 24px
-  z-index: 2
+  z-index: 3
   font-size: 1.5rem
+  color: #ffffff
   transition: transform 0.25s ease
 
 .collection-card:hover .collection-arrow
@@ -116,14 +125,18 @@
     padding: 20px
 
   .collections-header
+    margin-bottom: 28px
+
     h1
       font-size: 2rem
 
   .collections-grid
     grid-template-columns: 1fr
+    gap: 18px
 
   .collection-card
     min-height: 220px
+    padding: 24px
 
 // Accessibilità
 @media (prefers-reduced-motion: reduce)
@@ -131,3 +144,12 @@
   .collection-card img,
   .collection-arrow
     transition: none
+
+  .collection-card:hover
+    transform: none
+
+  .collection-card:hover img
+    transform: none
+
+  .collection-card:hover .collection-arrow
+    transform: none

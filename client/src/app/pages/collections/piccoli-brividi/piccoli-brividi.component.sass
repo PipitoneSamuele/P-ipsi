@@ -1,10 +1,12 @@
 
+@use '../../../../style/colors' as colors
+
 .books-page
   padding: 32px
   display: flex
   flex-direction: column
   gap: 32px
-  color: #222
+  color: colors.$color-text-primary
 
 .page-header
   display: flex
@@ -13,19 +15,20 @@
   gap: 24px
 
   .eyebrow
-    color: #7c3aed
+    color: colors.$color-primary
     font-size: 0.75rem
     font-weight: 800
     letter-spacing: 1.5px
 
   h1
     margin: 10px 0
+    color: colors.$color-text-primary
     font-size: 2.5rem
     font-weight: 800
 
   p
     margin: 0
-    color: #777
+    color: colors.$color-text-secondary
     font-size: 1rem
 
 .header-icon
@@ -36,6 +39,7 @@
   justify-content: center
   border-radius: 24px
   background: #f3eaff
+  color: colors.$color-primary
   font-size: 2.8rem
 
 .stats-grid
@@ -48,18 +52,19 @@
   align-items: center
   gap: 16px
   padding: 22px
-  background: #fff
-  border: 1px solid #eee
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
   border-radius: 16px
 
   strong
     display: block
     margin-top: 5px
+    color: colors.$color-text-primary
     font-size: 1.7rem
     font-weight: 800
 
 .stat-label
-  color: #888
+  color: colors.$color-text-secondary
   font-size: 0.85rem
 
 .stat-icon
@@ -73,11 +78,11 @@
   font-weight: 800
 
   &.purple
-    color: #7c3aed
+    color: colors.$color-primary
     background: #f3eaff
 
   &.green
-    color: #16a34a
+    color: colors.$color-success
     background: #e9f9ef
 
   &.orange
@@ -90,8 +95,8 @@
 
 .progress-card
   padding: 26px
-  background: linear-gradient(120deg, #faf7ff, #fff)
-  border: 1px solid #eee
+  background: #faf7ff
+  border: 1px solid colors.$color-border
   border-radius: 18px
 
 .progress-info
@@ -103,33 +108,34 @@
 
   h2
     margin: 0 0 6px
+    color: colors.$color-text-primary
     font-size: 1.2rem
 
   p
     margin: 0
-    color: #888
+    color: colors.$color-text-secondary
     font-size: 0.9rem
 
   strong
-    color: #7c3aed
+    color: colors.$color-primary
     font-size: 1.2rem
 
 .progress-track
   height: 10px
   overflow: hidden
-  background: #eee
+  background: colors.$color-border
   border-radius: 20px
 
 .progress-fill
   height: 100%
-  background: #7c3aed
+  background: colors.$color-primary
   border-radius: 20px
   transition: width 0.3s ease
 
 .progress-caption
   display: block
   margin-top: 12px
-  color: #888
+  color: colors.$color-text-secondary
   font-size: 0.8rem
 
 .books-section
@@ -145,17 +151,18 @@
 
   h2
     margin: 0 0 6px
+    color: colors.$color-text-primary
     font-size: 1.5rem
     font-weight: 800
 
   p
     margin: 0
-    color: #888
+    color: colors.$color-text-secondary
     font-size: 0.9rem
 
 .results-count
   padding: 7px 13px
-  color: #7c3aed
+  color: colors.$color-primary
   background: #f3eaff
   border-radius: 20px
   font-size: 0.8rem
@@ -167,7 +174,7 @@
   gap: 12px
 
 .filter-label
-  color: #777
+  color: colors.$color-text-secondary
   font-size: 0.85rem
   font-weight: 700
 
@@ -179,22 +186,26 @@
 .filter-button,
 .status-filters button
   padding: 9px 16px
-  color: #666
-  background: #fff
-  border: 1px solid #eee
+  color: colors.$color-text-secondary
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
   border-radius: 22px
   font-size: 0.85rem
   cursor: pointer
   transition: all 0.2s ease
 
   &:hover
-    border-color: #7c3aed
-    color: #7c3aed
+    border-color: colors.$color-primary
+    color: colors.$color-primary
+
+  &:focus-visible
+    outline: 2px solid colors.$color-primary
+    outline-offset: 2px
 
   &.active
     color: #fff
-    background: #7c3aed
-    border-color: #7c3aed
+    background: colors.$color-primary
+    border-color: colors.$color-primary
 
 .status-filters
   display: flex
@@ -210,14 +221,14 @@
 
 .book-card
   overflow: hidden
-  background: #fff
-  border: 1px solid #eee
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
   border-radius: 18px
   transition: transform 0.2s ease, box-shadow 0.2s ease
 
   &:hover
     transform: translateY(-4px)
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08)
+    box-shadow: 0 10px 28px rgba(32, 39, 53, 0.08)
 
 .book-cover
   position: relative
@@ -270,18 +281,14 @@
   padding: 4px 16px 16px
 
 .book-series
-  color: #7c3aed
+  color: colors.$color-primary
   font-size: 0.72rem
   font-weight: 700
-
-  h3
-    margin: 8px 0 16px
-    font-size: 1rem
-    line-height: 1.4
 
 .book-info h3
   min-height: 44px
   margin: 8px 0 16px
+  color: colors.$color-text-primary
   font-size: 1rem
   line-height: 1.4
 
@@ -298,7 +305,7 @@
   font-weight: 700
 
   &.owned
-    color: #16834a
+    color: colors.$color-success
     background: #e9f9ef
 
   &.missing
@@ -308,29 +315,34 @@
 .status-button
   width: 32px
   height: 32px
-  color: #7c3aed
+  color: colors.$color-primary
   background: #f3eaff
   border: 0
   border-radius: 50%
   font-size: 1.1rem
   font-weight: 700
   cursor: pointer
+  transition: all 0.2s ease
 
   &:hover
     color: #fff
-    background: #7c3aed
+    background: colors.$color-primary
+
+  &:focus-visible
+    outline: 2px solid colors.$color-primary
+    outline-offset: 3px
 
 .empty-state
   grid-column: 1 / -1
   padding: 50px 20px
   text-align: center
-  color: #888
+  color: colors.$color-text-secondary
 
   span
     font-size: 2.5rem
 
   h3
-    color: #222
+    color: colors.$color-text-primary
 
 @media (max-width: 1100px)
   .books-grid
@@ -385,3 +397,14 @@
   .section-header
     align-items: flex-start
     flex-direction: column
+
+@media (prefers-reduced-motion: reduce)
+  .progress-fill,
+  .filter-button,
+  .status-filters button,
+  .book-card,
+  .status-button
+    transition: none
+
+  .book-card:hover
+    transform: none
