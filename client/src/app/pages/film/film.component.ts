@@ -39,6 +39,7 @@ export class FilmComponent implements OnInit {
   tmdbResults: TmdbMovie[] = [];
   tmdbLoading = false;
   tmdbError = '';
+  tmdbSearched = false;
 
   // Gestione duplicati e rewatch
   duplicateFilm: Film | null = null;
@@ -299,6 +300,7 @@ export class FilmComponent implements OnInit {
 
     if (!query) return;
 
+    this.tmdbSearched = true;
     this.tmdbLoading = true;
     this.tmdbError = '';
     this.tmdbResults = [];
@@ -339,6 +341,7 @@ export class FilmComponent implements OnInit {
 
     this.tmdbResults = [];
     this.tmdbSearchTerm = movie.title;
+    this.tmdbSearched = false;
   }
 
 }
