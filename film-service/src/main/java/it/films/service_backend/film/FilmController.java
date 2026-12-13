@@ -35,6 +35,11 @@ public class FilmController {
         return tmdbService.searchMovies(query);
     }
 
+    @GetMapping("/tmdb/{movieId}")
+    public JsonNode getTmdbMovieDetails(@PathVariable int movieId) {
+        return tmdbService.getSelectedMovieDetails(movieId);
+    }
+
     @PostMapping
     public Film addFilm(@RequestBody Film film) {
         return filmService.addFilm(film);

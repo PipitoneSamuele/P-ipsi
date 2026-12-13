@@ -335,13 +335,29 @@ export class FilmComponent implements OnInit {
 
     this.newFilm.genre = movie.genre || '';
 
-    // Nuovi campi: regista e durata
-    this.newFilm.director = movie.director || '';
-    this.newFilm.duration = movie.runtime || 0;
+    this.newFilm.director = '';
+    this.newFilm.duration = 0;
 
     this.tmdbResults = [];
     this.tmdbSearchTerm = movie.title;
     this.tmdbSearched = false;
+
+    this.filmService.getTmdbMovieDetails(movie.id).subscribe({
+
+      next: (details) => {
+
+        console.log('Dettagli ricevuti:', details);
+
+        this.newFilm.director = details.director || '';
+        this.newFilm.duration = details.runtime || 0;
+
+      },
+
+      error: (error) => {
+        console.error('Errore dettagli TMDB:', error);
+      }
+
+    });
   }
 
 }

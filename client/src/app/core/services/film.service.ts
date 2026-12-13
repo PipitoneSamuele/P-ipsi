@@ -29,6 +29,12 @@ export class FilmService {
     );
   }
 
+  getTmdbMovieDetails(movieId: number) {
+    return this.http.get<TmdbMovie>(
+      `${this.apiUrl}/tmdb/${movieId}`
+    );
+  }
+
   addFilm(film: Omit<Film, 'id'>): Observable<Film> {
     return this.http.post<Film>(this.apiUrl, film);
   }
