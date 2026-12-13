@@ -28,7 +28,8 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Testo troppo piccolo
 - Collections:
   - Pagine ancora grezze, in particolare modi di aggiungere/togliere elementi nelle collezioni
-  - Stile grafico pagina, ora e' grigio con card bianche, dovrebbe essere il contrario
+  - Pokemon togli il valore economico?
+  - Pokemon se non presenti collezioni rimane pagina bianca
 - Personal:
   - Crea le sottosezioni
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
