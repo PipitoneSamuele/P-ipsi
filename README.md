@@ -12,14 +12,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 
 ## REFACTOR:
 
-### Fase 1 — Fondamenta
-
-Obiettivo: stabilire le regole comuni.
-
-- Creare design tokens SaSS.
-- Creare MainLayout.
-- Sistemare sidebar e header.
-
 ### Fase 2 — UI Components
 
 Obiettivo: eliminare le incoerenze grafiche.
@@ -76,6 +68,7 @@ Obiettivo: rendere sostenibile l'architettura.
 - Film:
   - Durata film e regista sono in una chiamata REST a parte, fixed ma da gestire meglio le chiamate perche' ora e' lento e ne partono troppe
   - In ricerca quando aggiungi un film che hai gia' visto ti blocca subito, non quando lo devi inserire
+  - bug Nessun risultato disponibile. dopo ricerca film
   - Migliora graficamente il form di inserimento dati (si puo' creare uno stile condiviso)
   - Migliora graficamente e funzionalmente la cronologia delle visioni. (Puoi creare un componente angular a parte)
   - Migliora graficamente il dettaglio del film
