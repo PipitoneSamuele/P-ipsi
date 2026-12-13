@@ -1,10 +1,12 @@
 
+@use '../../../../style/colors' as colors
+
 .coins-page
   padding: 32px
   display: flex
   flex-direction: column
   gap: 34px
-  color: #222
+  color: colors.$color-text-primary
 
 .page-header
   display: flex
@@ -13,7 +15,7 @@
   gap: 24px
 
   .eyebrow
-    color: #7c3aed
+    color: colors.$color-primary
     font-size: 0.75rem
     font-weight: 800
     letter-spacing: 1.5px
@@ -22,10 +24,11 @@
     margin: 10px 0
     font-size: 2.5rem
     font-weight: 800
+    color: colors.$color-text-primary
 
   p
     margin: 0
-    color: #777
+    color: colors.$color-text-secondary
     font-size: 1rem
     line-height: 1.6
 
@@ -49,8 +52,8 @@
   align-items: center
   gap: 16px
   padding: 22px
-  background: #fff
-  border: 1px solid #eee
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
   border-radius: 16px
 
   strong
@@ -58,9 +61,10 @@
     margin-top: 5px
     font-size: 1.7rem
     font-weight: 800
+    color: colors.$color-text-primary
 
 .stat-label
-  color: #888
+  color: colors.$color-text-secondary
   font-size: 0.85rem
 
 .stat-icon
@@ -74,11 +78,11 @@
   font-weight: 800
 
   &.purple
-    color: #7c3aed
+    color: colors.$color-primary
     background: #f3eaff
 
   &.green
-    color: #16a34a
+    color: colors.$color-success
     background: #e9f9ef
 
   &.orange
@@ -91,8 +95,8 @@
 
 .progress-card
   padding: 26px
-  background: linear-gradient(120deg, #faf7ff, #fff)
-  border: 1px solid #eee
+  background: linear-gradient(120deg, #faf7ff, colors.$color-surface)
+  border: 1px solid colors.$color-border
   border-radius: 18px
 
 .progress-info
@@ -105,32 +109,33 @@
   h2
     margin: 0 0 6px
     font-size: 1.2rem
+    color: colors.$color-text-primary
 
   p
     margin: 0
-    color: #888
+    color: colors.$color-text-secondary
     font-size: 0.9rem
 
   strong
-    color: #7c3aed
+    color: colors.$color-primary
     font-size: 1.2rem
 
 .progress-track
   height: 10px
   overflow: hidden
-  background: #eee
+  background: colors.$color-border
   border-radius: 20px
 
 .progress-fill
   height: 100%
-  background: #7c3aed
+  background: colors.$color-primary
   border-radius: 20px
   transition: width 0.3s ease
 
 .progress-caption
   display: block
   margin-top: 12px
-  color: #888
+  color: colors.$color-text-secondary
   font-size: 0.8rem
 
 .categories-section,
@@ -144,10 +149,11 @@
     margin: 0 0 6px
     font-size: 1.5rem
     font-weight: 800
+    color: colors.$color-text-primary
 
   p
     margin: 0
-    color: #888
+    color: colors.$color-text-secondary
     font-size: 0.9rem
 
 .category-cards
@@ -161,29 +167,29 @@
   gap: 16px
   padding: 18px
   text-align: left
-  background: #fff
-  border: 1px solid #eee
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
   border-radius: 18px
   cursor: pointer
   transition: all 0.2s ease
 
   &:hover
-    border-color: #c4a8f5
+    border-color: colors.$color-primary
     transform: translateY(-3px)
 
   &.selected
-    border-color: #7c3aed
+    border-color: colors.$color-primary
     background: #fcfaff
-    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.08)
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.08)
 
   h3
     margin: 0 0 5px
-    color: #222
+    color: colors.$color-text-primary
     font-size: 0.95rem
 
   p
     margin: 0
-    color: #888
+    color: colors.$color-text-secondary
     font-size: 0.78rem
 
 .category-visual
@@ -242,15 +248,16 @@
     margin: 0 0 6px
     font-size: 1.5rem
     font-weight: 800
+    color: colors.$color-text-primary
 
   p
     margin: 0
-    color: #888
+    color: colors.$color-text-secondary
     font-size: 0.9rem
 
 .results-count
   padding: 7px 13px
-  color: #7c3aed
+  color: colors.$color-primary
   background: #f3eaff
   border-radius: 20px
   font-size: 0.8rem
@@ -262,7 +269,7 @@
   gap: 12px
 
 .filter-label
-  color: #777
+  color: colors.$color-text-secondary
   font-size: 0.85rem
   font-weight: 700
 
@@ -274,22 +281,22 @@
 .filter-button,
 .status-filters button
   padding: 9px 16px
-  color: #666
-  background: #fff
-  border: 1px solid #eee
+  color: colors.$color-text-secondary
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
   border-radius: 22px
   font-size: 0.85rem
   cursor: pointer
   transition: all 0.2s ease
 
   &:hover
-    color: #7c3aed
-    border-color: #7c3aed
+    color: colors.$color-primary
+    border-color: colors.$color-primary
 
   &.active
-    color: #fff
-    background: #7c3aed
-    border-color: #7c3aed
+    color: white
+    background: colors.$color-primary
+    border-color: colors.$color-primary
 
 .status-filters
   display: flex
@@ -305,14 +312,14 @@
 
 .coin-card
   overflow: hidden
-  background: #fff
-  border: 1px solid #eee
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
   border-radius: 18px
   transition: transform 0.2s ease, box-shadow 0.2s ease
 
   &:hover
     transform: translateY(-4px)
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07)
+    box-shadow: 0 10px 28px rgba(32, 39, 53, 0.08)
 
 .coin-visual
   min-height: 165px
@@ -382,23 +389,24 @@
   gap: 8px
 
 .coin-type
-  color: #7c3aed
+  color: colors.$color-primary
   font-size: 0.72rem
   font-weight: 700
 
 .coin-year
-  color: #888
+  color: colors.$color-text-muted
   font-size: 0.8rem
 
 .coin-info h3
   margin: 10px 0 5px
   font-size: 1.1rem
   font-weight: 800
+  color: colors.$color-text-primary
 
 .coin-theme
   min-height: 38px
   margin: 0
-  color: #888
+  color: colors.$color-text-secondary
   font-size: 0.82rem
   line-height: 1.5
 
@@ -411,6 +419,7 @@
 
 .coin-value
   font-size: 0.95rem
+  color: colors.$color-text-primary
 
 .coin-status
   padding: 6px 10px
@@ -419,7 +428,7 @@
   font-weight: 700
 
   &.owned
-    color: #16834a
+    color: colors.$color-success
     background: #e9f9ef
 
   &.missing
@@ -430,7 +439,7 @@
   width: 100%
   margin-top: 14px
   padding: 9px
-  color: #7c3aed
+  color: colors.$color-primary
   background: #f7f2ff
   border: 0
   border-radius: 10px
@@ -440,20 +449,128 @@
   transition: all 0.2s ease
 
   &:hover
-    color: #fff
-    background: #7c3aed
+    color: white
+    background: colors.$color-primary
 
 .empty-state
   grid-column: 1 / -1
   padding: 50px 20px
   text-align: center
-  color: #888
+  color: colors.$color-text-secondary
 
   span
     font-size: 2.5rem
 
   h3
-    color: #222
+    color: colors.$color-text-primary
+
+.collection-overview
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 24px
+  margin-bottom: 36px
+
+.overview-card
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
+  border-radius: 20px
+  padding: 26px
+  box-shadow: 0 4px 18px rgba(32, 39, 53, 0.035)
+
+.overview-header
+  display: flex
+  align-items: flex-start
+  justify-content: space-between
+  gap: 16px
+
+  h2
+    margin: 8px 0 4px
+    font-size: 20px
+    color: colors.$color-text-primary
+
+  p
+    margin: 0
+    color: colors.$color-text-secondary
+    font-size: 13px
+
+.overview-icon
+  width: 48px
+  height: 48px
+  display: grid
+  place-items: center
+  border-radius: 14px
+  font-size: 24px
+  background: #f5f3ff
+
+.overview-main
+  display: flex
+  align-items: baseline
+  gap: 10px
+  margin-top: 28px
+
+  span
+    color: colors.$color-text-secondary
+    font-size: 13px
+
+.overview-percentage
+  color: colors.$color-primary
+  font-size: 36px
+  font-weight: 700
+
+.overview-progress
+  height: 8px
+  margin-top: 14px
+  overflow: hidden
+  border-radius: 20px
+  background: #f0edf5
+
+.overview-progress-fill
+  height: 100%
+  border-radius: inherit
+  background: colors.$color-primary
+  transition: width 0.3s ease
+
+.overview-stats
+  display: grid
+  grid-template-columns: repeat(3, 1fr)
+  gap: 12px
+  margin-top: 24px
+
+  div
+    display: flex
+    flex-direction: column
+    gap: 6px
+
+  span
+    color: colors.$color-text-secondary
+    font-size: 12px
+
+  strong
+    color: colors.$color-text-primary
+    font-size: 20px
+
+  .positive
+    color: colors.$color-success
+
+  .negative
+    color: colors.$color-danger
+
+.overview-action
+  width: 100%
+  margin-top: 24px
+  padding: 12px 16px
+  border: 1px solid colors.$color-border
+  border-radius: 12px
+  background: colors.$color-surface
+  color: colors.$color-primary
+  font-size: 13px
+  font-weight: 600
+  cursor: pointer
+  transition: background 0.2s ease, border-color 0.2s ease
+
+  &:hover
+    background: #f8f5ff
+    border-color: colors.$color-primary
 
 @media (max-width: 1050px)
   .coins-grid
@@ -490,6 +607,10 @@
   .coin-info
     padding: 12px
 
+@media (max-width: 700px)
+  .collection-overview
+    grid-template-columns: 1fr
+
 @media (max-width: 450px)
   .stats-grid
     gap: 10px
@@ -514,119 +635,6 @@
 
   .progress-info
     align-items: flex-start
-
-
-.collection-overview
-  display: grid
-  grid-template-columns: repeat(2, minmax(0, 1fr))
-  gap: 24px
-  margin-bottom: 36px
-
-.overview-card
-  background: #fff
-  border: 1px solid #eee
-  border-radius: 20px
-  padding: 26px
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035)
-
-.overview-header
-  display: flex
-  align-items: flex-start
-  justify-content: space-between
-  gap: 16px
-
-  h2
-    margin: 8px 0 4px
-    font-size: 20px
-    color: #222
-
-  p
-    margin: 0
-    color: #888
-    font-size: 13px
-
-.overview-icon
-  width: 48px
-  height: 48px
-  display: grid
-  place-items: center
-  border-radius: 14px
-  font-size: 24px
-  background: #f5f3ff
-
-.overview-main
-  display: flex
-  align-items: baseline
-  gap: 10px
-  margin-top: 28px
-
-  span
-    color: #888
-    font-size: 13px
-
-.overview-percentage
-  color: #7c3aed
-  font-size: 36px
-  font-weight: 700
-
-.overview-progress
-  height: 8px
-  margin-top: 14px
-  overflow: hidden
-  border-radius: 20px
-  background: #f0edf5
-
-.overview-progress-fill
-  height: 100%
-  border-radius: inherit
-  background: #7c3aed
-  transition: width 0.3s ease
-
-.overview-stats
-  display: grid
-  grid-template-columns: repeat(3, 1fr)
-  gap: 12px
-  margin-top: 24px
-
-  div
-    display: flex
-    flex-direction: column
-    gap: 6px
-
-  span
-    color: #888
-    font-size: 12px
-
-  strong
-    color: #222
-    font-size: 20px
-
-  .positive
-    color: #16a36a
-
-  .negative
-    color: #d97706
-
-.overview-action
-  width: 100%
-  margin-top: 24px
-  padding: 12px 16px
-  border: 1px solid #eee
-  border-radius: 12px
-  background: #fff
-  color: #7c3aed
-  font-size: 13px
-  font-weight: 600
-  cursor: pointer
-  transition: background 0.2s ease, border-color 0.2s ease
-
-  &:hover
-    background: #f8f5ff
-    border-color: #ddd0ff
-
-@media (max-width: 700px)
-  .collection-overview
-    grid-template-columns: 1fr
 
 @media (max-width: 420px)
   .overview-card
