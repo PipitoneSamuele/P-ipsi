@@ -25,9 +25,11 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Fix in generale delle stelle
 - Finance:
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
+  - Testo troppo piccolo
 - Collections:
-  - Togli i metodi di inizializzazione del DB
   - Pagine ancora grezze, in particolare modi di aggiungere/togliere elementi nelle collezioni
+  - Pulsante indietro per vedere le altre collezioni
+  - Stile grafico pagina, ora e' grigio con card bianche, dovrebbe essere il contrario
 - Personal:
   - Crea le sottosezioni
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
