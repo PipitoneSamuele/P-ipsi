@@ -195,67 +195,32 @@
   }
 
   <!-- MODAL NUOVA COLLEZIONE -->
-  <app-modal *ngIf="showNewCollectionModal" title="Nuova collezione" (close)="showNewCollectionModal = false">
+  <app-modal *ngIf="showNewCollectionModal" title="Nuova collezione" 
+    saveLabel="Crea collezione" (close)="showNewCollectionModal = false" (save)="createCollection()">
 
     <p>Crea una nuova collezione Pokémon.</p>
 
-    <form class="collection-form" (ngSubmit)="createCollection()">
+    <form class="collection-form">
 
       <div class="form-group">
-
-        <label for="collectionName">
-          Nome collezione
-        </label>
-
+        <label for="collectionName">Nome collezione</label>
         <input id="collectionName" type="text" name="name" [(ngModel)]="newCollection.name" placeholder="Es. Pokémon 151" required>
-
       </div>
 
       <div class="form-group">
-
-        <label for="collectionDescription">
-          Descrizione
-        </label>
-
+        <label for="collectionDescription">Descrizione</label>
         <textarea id="collectionDescription" name="description" [(ngModel)]="newCollection.description" rows="3" placeholder="Descrivi la tua collezione...">
         </textarea>
-
       </div>
 
       <div class="form-group">
-
-        <label for="collectionImage">
-          Immagine
-        </label>
-
+        <label for="collectionImage">Immagine</label>
         <input id="collectionImage" type="text" name="image" [(ngModel)]="newCollection.image" placeholder="URL dell'immagine">
-
       </div>
 
       <div class="form-group">
-
-        <label for="totalCards">
-          Numero totale di carte
-        </label>
-
+        <label for="totalCards">Numero totale di carte</label>
         <input id="totalCards" type="number" name="totalCards" [(ngModel)]="newCollection.totalCards" min="0" placeholder="Es. 165" required>
-
-      </div>
-
-      <div class="modal-actions">
-
-        <button type="button" class="cancel-button" (click)="showNewCollectionModal = false">
-
-          Annulla
-
-        </button>
-
-        <button type="submit" class="save-button" [disabled]="isCreatingCollection">
-
-          {{ isCreatingCollection ? 'Creazione...' : 'Crea collezione' }}
-
-        </button>
-
       </div>
 
     </form>

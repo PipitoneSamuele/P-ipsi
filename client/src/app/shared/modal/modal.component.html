@@ -17,6 +17,22 @@
 
     <ng-content></ng-content>
 
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="onClose()">
+        Annulla
+      </button>
+
+      <button
+        type="button"
+        class="save-button"
+        (click)="onSave()">
+        {{ saveLabel }}
+      </button>
+    </div>
+
   </div>
 
 </div>

@@ -347,36 +347,6 @@
 // AZIONI FORM
 // ==========================================
 
-.form-actions
-  display: flex
-  align-items: center
-  gap: 10px
-  grid-column: 1 / -1
-
-  button
-    padding: 12px 18px
-    border: none
-    border-radius: 8px
-    background: colors.$color-primary
-    color: #ffffff
-    font-size: 15px
-    font-weight: 600
-    cursor: pointer
-    transition: background 0.2s, transform 0.2s
-
-    &:hover
-      background: colors.$color-primary-hover
-
-    &:active
-      transform: scale(0.98)
-
-.cancel-button
-  background: colors.$color-border !important
-  color: colors.$color-text-primary !important
-
-  &:hover
-    background: #d5d9e2 !important
-
 .transaction-form-section form > button
   grid-column: 1 / -1
   padding: 13px
@@ -589,7 +559,6 @@
   .transaction-form-section form
     grid-template-columns: 1fr
 
-  .form-actions,
   .transaction-form-section form > button
     grid-column: auto
 

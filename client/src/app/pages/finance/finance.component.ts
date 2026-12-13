@@ -381,6 +381,7 @@ export class FinanceComponent implements OnInit {
             date: this.getToday(),
             notes: ''
           };
+          this.closeTransactionModal();
         },
 
         error: (error) => {

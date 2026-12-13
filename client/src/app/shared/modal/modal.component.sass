@@ -1,3 +1,5 @@
+@use '../../../style/_colors'
+
 .modal-overlay
   position: fixed
   inset: 0
@@ -14,7 +16,7 @@
 
 .modal-content
   position: relative
-  background: white
+  background: #ffffff
 
   width: 90%
   max-width: 600px
@@ -35,3 +37,42 @@
   background: transparent
   font-size: 28px
   cursor: pointer
+
+.modal-footer
+  display: flex
+  align-items: center
+  justify-content: flex-end
+  gap: 10px
+  grid-column: 1 / -1
+
+  padding-top: 20px
+  margin-top: 20px
+
+  border-top: 1px solid colors.$color-border
+
+  button
+    padding: 12px 18px
+    border: none
+    border-radius: 8px
+
+    background: colors.$color-primary
+    color: #ffffff
+
+    font-size: 15px
+    font-weight: 600
+
+    cursor: pointer
+    transition: background 0.2s, transform 0.2s
+
+    &:hover
+      background: colors.$color-primary-hover
+
+    &:active
+      transform: scale(0.98)
+
+.cancel-button
+  background: colors.$color-border !important
+  color: colors.$color-text-primary !important
+
+  &:hover
+    background: #d5d9e2 !important
