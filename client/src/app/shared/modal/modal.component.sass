@@ -76,24 +76,30 @@
   border-top: 1px solid colors.$color-border
 
   button
-    padding: 12px 18px
+    padding: 0 18px
+    height: 42px
     border: none
     border-radius: 8px
-
     background: colors.$color-primary
-    color: #ffffff
-
-    font-size: 15px
+    color: white
+    font: inherit
     font-weight: 600
-
     cursor: pointer
-    transition: background 0.2s, transform 0.2s
+    transition: background 0.2s
 
-    &:hover
+    &:hover:not(:disabled)
       background: colors.$color-primary-hover
 
-    &:active
-      transform: scale(0.98)
+    &:disabled
+      opacity: 0.6
+      cursor: not-allowed
+
+  .cancel-button
+    background: colors.$color-border
+    color: colors.$color-text-primary
+
+    &:hover:not(:disabled)
+      background: #d5d9e2
 
 .cancel-button
   background: colors.$color-border !important
