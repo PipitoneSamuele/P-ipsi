@@ -3,7 +3,6 @@
 
   <header class="page-header">
     <app-back-button></app-back-button>
-
     <div>
       <h1>Carte Pokémon</h1>
     </div>
@@ -18,89 +17,117 @@
 
   <section class="collections-section">
 
-    <div class="section-header">
-      <div>
-        <h2>Le mie collezioni</h2>
+    @if (isLoading) {
+
+      <div class="empty-collections">
+        <p>Caricamento collezioni...</p>
       </div>
 
-      <button
-        class="add-button"
-        type="button"
-        (click)="showNewCollectionModal = true">
-        <span>+</span>
-        Nuova collezione
-      </button>
-    </div>
+    } @else if (collections.length === 0) {
 
-    <div class="collections-grid">
+      <div class="empty-collections">
 
-      @for (collection of collections; track collection.id) {
+        <h2>Non hai ancora nessuna collezione</h2>
 
-        <div class="collection-card-wrapper">
+        <p>
+          Crea la tua prima collezione Pokémon e inizia a
+          organizzare le carte che possiedi e quelle che vuoi trovare.
+        </p>
 
-          <button
-            type="button"
-            class="collection-card"
-            [class.selected]="selectedCollection?.id === collection.id"
-            (click)="openCollection(collection)">
+        <button
+          type="button"
+          class="add-button"
+          (click)="showNewCollectionModal = true">
+          <span>+</span>
+          Crea la tua prima collezione
+        </button>
+      </div>
 
-            <div class="collection-image">
-              <img [src]="collection.image" [alt]="collection.name">
-            </div>
+    } @else {
 
-            <div class="collection-content">
-
-              <div class="collection-info">
-                <h3>{{ collection.name }}</h3>
-                <p>{{ collection.description }}</p>
-              </div>
-
-              <div class="collection-progress">
-
-                <div class="progress-label">
-                  <span>
-                    {{ collection.ownedCards }} / {{ collection.totalCards }} carte
-                  </span>
-
-                  <strong>{{ getCollectionPercentage(collection) }}%</strong>
-                </div>
-
-                <div class="progress-track">
-                  <div
-                    class="progress-fill"
-                    [style.width.%]="getCollectionPercentage(collection)">
-                  </div>
-                </div>
-
-              </div>
-
-              <div class="collection-footer">
-                <span>
-                  {{ collection.totalCards - collection.ownedCards }} carte mancanti
-                </span>
-
-                <span class="collection-arrow">
-                  {{ selectedCollection?.id === collection.id ? '−' : '↗' }}
-                </span>
-              </div>
-
-            </div>
-          </button>
-
-          <button
-            type="button"
-            class="delete-collection-button"
-            title="Elimina collezione"
-            aria-label="Elimina collezione"
-            (click)="deleteCollection(collection)">
-            ×
-          </button>
-
+      <div class="section-header">
+        <div>
+          <h2>Le mie collezioni</h2>
         </div>
 
-      }
+        <button
+          class="add-button"
+          type="button"
+          (click)="showNewCollectionModal = true">
+          <span>+</span>
+          Nuova collezione
+        </button>
+      </div>
 
-    </div>
+      <div class="collections-grid">
+
+        @for (collection of collections; track collection.id) {
+
+          <div class="collection-card-wrapper">
+
+            <button
+              type="button"
+              class="collection-card"
+              [class.selected]="selectedCollection?.id === collection.id"
+              (click)="openCollection(collection)">
+
+              <div class="collection-image">
+                <img [src]="collection.image" [alt]="collection.name">
+              </div>
+
+              <div class="collection-content">
+
+                <div class="collection-info">
+                  <h3>{{ collection.name }}</h3>
+                  <p>{{ collection.description }}</p>
+                </div>
+
+                <div class="collection-progress">
+
+                  <div class="progress-label">
+                    <span>
+                      {{ collection.ownedCards }} / {{ collection.totalCards }} carte
+                    </span>
+                    <strong>{{ getCollectionPercentage(collection) }}%</strong>
+                  </div>
+
+                  <div class="progress-track">
+                    <div
+                      class="progress-fill"
+                      [style.width.%]="getCollectionPercentage(collection)">
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="collection-footer">
+                  <span>
+                    {{ collection.totalCards - collection.ownedCards }} carte mancanti
+                  </span>
+
+                  <span class="collection-arrow">
+                    {{ selectedCollection?.id === collection.id ? '−' : '↗' }}
+                  </span>
+                </div>
+
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="delete-collection-button"
+              title="Elimina collezione"
+              aria-label="Elimina collezione"
+              (click)="deleteCollection(collection)">
+              ×
+            </button>
+
+          </div>
+        }
+
+      </div>
+
+    }
 
   </section>
 
@@ -109,7 +136,6 @@
     <section class="collection-detail">
 
       <div class="detail-header">
-
         <div>
           <h2>{{ collection.name }}</h2>
           <p>{{ collection.description }}</p>
@@ -121,7 +147,6 @@
           (click)="closeCollection()">
           ✕
         </button>
-
       </div>
 
       <div class="detail-stats">
@@ -164,47 +189,59 @@
         </button>
       </div>
 
-      <div class="cards-grid">
+      @if (collection.cards.length === 0) {
 
-        @for (card of collection.cards; track card.id) {
+        <div class="empty-collections">
+          <h3>Questa collezione è ancora vuota</h3>
+          <p>Aggiungi la tua prima carta Pokémon per iniziare.</p>
+        </div>
 
-          <article class="pokemon-card" [class.not-owned]="!card.owned">
+      } @else {
 
-            <div class="card-image">
-              <img [src]="card.image" [alt]="card.name">
-            </div>
+        <div class="cards-grid">
 
-            <div class="card-content">
+          @for (card of collection.cards; track card.id) {
 
-              <span class="card-number">#{{ card.number }}</span>
+            <article class="pokemon-card" [class.not-owned]="!card.owned">
 
-              <h4>{{ card.name }}</h4>
+              <div class="card-image">
+                <img [src]="card.image" [alt]="card.name">
+              </div>
 
-              <span class="card-set">{{ card.set }}</span>
+              <div class="card-content">
 
-              <button
-                type="button"
-                class="ownership-button"
-                [class.owned]="card.owned"
-                (click)="toggleCard(card)">
-                {{ card.owned ? 'Presente' : 'Mancante' }}
-              </button>
+                <span class="card-number">#{{ card.number }}</span>
 
-              <button
-                type="button"
-                class="remove-card-button"
-                (click)="removeCard(card)"
-                title="Rimuovi carta">
-                🗑
-              </button>
+                <h4>{{ card.name }}</h4>
 
-            </div>
+                <span class="card-set">{{ card.set }}</span>
 
-          </article>
+                <button
+                  type="button"
+                  class="ownership-button"
+                  [class.owned]="card.owned"
+                  (click)="toggleCard(card)">
+                  {{ card.owned ? 'Presente' : 'Mancante' }}
+                </button>
 
-        }
+                <button
+                  type="button"
+                  class="remove-card-button"
+                  (click)="removeCard(card)"
+                  title="Rimuovi carta"
+                  aria-label="Rimuovi carta">
+                  🗑
+                </button>
 
-      </div>
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      }
 
     </section>
 
@@ -275,28 +312,22 @@
     <div *ngIf="!isManualEntry" class="collection-form">
 
       <div class="form-group">
-
         <label for="tcgdexLanguage">Lingua del catalogo</label>
 
         <select
           id="tcgdexLanguage"
           name="tcgdexLanguage"
           [(ngModel)]="selectedLanguage">
-
           <option value="it">Italiano</option>
           <option value="en">Inglese</option>
           <option value="ja">Giapponese</option>
-
         </select>
-
       </div>
 
       <div class="form-group">
-
         <label for="searchPokemon">Cerca una carta Pokémon</label>
 
         <div class="search-input-group">
-
           <input
             id="searchPokemon"
             type="text"
@@ -310,44 +341,25 @@
             class="add-button"
             (click)="searchCards()"
             [disabled]="isSearchingCards || !searchName.trim()">
-
             {{ isSearchingCards ? 'Ricerca...' : 'Cerca' }}
-
           </button>
-
         </div>
-
       </div>
-
-      <!-- ERRORI RICERCA -->
 
       <p *ngIf="searchError" class="error-message">
         {{ searchError }}
       </p>
 
-      <!-- CARICAMENTO -->
-
       <p *ngIf="isSearchingCards">
         Ricerca delle carte in corso...
       </p>
 
-      <!-- NESSUN RISULTATO -->
-
       <div
-        *ngIf="
-          !isSearchingCards &&
-          searchName.trim() &&
-          tcgdexResults.length === 0 &&
-          !searchError
-        "
+        *ngIf="!isSearchingCards && searchName.trim() && tcgdexResults.length === 0 && !searchError"
         class="empty-results">
-
         Nessuna carta trovata.
         Puoi provare un altro nome oppure inserirla manualmente.
-
       </div>
-
-      <!-- RISULTATI -->
 
       <div class="tcgdex-results">
 
@@ -360,26 +372,18 @@
             (click)="selectTcgdexCard(card)">
 
             <div class="tcgdex-result-image" *ngIf="card.image">
-
               <img
                 [src]="getSearchImageUrl(card.image)"
                 [alt]="card.name">
-
             </div>
 
             <div class="tcgdex-result-info">
-
               <strong>{{ card.name }}</strong>
-
               <span>Numero: {{ card.localId }}</span>
-
               <span>ID: {{ card.id }}</span>
-
             </div>
 
-            <span class="tcgdex-result-arrow">
-              →
-            </span>
+            <span class="tcgdex-result-arrow">→</span>
 
           </button>
 
@@ -387,20 +391,15 @@
 
       </div>
 
-      <!-- CARICAMENTO DETTAGLI -->
-
       <p *ngIf="isLoadingCardDetails">
         Recupero dettagli della carta...
       </p>
-
-      <!-- CARTA SELEZIONATA -->
 
       <div
         *ngIf="selectedTcgdexCard"
         class="selected-card-preview">
 
         <p>Carta selezionata:</p>
-
         <strong>{{ selectedTcgdexCard.name }}</strong>
 
         <span>
@@ -412,22 +411,16 @@
           type="button"
           class="ownership-button"
           (click)="switchToManualEntry()">
-
           Modifica i dati manualmente
-
         </button>
 
       </div>
-
-      <!-- PASSAGGIO A INSERIMENTO MANUALE -->
 
       <button
         type="button"
         class="manual-entry-button"
         (click)="switchToManualEntry()">
-
         Non trovi la carta? Inseriscila manualmente
-
       </button>
 
     </div>
@@ -439,9 +432,7 @@
       class="collection-form">
 
       <div class="form-group">
-
         <label for="cardName">Nome carta</label>
-
         <input
           id="cardName"
           type="text"
@@ -449,13 +440,10 @@
           [(ngModel)]="newCard.name"
           placeholder="Es. Charizard"
           required>
-
       </div>
 
       <div class="form-group">
-
         <label for="cardNumber">Numero carta</label>
-
         <input
           id="cardNumber"
           type="text"
@@ -463,13 +451,10 @@
           [(ngModel)]="newCard.number"
           placeholder="Es. 006"
           required>
-
       </div>
 
       <div class="form-group">
-
         <label for="cardSet">Set</label>
-
         <input
           id="cardSet"
           type="text"
@@ -477,29 +462,23 @@
           [(ngModel)]="newCard.set"
           placeholder="Es. Pokémon 151"
           required>
-
       </div>
 
       <div class="form-group">
-
         <label for="cardImage">Immagine</label>
-
         <input
           id="cardImage"
           type="text"
           name="cardImage"
           [(ngModel)]="newCard.image"
           placeholder="URL dell'immagine">
-
       </div>
 
       <button
         type="button"
         class="manual-entry-button"
         (click)="switchToApiSearch()">
-
         ← Torna alla ricerca API
-
       </button>
 
     </form>

@@ -28,7 +28,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Testo troppo piccolo
 - Collections:
   - Pagine ancora grezze, in particolare modi di aggiungere/togliere elementi nelle collezioni
-  - Pokemon se non presenti collezioni rimane pagina bianca
   - Monete, il numero monete deve essere contato in base a quelle inserite, non deve essere statico..
   - Monete, metodo per aggiungerle
   - Monete, segna come posseduta bad. Fai uno switch cliccando direttamente su mancante/posseduta
