@@ -6,7 +6,9 @@ import { FormsModule } from '@angular/forms';
 import {
   PokemonCard,
   PokemonCollection,
-  NewPokemonCard
+  NewPokemonCard,
+  TcgdexSearchResult,
+  TcgdexCardDetails
 } from '../../../core/models/pokemon';
 
 import { PokemonService } from '../../../core/services/pokemon.service';
@@ -53,6 +55,19 @@ export class PokemonComponent implements OnInit {
 
   isCreatingCollection = false;
   isCreatingCard = false;
+
+  // Ricerca TCGdex
+  searchName = '';
+  selectedLanguage = 'it';
+
+  tcgdexResults: TcgdexSearchResult[] = [];
+  selectedTcgdexCard: TcgdexCardDetails | null = null;
+
+  isSearchingCards = false;
+  isLoadingCardDetails = false;
+  searchError: string | null = null;
+
+  isManualEntry = false;
 
   constructor(private pokemonService: PokemonService) {}
 
@@ -168,17 +183,6 @@ export class PokemonComponent implements OnInit {
     });
   }
 
-  openNewCardModal(): void {
-    this.newCard = {
-      name: '',
-      number: '',
-      set: '',
-      image: ''
-    };
-
-    this.showNewCardModal = true;
-  }
-
   createCard(): void {
     if (!this.selectedCollection) return;
 
@@ -283,4 +287,94 @@ export class PokemonComponent implements OnInit {
       }
     });
   }
+
+  openNewCardModal(): void {
+    this.newCard = {
+      name: '',
+      number: '',
+      set: '',
+      image: ''
+    };
+
+    this.searchName = '';
+    this.selectedLanguage = 'it';
+    this.tcgdexResults = [];
+    this.selectedTcgdexCard = null;
+    this.searchError = null;
+    this.isManualEntry = false;
+
+    this.showNewCardModal = true;
+  }
+
+  searchCards(): void {
+    const name = this.searchName.trim();
+
+    if (!name) return;
+
+    this.isSearchingCards = true;
+    this.searchError = null;
+    this.tcgdexResults = [];
+    this.selectedTcgdexCard = null;
+
+    this.pokemonService.searchTcgdexCards(
+      name,
+      this.selectedLanguage
+    ).subscribe({
+      next: results => {
+        this.tcgdexResults = results ?? [];
+        this.isSearchingCards = false;
+      },
+      error: error => {
+        console.error('Errore ricerca TCGdex:', error);
+        this.searchError = 'Impossibile effettuare la ricerca. Riprova.';
+        this.isSearchingCards = false;
+      }
+    });
+  }
+
+  getSearchImageUrl(image?: string): string {
+    if (!image) return '';
+
+    return image.replace(/\/+$/, '') + '/low.webp';
+  }
+
+  selectTcgdexCard(card: TcgdexSearchResult): void {
+    this.isLoadingCardDetails = true;
+    this.searchError = null;
+
+    this.pokemonService.getTcgdexCardDetails(
+      card.id,
+      this.selectedLanguage
+    ).subscribe({
+      next: details => {
+        this.selectedTcgdexCard = details;
+
+        this.newCard = {
+          name: details.name,
+          number: details.localId,
+          set: details.set?.name ?? '',
+          image: details.image ?? ''
+        };
+
+        this.isLoadingCardDetails = false;
+      },
+      error: error => {
+        console.error('Errore recupero dettagli carta:', error);
+        this.searchError = 'Impossibile recuperare i dettagli della carta.';
+        this.isLoadingCardDetails = false;
+      }
+    });
+  }
+
+  switchToManualEntry(): void {
+    this.isManualEntry = true;
+    this.searchError = null;
+  }
+
+  switchToApiSearch(): void {
+    this.isManualEntry = false;
+    this.selectedTcgdexCard = null;
+    this.searchError = null;
+  }
+
 }

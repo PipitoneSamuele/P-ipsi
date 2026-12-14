@@ -6,7 +6,9 @@ import { Observable } from 'rxjs';
 import {
   PokemonCollection,
   PokemonCard,
-  NewPokemonCard
+  NewPokemonCard,
+  TcgdexSearchResult,
+  TcgdexCardDetails
 } from '../models/pokemon';
 
 @Injectable({
@@ -63,4 +65,32 @@ export class PokemonService {
       collection
     );
   }
+
+  searchTcgdexCards(
+    name: string,
+    language: string = 'it'
+  ): Observable<TcgdexSearchResult[]> {
+    return this.http.get<TcgdexSearchResult[]>(
+      `${this.apiUrl}/tcgdex/cards`,
+      {
+        params: {
+          name,
+          language
+        }
+      }
+    );
+  }
+
+  getTcgdexCardDetails(
+    cardId: string,
+    language: string = 'it'
+  ): Observable<TcgdexCardDetails> {
+    return this.http.get<TcgdexCardDetails>(
+      `${this.apiUrl}/tcgdex/cards/${encodeURIComponent(cardId)}`,
+      {
+        params: { language }
+      }
+    );
+  }
+
 }

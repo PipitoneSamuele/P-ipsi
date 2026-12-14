@@ -26,3 +26,21 @@ export interface NewPokemonCard {
   set: string;
   image: string;
 }
+
+export interface TcgdexSearchResult {
+  id: string;
+  name: string;
+  localId: string;
+  image?: string;
+}
+
+export interface TcgdexCardDetails {
+  id: string;
+  name: string;
+  localId: string;
+  image: string;
+  set: {
+    id: string;
+    name: string;
+  };
+}
