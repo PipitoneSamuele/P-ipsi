@@ -190,6 +190,14 @@
                 {{ card.owned ? 'Presente' : 'Mancante' }}
               </button>
 
+              <button
+                type="button"
+                class="remove-card-button"
+                (click)="removeCard(card)"
+                title="Rimuovi carta">
+                🗑
+              </button>
+
             </div>
 
           </article>

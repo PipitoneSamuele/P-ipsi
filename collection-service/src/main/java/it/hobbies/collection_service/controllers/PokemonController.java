@@ -65,6 +65,16 @@ public class PokemonController {
         return ResponseEntity.noContent().build();
     }
 
+    @DeleteMapping("/collections/{collectionId}/cards/{cardId}")
+    public ResponseEntity<PokemonCollection> removeCard(
+            @PathVariable Long collectionId,
+            @PathVariable Long cardId
+    ) {
+        return ResponseEntity.ok(
+                pokemonService.removeCard(collectionId, cardId)
+        );
+    }
+
     @PostMapping("/collections")
     public ResponseEntity<PokemonCollection> createCollection(
             @RequestBody PokemonCollection collection) {

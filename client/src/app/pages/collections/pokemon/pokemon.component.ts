@@ -377,4 +377,35 @@ export class PokemonComponent implements OnInit {
     this.searchError = null;
   }
 
+  removeCard(card: PokemonCard): void {
+    if (!this.selectedCollection) return;
+
+    const confirmed = confirm(
+      `Vuoi davvero rimuovere "${card.name}" dalla collezione?`
+    );
+
+    if (!confirmed) return;
+
+    this.pokemonService.removeCardFromCollection(
+      this.selectedCollection.id,
+      card.id
+    ).subscribe({
+      next: updatedCollection => {
+        this.selectedCollection = updatedCollection;
+
+        const index = this.collections.findIndex(
+          collection => collection.id === updatedCollection.id
+        );
+
+        if (index !== -1) {
+          this.collections[index] = updatedCollection;
+        }
+      },
+      error: error => {
+        console.error('Errore durante la rimozione della carta:', error);
+        this.errorMessage = 'Impossibile rimuovere la carta.';
+      }
+    });
+  }
+
 }

@@ -93,4 +93,13 @@ export class PokemonService {
     );
   }
 
+  removeCardFromCollection(
+    collectionId: number,
+    cardId: number
+  ): Observable<PokemonCollection> {
+    return this.http.delete<PokemonCollection>(
+      `${this.apiUrl}/collections/${collectionId}/cards/${cardId}`
+    );
+  }
+
 }

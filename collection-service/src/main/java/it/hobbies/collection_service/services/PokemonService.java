@@ -166,4 +166,26 @@ public class PokemonService {
         return Optional.of(card);
     }
 
+    public PokemonCollection removeCard(Long collectionId, Long cardId) {
+        PokemonCollection collection = pokemonRepository.findById(collectionId)
+                .orElseThrow(() -> new RuntimeException("Collezione non trovata"));
+
+        boolean removed = collection.getCards()
+                .removeIf(card -> card.getId().equals(cardId));
+
+        if (!removed) {
+            throw new RuntimeException("Carta non trovata");
+        }
+
+        collection.setTotalCards(collection.getCards().size());
+
+        collection.setOwnedCards(
+                (int) collection.getCards().stream()
+                        .filter(PokemonCard::isOwned)
+                        .count()
+        );
+
+        return pokemonRepository.save(collection);
+    }
+
 }
