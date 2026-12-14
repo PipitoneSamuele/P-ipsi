@@ -1,3 +1,4 @@
+
 export interface PokemonCollection {
   id: number;
   name: string;
@@ -17,6 +18,11 @@ export interface PokemonCard {
   set: string;
   image: string;
   owned: boolean;
-  price: number;
-  value: number;
+}
+
+export interface NewPokemonCard {
+  name: string;
+  number: string;
+  set: string;
+  image: string;
 }

@@ -1,6 +1,5 @@
-package it.hobbies.collection_service.model;
 
-import java.math.BigDecimal;
+package it.hobbies.collection_service.model;
 
 public class PokemonCard {
 
@@ -10,23 +9,18 @@ public class PokemonCard {
     private String set;
     private String image;
     private boolean owned;
-    private BigDecimal price;
-    private BigDecimal value;
 
     public PokemonCard() {
     }
 
-    public PokemonCard(Long id, String name, String number, String set,
-                       String image, boolean owned, BigDecimal price,
-                       BigDecimal value) {
+    public PokemonCard(Long id, String name, String number,
+                       String set, String image, boolean owned) {
         this.id = id;
         this.name = name;
         this.number = number;
         this.set = set;
         this.image = image;
         this.owned = owned;
-        this.price = price;
-        this.value = value;
     }
 
     public Long getId() {
@@ -75,21 +69,5 @@ public class PokemonCard {
 
     public void setOwned(boolean owned) {
         this.owned = owned;
-    }
-
-    public BigDecimal getPrice() {
-        return price;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
-
-    public BigDecimal getValue() {
-        return value;
-    }
-
-    public void setValue(BigDecimal value) {
-        this.value = value;
     }
 }

@@ -60,7 +60,10 @@ public class PokemonService {
             int difference = owned ? 1 : -1;
 
             collection.setOwnedCards(
-                    Math.max(0, collection.getOwnedCards() + difference)
+                    (int) collection.getCards()
+                            .stream()
+                            .filter(PokemonCard::isOwned)
+                            .count()
             );
 
             // Salviamo la collezione aggiornata in MongoDB.
@@ -100,12 +103,67 @@ public class PokemonService {
         newCollection.setDescription(collection.getDescription());
         newCollection.setImage(collection.getImage());
         newCollection.setOwnedCards(0);
-        newCollection.setTotalCards(collection.getTotalCards());
+        newCollection.setTotalCards(0);
         newCollection.setSpentAmount(BigDecimal.ZERO);
         newCollection.setCurrentValue(BigDecimal.ZERO);
         newCollection.setCards(new ArrayList<>());
 
         return pokemonRepository.save(newCollection);
+    }
+
+
+    public Optional<PokemonCard> addCardToCollection(
+            Long collectionId,
+            PokemonCard newCard) {
+
+        Optional<PokemonCollection> optionalCollection =
+                pokemonRepository.findById(collectionId);
+
+        if (optionalCollection.isEmpty()) {
+            return Optional.empty();
+        }
+
+        PokemonCollection collection = optionalCollection.get();
+
+        if (collection.getCards() == null) {
+            collection.setCards(new ArrayList<>());
+        }
+
+        // Generiamo un ID progressivo per la carta
+        Long nextCardId = collection.getCards()
+                .stream()
+                .map(PokemonCard::getId)
+                .filter(id -> id != null)
+                .max(Long::compareTo)
+                .orElse(0L) + 1L;
+
+        // Creiamo la nuova carta
+        PokemonCard card = new PokemonCard();
+
+        card.setId(nextCardId);
+        card.setName(newCard.getName().trim());
+        card.setNumber(newCard.getNumber());
+        card.setSet(newCard.getSet());
+        card.setImage(newCard.getImage());
+        card.setOwned(false);
+
+        // La aggiungiamo alla collezione
+        collection.getCards().add(card);
+
+        // Aggiorniamo automaticamente le statistiche
+        collection.setTotalCards(collection.getCards().size());
+
+        collection.setOwnedCards(
+                (int) collection.getCards()
+                        .stream()
+                        .filter(PokemonCard::isOwned)
+                        .count()
+        );
+
+        // Salviamo su MongoDB
+        pokemonRepository.save(collection);
+
+        return Optional.of(card);
     }
 
 }

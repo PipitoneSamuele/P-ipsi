@@ -1,5 +1,6 @@
 package it.hobbies.collection_service.controllers;
 
+import it.hobbies.collection_service.model.PokemonCard;
 import it.hobbies.collection_service.model.PokemonCollection;
 import it.hobbies.collection_service.services.PokemonService;
 import org.springframework.http.ResponseEntity;
@@ -70,13 +71,27 @@ public class PokemonController {
             return ResponseEntity.badRequest().build();
         }
 
-        if (collection.getTotalCards() < 0) {
-            return ResponseEntity.badRequest().build();
-        }
-
         PokemonCollection createdCollection =
                 pokemonService.createCollection(collection);
 
         return ResponseEntity.status(201).body(createdCollection);
+    }
+
+    @PostMapping("/collections/{collectionId}/cards")
+    public ResponseEntity<PokemonCard> addCardToCollection(
+            @PathVariable Long collectionId,
+            @RequestBody PokemonCard card) {
+
+        if (card.getName() == null || card.getName().isBlank() ||
+                card.getNumber() == null || card.getNumber().isBlank() ||
+                card.getSet() == null || card.getSet().isBlank()) {
+
+            return ResponseEntity.badRequest().build();
+        }
+
+        return pokemonService.addCardToCollection(collectionId, card)
+                .map(createdCard ->
+                        ResponseEntity.status(201).body(createdCard))
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

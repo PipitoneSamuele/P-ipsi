@@ -1,7 +1,13 @@
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { PokemonCollection } from '../models/pokemon';
+
+import {
+  PokemonCollection,
+  PokemonCard,
+  NewPokemonCard
+} from '../models/pokemon';
 
 @Injectable({
   providedIn: 'root'
@@ -18,11 +24,28 @@ export class PokemonService {
     );
   }
 
-  updateCardOwnership(collectionId: number, cardId: number, owned: boolean): Observable<void> {
+  updateCardOwnership(
+    collectionId: number,
+    cardId: number,
+    owned: boolean
+  ): Observable<void> {
     return this.http.put<void>(
       `${this.apiUrl}/collections/${collectionId}/cards/${cardId}`,
       null,
       { params: { owned } }
+    );
+  }
+
+  addCardToCollection(
+    collectionId: number,
+    card: NewPokemonCard
+  ): Observable<PokemonCard> {
+    return this.http.post<PokemonCard>(
+      `${this.apiUrl}/collections/${collectionId}/cards`,
+      {
+        ...card,
+        owned: false
+      }
     );
   }
 
@@ -32,11 +55,12 @@ export class PokemonService {
     );
   }
 
-  createCollection(collection: Partial<PokemonCollection>): Observable<PokemonCollection> {
+  createCollection(
+    collection: Partial<PokemonCollection>
+  ): Observable<PokemonCollection> {
     return this.http.post<PokemonCollection>(
       `${this.apiUrl}/collections`,
       collection
     );
   }
-
 }

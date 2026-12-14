@@ -1,17 +1,28 @@
 
 import { Component, OnInit } from '@angular/core';
 import { CurrencyPipe, NgIf } from '@angular/common';
-import { PokemonCard, PokemonCollection } from '../../../core/models/pokemon';
 import { FormsModule } from '@angular/forms';
-import { PokemonService } from '../../../core/services/pokemon.service';
 
+import {
+  PokemonCard,
+  PokemonCollection,
+  NewPokemonCard
+} from '../../../core/models/pokemon';
+
+import { PokemonService } from '../../../core/services/pokemon.service';
 import { ModalComponent } from '../../../shared/modal/modal.component';
 import { BackButtonComponent } from '../../../shared/back-button/back-button.component';
 
 @Component({
   selector: 'app-pokemon',
   standalone: true,
-  imports: [CurrencyPipe, FormsModule, ModalComponent, NgIf, BackButtonComponent],
+  imports: [
+    CurrencyPipe,
+    FormsModule,
+    ModalComponent,
+    NgIf,
+    BackButtonComponent
+  ],
   templateUrl: './pokemon.component.html',
   styleUrl: './pokemon.component.sass'
 })
@@ -25,15 +36,23 @@ export class PokemonComponent implements OnInit {
   errorMessage: string | null = null;
 
   showNewCollectionModal = false;
+  showNewCardModal = false;
 
   newCollection = {
     name: '',
     description: '',
-    image: '',
-    totalCards: 0
+    image: ''
+  };
+
+  newCard: NewPokemonCard = {
+    name: '',
+    number: '',
+    set: '',
+    image: ''
   };
 
   isCreatingCollection = false;
+  isCreatingCard = false;
 
   constructor(private pokemonService: PokemonService) {}
 
@@ -47,7 +66,24 @@ export class PokemonComponent implements OnInit {
 
     this.pokemonService.getCollections().subscribe({
       next: (collections: PokemonCollection[]) => {
-        this.collections = collections;
+        this.collections = collections.map(collection => {
+          const cards = collection.cards ?? [];
+
+          return {
+            ...collection,
+            cards,
+            totalCards: cards.length,
+            ownedCards: cards.filter(card => card.owned).length
+          };
+        });
+
+        if (this.selectedCollection) {
+          this.selectedCollection =
+            this.collections.find(
+              collection => collection.id === this.selectedCollection?.id
+            ) ?? null;
+        }
+
         this.isLoading = false;
       },
       error: (error: any) => {
@@ -119,7 +155,9 @@ export class PokemonComponent implements OnInit {
       next: () => {
         card.owned = newOwnedStatus;
 
-        collection.ownedCards += newOwnedStatus ? 1 : -1;
+        collection.ownedCards = collection.cards.filter(
+          currentCard => currentCard.owned
+        ).length;
 
         this.errorMessage = null;
       },
@@ -130,8 +168,65 @@ export class PokemonComponent implements OnInit {
     });
   }
 
-  deleteCollection(collection: PokemonCollection): void {
+  openNewCardModal(): void {
+    this.newCard = {
+      name: '',
+      number: '',
+      set: '',
+      image: ''
+    };
 
+    this.showNewCardModal = true;
+  }
+
+  createCard(): void {
+    if (!this.selectedCollection) return;
+
+    if (
+      !this.newCard.name.trim() ||
+      !this.newCard.number.trim() ||
+      !this.newCard.set.trim()
+    ) {
+      return;
+    }
+
+    this.isCreatingCard = true;
+
+    const collection = this.selectedCollection;
+
+    this.pokemonService.addCardToCollection(
+      collection.id,
+      this.newCard
+    ).subscribe({
+      next: (createdCard: PokemonCard) => {
+        collection.cards = [...(collection.cards ?? []), createdCard];
+
+        collection.totalCards = collection.cards.length;
+
+        collection.ownedCards = collection.cards.filter(
+          card => card.owned
+        ).length;
+
+        this.newCard = {
+          name: '',
+          number: '',
+          set: '',
+          image: ''
+        };
+
+        this.showNewCardModal = false;
+        this.isCreatingCard = false;
+        this.errorMessage = null;
+      },
+      error: (error: any) => {
+        console.error('Errore creazione carta Pokémon:', error);
+        this.errorMessage = 'Impossibile aggiungere la carta. Riprova.';
+        this.isCreatingCard = false;
+      }
+    });
+  }
+
+  deleteCollection(collection: PokemonCollection): void {
     const confirmed = window.confirm(
       `Sei sicuro di voler eliminare la collezione "${collection.name}"?`
     );
@@ -139,11 +234,9 @@ export class PokemonComponent implements OnInit {
     if (!confirmed) return;
 
     this.pokemonService.deleteCollection(collection.id).subscribe({
-
       next: () => {
-
         this.collections = this.collections.filter(
-          c => c.id !== collection.id
+          currentCollection => currentCollection.id !== collection.id
         );
 
         if (this.selectedCollection?.id === collection.id) {
@@ -151,51 +244,43 @@ export class PokemonComponent implements OnInit {
         }
 
         this.errorMessage = null;
-
       },
-
       error: (error: any) => {
-
         console.error('Errore eliminazione collezione Pokémon:', error);
-
         this.errorMessage = 'Impossibile eliminare la collezione. Riprova.';
-
       }
-
     });
   }
 
   createCollection(): void {
-    if (
-      !this.newCollection.name.trim() ||
-      this.newCollection.totalCards < 0
-    ) {
-      return;
-    }
+    if (!this.newCollection.name.trim()) return;
 
     this.isCreatingCollection = true;
 
     this.pokemonService.createCollection(this.newCollection).subscribe({
       next: (createdCollection) => {
-        this.collections = [...this.collections, createdCollection];
+        this.collections = [...this.collections, {
+          ...createdCollection,
+          cards: createdCollection.cards ?? [],
+          totalCards: 0,
+          ownedCards: 0
+        }];
 
         this.newCollection = {
           name: '',
           description: '',
-          image: '',
-          totalCards: 0
+          image: ''
         };
 
         this.showNewCollectionModal = false;
         this.isCreatingCollection = false;
         this.errorMessage = null;
       },
-      error: (error) => {
+      error: (error: any) => {
         console.error('Errore creazione collezione:', error);
         this.errorMessage = 'Impossibile creare la collezione.';
         this.isCreatingCollection = false;
       }
     });
   }
-
 }
