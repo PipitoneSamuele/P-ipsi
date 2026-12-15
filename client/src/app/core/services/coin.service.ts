@@ -1,8 +1,7 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Coin, CoinStatus } from '../models/coin';
+import { Coin, CoinStatus, NewCoin } from '../models/coin';
 
 @Injectable({
   providedIn: 'root'
@@ -25,5 +24,13 @@ export class CoinsService {
         params: { status }
       }
     );
+  }
+
+  addCoin(coin: NewCoin): Observable<Coin> {
+    return this.http.post<Coin>(this.apiUrl, coin);
+  }
+
+  deleteCoin(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

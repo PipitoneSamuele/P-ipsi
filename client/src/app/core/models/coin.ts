@@ -12,3 +12,13 @@ export interface Coin {
   color: string;
   symbol: string;
 }
+
+export interface NewCoin {
+  country: string;
+  year: number;
+  value: string;
+  type: CoinType;
+  theme: string;
+  color: string;
+  symbol: string;
+}

@@ -1,4 +1,3 @@
-
 package it.hobbies.collection_service.services;
 
 import it.hobbies.collection_service.Repositories.CoinRepository;
@@ -39,4 +38,37 @@ public class CoinService {
         return Optional.of(coinRepository.save(coin));
     }
 
+    // Aggiunge una nuova moneta
+    public Coin addCoin(Coin coin) {
+
+        if (!"ordinary".equals(coin.getType())
+                && !"commemorative".equals(coin.getType())) {
+            throw new IllegalArgumentException("Tipologia di moneta non valida");
+        }
+
+        // Genera il prossimo ID numerico
+        Long nextId = coinRepository.findAll().stream()
+                .map(Coin::getId)
+                .filter(id -> id != null)
+                .max(Long::compareTo)
+                .orElse(0L) + 1;
+
+        coin.setId(nextId);
+
+        // Ogni nuova moneta viene inizialmente considerata mancante
+        coin.setStatus("missing");
+
+        return coinRepository.save(coin);
+    }
+
+    // Elimina una singola moneta
+    public boolean deleteCoin(Long id) {
+
+        if (!coinRepository.existsById(id)) {
+            return false;
+        }
+
+        coinRepository.deleteById(id);
+        return true;
+    }
 }

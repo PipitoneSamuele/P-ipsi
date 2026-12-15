@@ -15,6 +15,7 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Build various proxies and envs to create 2 environment, like local and dev
   - Clean up code, especially FE code (divide into reusable component)
   - Deploy online
+  - Elimina lo stile responsive per ora
 - Homepage:
   - Ristruttura homepage, non so ancora come. Prendi spunto online
   - Aggiungi tabs mancanti
@@ -27,7 +28,7 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
   - Testo troppo piccolo
 - Collections:
-  - Pagine ancora grezze, in particolare modi di aggiungere/togliere elementi nelle collezioni
+  - Pokemon, da migliorare la ricerca di carte..
   - Monete, il numero monete deve essere contato in base a quelle inserite, non deve essere statico..
   - Monete, metodo per aggiungerle
   - Monete, segna come posseduta bad. Fai uno switch cliccando direttamente su mancante/posseduta

@@ -2,6 +2,7 @@ package it.hobbies.collection_service.controllers;
 
 import it.hobbies.collection_service.model.Coin;
 import it.hobbies.collection_service.services.CoinService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,5 +32,29 @@ public class CoinController {
         return coinService.updateCoinStatus(id, status)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    // Aggiunge una moneta
+    @PostMapping
+    public ResponseEntity<Coin> addCoin(@RequestBody Coin coin) {
+        try {
+            Coin savedCoin = coinService.addCoin(coin);
+            return ResponseEntity.status(HttpStatus.CREATED).body(savedCoin);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+    // Elimina una moneta
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCoin(@PathVariable Long id) {
+
+        boolean deleted = coinService.deleteCoin(id);
+
+        if (!deleted) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
     }
 }
