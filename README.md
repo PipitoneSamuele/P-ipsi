@@ -15,7 +15,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Build various proxies and envs to create 2 environment, like local and dev
   - Clean up code, especially FE code (divide into reusable component)
   - Deploy online
-  - Elimina lo stile responsive per ora
 - Homepage:
   - Ristruttura homepage, non so ancora come. Prendi spunto online
   - Aggiungi tabs mancanti
