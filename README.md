@@ -29,8 +29,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Testo troppo piccolo
 - Collections:
   - Pokemon, da migliorare la ricerca di carte..
-  - Monete, il numero monete deve essere contato in base a quelle inserite, non deve essere statico..
-  - Monete, metodo per aggiungerle
   - Monete, segna come posseduta bad. Fai uno switch cliccando direttamente su mancante/posseduta
   - P. Brividi stessa cosa monete
 - Personal:

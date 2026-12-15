@@ -215,11 +215,6 @@ export class CoinsComponent implements OnInit {
 
   // Eliminazione moneta
   removeCoin(coin: Coin): void {
-    const confirmed = window.confirm(
-      `Vuoi davvero eliminare la moneta ${coin.value} - ${coin.country} (${coin.year})?`
-    );
-
-    if (!confirmed) return;
 
     this.errorMessage = null;
 
