@@ -1,4 +1,3 @@
-
 @use '../../../../style/colors' as colors
 
 .books-page
@@ -8,17 +7,13 @@
   gap: 32px
   color: colors.$color-text-primary
 
+/* HEADER */
+
 .page-header
   display: flex
   align-items: center
   justify-content: space-between
   gap: 24px
-
-  .eyebrow
-    color: colors.$color-primary
-    font-size: 0.75rem
-    font-weight: 800
-    letter-spacing: 1.5px
 
   h1
     margin: 10px 0
@@ -26,21 +21,7 @@
     font-size: 2.5rem
     font-weight: 800
 
-  p
-    margin: 0
-    color: colors.$color-text-secondary
-    font-size: 1rem
-
-.header-icon
-  width: 90px
-  height: 90px
-  display: flex
-  align-items: center
-  justify-content: center
-  border-radius: 24px
-  background: #f3eaff
-  color: colors.$color-primary
-  font-size: 2.8rem
+/* STATISTICHE */
 
 .stats-grid
   display: grid
@@ -93,6 +74,8 @@
     color: #3986d7
     background: #eaf3ff
 
+/* PROGRESSO COLLEZIONE */
+
 .progress-card
   padding: 26px
   background: #faf7ff
@@ -107,14 +90,9 @@
   margin-bottom: 20px
 
   h2
-    margin: 0 0 6px
+    margin: 0
     color: colors.$color-text-primary
     font-size: 1.2rem
-
-  p
-    margin: 0
-    color: colors.$color-text-secondary
-    font-size: 0.9rem
 
   strong
     color: colors.$color-primary
@@ -138,6 +116,8 @@
   color: colors.$color-text-secondary
   font-size: 0.8rem
 
+/* SEZIONE LIBRI */
+
 .books-section
   display: flex
   flex-direction: column
@@ -160,13 +140,34 @@
     color: colors.$color-text-secondary
     font-size: 0.9rem
 
-.results-count
-  padding: 7px 13px
-  color: colors.$color-primary
-  background: #f3eaff
-  border-radius: 20px
-  font-size: 0.8rem
+.add-book-button
+  display: flex
+  align-items: center
+  justify-content: center
+  gap: 9px
+  padding: 11px 18px
+  color: white
+  background: colors.$color-primary
+  border: 1px solid colors.$color-primary
+  border-radius: 12px
+  font-size: 0.85rem
   font-weight: 700
+  cursor: pointer
+  transition: all 0.2s ease
+
+  span
+    font-size: 1.2rem
+    line-height: 1
+
+  &:hover
+    opacity: 0.9
+    transform: translateY(-2px)
+
+  &:focus-visible
+    outline: 2px solid colors.$color-primary
+    outline-offset: 3px
+
+/* FILTRI */
 
 .filters
   display: flex
@@ -214,36 +215,24 @@
   button
     padding: 8px 15px
 
+/* GRIGLIA LIBRI */
+
 .books-grid
   display: grid
   grid-template-columns: repeat(4, minmax(0, 1fr))
   gap: 20px
 
-.book-card
-  overflow: hidden
-  background: colors.$color-surface
-  border: 1px solid colors.$color-border
-  border-radius: 18px
-  transition: transform 0.2s ease, box-shadow 0.2s ease
-
-  &:hover
-    transform: translateY(-4px)
-    box-shadow: 0 10px 28px rgba(32, 39, 53, 0.08)
+/* COPERTINA */
 
 .book-cover
   position: relative
-  min-height: 230px
-  margin: 14px
-  padding: 17px
   display: flex
   flex-direction: column
   align-items: center
-  justify-content: space-between
+  justify-content: center
+  width: 100%
+  height: 100%
   overflow: hidden
-  color: #fff
-  border-radius: 5px
-  box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.2)
-  text-align: center
 
   &::before
     content: ''
@@ -277,8 +266,12 @@
   opacity: 0.2
   font-size: 3.5rem
 
+/* INFORMAZIONI LIBRO */
+
 .book-info
-  padding: 4px 16px 16px
+  display: flex
+  flex-direction: column
+  min-width: 0
 
 .book-series
   color: colors.$color-primary
@@ -287,50 +280,12 @@
 
 .book-info h3
   min-height: 44px
-  margin: 8px 0 16px
+  margin: 8px 0 0
   color: colors.$color-text-primary
   font-size: 1rem
   line-height: 1.4
 
-.book-footer
-  display: flex
-  align-items: center
-  justify-content: space-between
-  gap: 8px
-
-.book-status
-  padding: 6px 10px
-  border-radius: 20px
-  font-size: 0.72rem
-  font-weight: 700
-
-  &.owned
-    color: colors.$color-success
-    background: #e9f9ef
-
-  &.missing
-    color: #d97706
-    background: #fff3e4
-
-.status-button
-  width: 32px
-  height: 32px
-  color: colors.$color-primary
-  background: #f3eaff
-  border: 0
-  border-radius: 50%
-  font-size: 1.1rem
-  font-weight: 700
-  cursor: pointer
-  transition: all 0.2s ease
-
-  &:hover
-    color: #fff
-    background: colors.$color-primary
-
-  &:focus-visible
-    outline: 2px solid colors.$color-primary
-    outline-offset: 3px
+/* STATO VUOTO */
 
 .empty-state
   grid-column: 1 / -1
@@ -338,206 +293,67 @@
   text-align: center
   color: colors.$color-text-secondary
 
-  span
-    font-size: 2.5rem
-
   h3
     color: colors.$color-text-primary
 
-
-/* PULSANTE AGGIUNTA LIBRO */
-.section-header
-  .add-book-button
-    display: flex
-    align-items: center
-    justify-content: center
-    gap: 9px
-    padding: 11px 18px
-    color: white
-    background: colors.$color-primary
-    border: 1px solid colors.$color-primary
-    border-radius: 12px
-    font-size: 0.85rem
-    font-weight: 700
-    cursor: pointer
-    transition: all 0.2s ease
-
-    span
-      font-size: 1.2rem
-      line-height: 1
-
-    &:hover
-      opacity: 0.9
-      transform: translateY(-2px)
-
-    &:focus-visible
-      outline: 2px solid colors.$color-primary
-      outline-offset: 3px
-
-/* PULSANTE ELIMINAZIONE */
-.book-footer
-  .remove-book-button
-    width: 32px
-    height: 32px
-    display: flex
-    align-items: center
-    justify-content: center
-    color: colors.$color-danger
-    background: transparent
-    border: 1px solid colors.$color-border
-    border-radius: 50%
-    font-size: 0.9rem
-    cursor: pointer
-    transition: all 0.2s ease
-
-    &:hover
-      color: white
-      background: colors.$color-danger
-      border-color: colors.$color-danger
-
-    &:focus-visible
-      outline: 2px solid colors.$color-danger
-      outline-offset: 3px
-
 /* FORM MODALE */
+
 .book-form
   display: flex
   flex-direction: column
   gap: 18px
   margin-top: 20px
 
-  .form-group
-    display: flex
-    flex-direction: column
-    gap: 7px
-    min-width: 0
+.form-group
+  display: flex
+  flex-direction: column
+  gap: 7px
+  min-width: 0
 
-    label
-      color: colors.$color-text-primary
-      font-size: 0.85rem
-      font-weight: 700
-
-    input,
-    select
-      width: 100%
-      min-width: 0
-      padding: 11px 13px
-      color: colors.$color-text-primary
-      background: colors.$color-surface
-      border: 1px solid colors.$color-border
-      border-radius: 10px
-      font-family: inherit
-      font-size: 0.9rem
-      outline: none
-      transition: border-color 0.2s ease, box-shadow 0.2s ease
-
-      &:focus
-        border-color: colors.$color-primary
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1)
-
-    input[type="color"]
-      height: 44px
-      padding: 4px
-      cursor: pointer
-
-  .form-row
-    display: grid
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-    gap: 14px
-
-  .form-info
-    margin: 0
-    padding: 12px 14px
-    color: colors.$color-text-secondary
-    background: #f7f2ff
-    border-radius: 10px
-    font-size: 0.82rem
-    line-height: 1.5
-
-  .error-message
-    margin: 0
-    color: colors.$color-danger
+  label
+    color: colors.$color-text-primary
     font-size: 0.85rem
+    font-weight: 700
 
-@media (max-width: 500px)
-  .section-header
-    align-items: flex-start
-    flex-direction: column
+  input,
+  select
+    width: 100%
+    min-width: 0
+    box-sizing: border-box
+    padding: 11px 13px
+    color: colors.$color-text-primary
+    background: colors.$color-surface
+    border: 1px solid colors.$color-border
+    border-radius: 10px
+    font-family: inherit
+    font-size: 0.9rem
+    outline: none
+    transition: border-color 0.2s ease, box-shadow 0.2s ease
 
-    .add-book-button
-      width: 100%
+    &:focus
+      border-color: colors.$color-primary
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1)
 
-  .book-form
-    .form-row
-      grid-template-columns: 1fr
+  input[type="color"]
+    height: 44px
+    padding: 4px
+    cursor: pointer
 
-@media (prefers-reduced-motion: reduce)
-  .add-book-button,
-  .remove-book-button
-    transition: none
+.form-row
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 14px
 
+.form-info
+  margin: 0
+  padding: 12px 14px
+  color: colors.$color-text-secondary
+  background: #f7f2ff
+  border-radius: 10px
+  font-size: 0.82rem
+  line-height: 1.5
 
-@media (max-width: 1100px)
-  .books-grid
-    grid-template-columns: repeat(3, minmax(0, 1fr))
-
-  .stats-grid
-    grid-template-columns: repeat(2, 1fr)
-
-@media (max-width: 700px)
-  .books-page
-    padding: 22px 16px
-
-  .page-header h1
-    font-size: 2rem
-
-  .header-icon
-    width: 65px
-    height: 65px
-    font-size: 2rem
-
-  .books-grid
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-    gap: 12px
-
-  .book-cover
-    min-height: 190px
-    margin: 10px
-    padding: 13px
-
-  .cover-title
-    font-size: 1.1rem
-
-  .book-info
-    padding: 4px 11px 12px
-
-@media (max-width: 420px)
-  .stats-grid
-    grid-template-columns: 1fr 1fr
-    gap: 10px
-
-  .stat-card
-    padding: 14px
-    gap: 10px
-
-  .stat-icon
-    width: 38px
-    height: 38px
-
-  .stat-card strong
-    font-size: 1.4rem
-
-  .section-header
-    align-items: flex-start
-    flex-direction: column
-
-@media (prefers-reduced-motion: reduce)
-  .progress-fill,
-  .filter-button,
-  .status-filters button,
-  .book-card,
-  .status-button
-    transition: none
-
-  .book-card:hover
-    transform: none
+.error-message
+  margin: 0
+  color: colors.$color-danger
+  font-size: 0.85rem

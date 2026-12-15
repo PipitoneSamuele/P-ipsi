@@ -12,6 +12,7 @@ import { CoinsService } from '../../../core/services/coin.service';
 import { BackButtonComponent } from '../../../shared/back-button/back-button.component';
 import { ModalComponent } from '../../../shared/modal/modal.component';
 import { FormsModule } from '@angular/forms';
+import { CollectionItemComponent } from '../../../shared/collection-item/collection-item.component';
 
 type TypeFilter = 'all' | CoinType;
 type StatusFilter = 'all' | CoinStatus;
@@ -19,7 +20,7 @@ type StatusFilter = 'all' | CoinStatus;
 @Component({
   selector: 'app-coins',
   standalone: true,
-  imports: [BackButtonComponent, ModalComponent, FormsModule],
+  imports: [BackButtonComponent, ModalComponent, FormsModule, CollectionItemComponent],
   templateUrl: './coins.component.html',
   styleUrl: './coins.component.sass'
 })

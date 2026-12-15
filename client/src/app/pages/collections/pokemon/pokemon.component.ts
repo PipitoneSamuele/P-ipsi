@@ -14,6 +14,7 @@ import {
 import { PokemonService } from '../../../core/services/pokemon.service';
 import { ModalComponent } from '../../../shared/modal/modal.component';
 import { BackButtonComponent } from '../../../shared/back-button/back-button.component';
+import { CollectionItemComponent } from '../../../shared/collection-item/collection-item.component';
 
 @Component({
   selector: 'app-pokemon',
@@ -23,7 +24,8 @@ import { BackButtonComponent } from '../../../shared/back-button/back-button.com
     FormsModule,
     ModalComponent,
     NgIf,
-    BackButtonComponent
+    BackButtonComponent,
+    CollectionItemComponent
   ],
   templateUrl: './pokemon.component.html',
   styleUrl: './pokemon.component.sass'

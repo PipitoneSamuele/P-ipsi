@@ -1,17 +1,15 @@
 <div class="books-page">
 
-  <!-- Header -->
+  <!-- HEADER -->
   <header class="page-header">
-
     <app-back-button></app-back-button>
 
     <div>
       <h1>Piccoli Brividi</h1>
     </div>
-
   </header>
 
-  <!-- Statistics -->
+  <!-- STATISTICHE -->
   <section class="stats-grid">
 
     <article class="stat-card">
@@ -48,8 +46,9 @@
 
   </section>
 
-  <!-- Progress -->
+  <!-- PROGRESSO COLLEZIONE -->
   <section class="progress-card">
+
     <div class="progress-info">
       <div>
         <h2>La mia collezione</h2>
@@ -66,9 +65,10 @@
     <span class="progress-caption">
       {{ completionPercentage }}%
     </span>
+
   </section>
 
-  <!-- Books section -->
+  <!-- SEZIONE LIBRI -->
   <section class="books-section">
 
     <div class="section-header">
@@ -77,176 +77,140 @@
         <p>Esplora e tieni sotto controllo la tua raccolta</p>
       </div>
 
-      <button
-        type="button"
-        class="add-book-button"
-        (click)="openAddBookModal()">
+      <button type="button" class="add-book-button" (click)="openAddBookModal()">
         <span>+</span>
         Aggiungi libro
       </button>
     </div>
 
-    <!-- Series filters -->
+    <!-- FILTRI PER SERIE -->
     <div class="filters">
       <span class="filter-label">Serie</span>
 
       <div class="filter-list">
         @for (item of series; track item) {
-        <button class="filter-button" [class.active]="selectedSeries === item" (click)="selectSeries(item)">
+        <button type="button" class="filter-button" [class.active]="selectedSeries === item" (click)="selectSeries(item)">
           {{ item }}
         </button>
         }
       </div>
     </div>
 
-    <!-- Status filters -->
+    <!-- FILTRI PER STATO -->
     <div class="status-filters">
-      <button [class.active]="selectedStatus === 'all'" (click)="selectStatus('all')">
+
+      <button type="button" [class.active]="selectedStatus === 'all'" (click)="selectStatus('all')">
         Tutti
       </button>
 
-      <button [class.active]="selectedStatus === 'possessed'" (click)="selectStatus('possessed')">
+      <button type="button" [class.active]="selectedStatus === 'possessed'" (click)="selectStatus('possessed')">
         Posseduti
       </button>
 
-      <button [class.active]="selectedStatus === 'missing'" (click)="selectStatus('missing')">
+      <button type="button" [class.active]="selectedStatus === 'missing'" (click)="selectStatus('missing')">
         Mancanti
       </button>
+
     </div>
 
-    <!-- Books grid -->
+    <!-- GRIGLIA LIBRI -->
     <div class="books-grid">
 
       @for (book of filteredBooks; track book.id) {
-      <article class="book-card">
 
-        <div class="book-cover" [style.background]="book.color">
+      <app-collection-item [status]="book.status" (toggleStatus)="toggleStatus(book)" (remove)="removeBook(book)">
 
-          <span class="cover-series">PICCOLI BRIVIDI</span>
+        <div collection-image>
+          <div class="book-cover" [style.background]="book.color">
 
-          <div class="cover-title">
-            {{ book.title }}
+            <span class="cover-series">PICCOLI BRIVIDI</span>
+
+            <div class="cover-title">
+              {{ book.title }}
+            </div>
+
+            <span class="cover-number">
+              N. {{ book.number }}
+            </span>
+
           </div>
-
-          <span class="cover-number">
-            N. {{ book.number }}
-          </span>
         </div>
 
         <div class="book-info">
           <span class="book-series">{{ book.series }}</span>
-
           <h3>{{ book.title }}</h3>
-
-          <div class="book-footer">
-            <span class="book-status" [class.owned]="book.status === 'possessed'" [class.missing]="book.status === 'missing'">
-
-              {{ book.status === 'possessed' ? 'Posseduto' : 'Mancante' }}
-
-            </span>
-
-            <button class="status-button" [title]="book.status === 'possessed'
-                  ? 'Segna come mancante'
-                  : 'Segna come posseduto'" (click)="toggleStatus(book)">
-
-              {{ book.status === 'possessed' ? '✓' : '+' }}
-
-            </button>
-
-            <button
-              type="button"
-              class="remove-book-button"
-              (click)="removeBook(book)"
-              aria-label="Elimina libro"
-              title="Elimina libro">
-              🗑
-            </button>
-          </div>
         </div>
 
-      </article>
+      </app-collection-item>
+
       } @empty {
+
       <div class="empty-state">
         <h3>Nessun libro trovato</h3>
         <p>Prova a modificare i filtri selezionati.</p>
       </div>
+
       }
 
     </div>
 
   </section>
 
+  <!-- MODALE AGGIUNTA LIBRO -->
   @if (isAddBookModalOpen) {
-    <app-modal
-      title="Aggiungi libro"
-      saveLabel="Aggiungi libro"
-      (close)="closeAddBookModal()"
-      (save)="createBook()">
 
-      <p>Inserisci i dettagli del nuovo libro.</p>
+  <app-modal title="Aggiungi libro" saveLabel="Aggiungi libro" (close)="closeAddBookModal()" (save)="createBook()">
 
-      <form class="book-form">
+    <p>Inserisci i dettagli del nuovo libro.</p>
+
+    <form class="book-form">
+
+      <div class="form-group">
+        <label for="book-title">Titolo</label>
+
+        <input id="book-title" type="text" name="title" [(ngModel)]="newBook.title" placeholder="Es. Il fantasma della porta accanto" required>
+      </div>
+
+      <div class="form-row">
 
         <div class="form-group">
-          <label for="book-title">Titolo</label>
-          <input
-            id="book-title"
-            type="text"
-            name="title"
-            [(ngModel)]="newBook.title"
-            placeholder="Es. Il fantasma della porta accanto"
-            required>
-        </div>
+          <label for="book-number">Numero</label>
 
-        <div class="form-row">
-
-          <div class="form-group">
-            <label for="book-number">Numero</label>
-            <input
-              id="book-number"
-              type="number"
-              name="number"
-              [(ngModel)]="newBook.number"
-              min="1"
-              required>
-          </div>
-
-          <div class="form-group">
-            <label for="book-series">Serie</label>
-            <select
-              id="book-series"
-              name="series"
-              [(ngModel)]="newBook.series"
-              required>
-              @for (item of series.slice(1); track item) {
-                <option [value]="item">{{ item }}</option>
-              }
-            </select>
-          </div>
-
+          <input id="book-number" type="number" name="number" [(ngModel)]="newBook.number" min="1" required>
         </div>
 
         <div class="form-group">
-          <label for="book-color">Colore copertina</label>
-          <input
-            id="book-color"
-            type="color"
-            name="color"
-            [(ngModel)]="newBook.color"
-            required>
+          <label for="book-series">Serie</label>
+
+          <select id="book-series" name="series" [(ngModel)]="newBook.series" required>
+
+            @for (item of series.slice(1); track item) {
+            <option [value]="item">{{ item }}</option>
+            }
+
+          </select>
         </div>
 
-        <p class="form-info">
-          Il nuovo libro verrà aggiunto inizialmente come mancante.
-        </p>
+      </div>
 
-        @if (errorMessage) {
-          <p class="error-message">{{ errorMessage }}</p>
-        }
+      <div class="form-group">
+        <label for="book-color">Colore copertina</label>
 
-      </form>
+        <input id="book-color" type="color" name="color" [(ngModel)]="newBook.color" required>
+      </div>
 
-    </app-modal>
+      <p class="form-info">
+        Il nuovo libro verrà aggiunto inizialmente come mancante.
+      </p>
+
+      @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+      }
+
+    </form>
+
+  </app-modal>
+
   }
 
 </div>

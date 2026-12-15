@@ -5,13 +5,14 @@ import { BooksService } from '../../../core/services/books.service';
 import { BackButtonComponent } from '../../../shared/back-button/back-button.component';
 import { ModalComponent } from '../../../shared/modal/modal.component';
 import { Book, BookStatus, NewBook } from '../../../core/models/book';
+import { CollectionItemComponent } from '../../../shared/collection-item/collection-item.component';
 
 type StatusFilter = 'all' | BookStatus;
 
 @Component({
   selector: 'app-piccoli-brividi',
   standalone: true,
-  imports: [BackButtonComponent, FormsModule, ModalComponent],
+  imports: [BackButtonComponent, FormsModule, ModalComponent, CollectionItemComponent],
   templateUrl: './piccoli-brividi.component.html',
   styleUrl: './piccoli-brividi.component.sass'
 })

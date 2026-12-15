@@ -1,0 +1,38 @@
+
+<article class="collection-item">
+  <div class="item-image">
+    <ng-content select="[collection-image]"></ng-content>
+  </div>
+
+  <div class="item-content">
+    <ng-content></ng-content>
+  </div>
+
+  <div class="item-footer">
+    <span
+      class="item-status"
+      [class.owned]="status === 'possessed'"
+      [class.missing]="status === 'missing'">
+      {{ status === 'possessed' ? 'Posseduta' : 'Mancante' }}
+    </span>
+
+    <div class="item-actions">
+      <button
+        type="button"
+        class="status-button"
+        [title]="status === 'possessed' ? 'Segna come mancante' : 'Segna come posseduto'"
+        (click)="onToggleStatus()">
+        {{ status === 'possessed' ? '✓' : '+' }}
+      </button>
+
+      <button
+        type="button"
+        class="remove-button"
+        aria-label="Elimina elemento"
+        title="Elimina elemento"
+        (click)="onRemove()">
+        🗑
+      </button>
+    </div>
+  </div>
+</article>

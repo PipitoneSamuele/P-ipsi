@@ -1,21 +1,17 @@
 <div class="coins-page">
 
-    <header class="page-header">
+  <header class="page-header">
+    <app-back-button></app-back-button>
 
-      <app-back-button></app-back-button>
+    <div>
+      <h1>Monete Euro</h1>
+    </div>
+  </header>
 
-      <div>
-        <h1>Monete Euro</h1>
-      </div>
-
-    </header>
-
-  <!-- Dashboard separata per tipologia -->
+  <!-- Dashboard -->
   <section class="collection-overview">
 
-    <!-- Monete ordinarie -->
     <article class="overview-card">
-
       <div class="overview-header">
         <div>
           <h2>Monete ordinarie</h2>
@@ -54,12 +50,9 @@
           </strong>
         </div>
       </div>
-
     </article>
 
-    <!-- Monete commemorative -->
     <article class="overview-card">
-
       <div class="overview-header">
         <div>
           <h2>Monete commemorative</h2>
@@ -98,12 +91,11 @@
           </strong>
         </div>
       </div>
-
     </article>
 
   </section>
 
-  <!-- Categories -->
+  <!-- Categorie -->
   <section class="categories-section">
 
     <div class="section-heading">
@@ -157,7 +149,7 @@
     </div>
   </section>
 
-  <!-- Coin catalogue -->
+  <!-- Catalogo -->
   <section class="coins-section">
 
     <div class="coins-section-header">
@@ -166,15 +158,13 @@
         <p>Esplora e gestisci la tua collezione.</p>
       </div>
 
-      <button
-        type="button"
-        class="add-coin-button"
-        (click)="openAddCoinModal()">
+      <button type="button" class="add-coin-button" (click)="openAddCoinModal()">
         <span>+</span>
         Aggiungi moneta
       </button>
     </div>
 
+    <!-- Filtro paese -->
     <div class="filter-group">
       <span class="filter-label">Paese</span>
 
@@ -187,6 +177,7 @@
       </div>
     </div>
 
+    <!-- Filtro stato -->
     <div class="status-filters">
       <button type="button" [class.active]="selectedStatus === 'all'" (click)="selectStatus('all')">
         Tutte
@@ -201,26 +192,28 @@
       </button>
     </div>
 
+    <!-- Card monete -->
     <div class="coins-grid">
 
       @for (coin of filteredCoins; track coin.id) {
-      <article class="coin-card">
+      <app-collection-item [status]="coin.status" (toggleStatus)="toggleStatus(coin)" (remove)="removeCoin(coin)">
 
-        <div class="coin-visual">
-          <div class="coin" [class.copper]="coin.value.includes('cent') && !coin.value.includes('10') && !coin.value.includes('20') && !coin.value.includes('50')" [class.gold]="coin.value.includes('cent') && (coin.value.includes('10') || coin.value.includes('20') || coin.value.includes('50'))" [class.bimetallic]="coin.value.includes('euro')">
+        <div collection-image>
+          <div class="coin-visual">
+            <div class="coin" [class.copper]="coin.value.includes('cent') && !coin.value.includes('10') && !coin.value.includes('20') && !coin.value.includes('50')" [class.gold]="coin.value.includes('cent') && (coin.value.includes('10') || coin.value.includes('20') || coin.value.includes('50'))" [class.bimetallic]="coin.value.includes('euro')">
 
-            <div class="coin-inner">
-              <span class="coin-symbol">{{ coin.symbol }}</span>
-              <span class="coin-euro">
-                {{ coin.value.includes('euro') ? 'EURO' : 'CENT' }}
-              </span>
+              <div class="coin-inner">
+                <span class="coin-symbol">{{ coin.symbol }}</span>
+                <span class="coin-euro">
+                  {{ coin.value.includes('euro') ? 'EURO' : 'CENT' }}
+                </span>
+              </div>
+
             </div>
-
           </div>
         </div>
 
         <div class="coin-info">
-
           <div class="coin-topline">
             <span class="coin-type">
               {{ coin.type === 'ordinary' ? 'Ordinaria' : 'Commemorativa' }}
@@ -232,34 +225,11 @@
           <h3>{{ coin.country }}</h3>
           <p class="coin-theme">{{ coin.theme }}</p>
 
-          <div class="coin-footer">
-            <strong class="coin-value">{{ coin.value }}</strong>
-
-            <span class="coin-status" [class.owned]="coin.status === 'possessed'" [class.missing]="coin.status === 'missing'">
-              {{ coin.status === 'possessed' ? 'Posseduta' : 'Mancante' }}
-            </span>
-          </div>
-
-          <button type="button" class="toggle-button" (click)="toggleStatus(coin)">
-
-            {{ coin.status === 'possessed'
-                ? 'Segna come mancante'
-                : 'Segna come posseduta' }}
-
-          </button>
-
-          <button
-            type="button"
-            class="remove-coin-button"
-            (click)="removeCoin(coin)"
-            aria-label="Elimina moneta"
-            title="Elimina moneta">
-            🗑
-          </button>
-
+          <strong class="coin-value">{{ coin.value }}</strong>
         </div>
 
-      </article>
+      </app-collection-item>
+
       } @empty {
       <div class="empty-state">
         <h3>Nessuna moneta trovata</h3>
@@ -268,93 +238,65 @@
       }
 
     </div>
-
   </section>
 
+  <!-- Modale aggiunta moneta -->
   @if (isAddCoinModalOpen) {
-    <app-modal
-      title="Aggiungi moneta"
-      saveLabel="Aggiungi moneta"
-      (close)="closeAddCoinModal()"
-      (save)="createCoin()">
+  <app-modal title="Aggiungi moneta" saveLabel="Aggiungi moneta" (close)="closeAddCoinModal()" (save)="createCoin()">
 
-      <p>Inserisci i dettagli della nuova moneta.</p>
+    <p>Inserisci i dettagli della nuova moneta.</p>
 
-      <form class="coin-form">
+    <form class="coin-form">
+
+      <div class="form-group">
+        <label for="country">Paese</label>
+        <input id="country" type="text" name="country" [(ngModel)]="newCoin.country" placeholder="Es. Italia" required>
+      </div>
+
+      <div class="form-row">
 
         <div class="form-group">
-          <label for="country">Paese</label>
-          <input
-            id="country"
-            type="text"
-            name="country"
-            [(ngModel)]="newCoin.country"
-            placeholder="Es. Italia"
-            required>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="year">Anno</label>
-            <input
-              id="year"
-              type="number"
-              name="year"
-              [(ngModel)]="newCoin.year"
-              min="1999"
-              required>
-          </div>
-
-          <div class="form-group">
-            <label for="value">Valore</label>
-            <select
-              id="value"
-              name="value"
-              [(ngModel)]="newCoin.value"
-              required>
-              <option value="" disabled>Seleziona valore</option>
-              <option value="1 cent">1 cent</option>
-              <option value="2 cent">2 cent</option>
-              <option value="5 cent">5 cent</option>
-              <option value="10 cent">10 cent</option>
-              <option value="20 cent">20 cent</option>
-              <option value="50 cent">50 cent</option>
-              <option value="1 euro">1 euro</option>
-              <option value="2 euro">2 euro</option>
-            </select>
-          </div>
+          <label for="year">Anno</label>
+          <input id="year" type="number" name="year" [(ngModel)]="newCoin.year" min="1999" required>
         </div>
 
         <div class="form-group">
-          <label for="type">Tipologia</label>
-          <select
-            id="type"
-            name="type"
-            [(ngModel)]="newCoin.type"
-            required>
-            <option value="ordinary">Ordinaria</option>
-            <option value="commemorative">Commemorativa</option>
+          <label for="value">Valore</label>
+          <select id="value" name="value" [(ngModel)]="newCoin.value" required>
+            <option value="" disabled>Seleziona valore</option>
+            <option value="1 cent">1 cent</option>
+            <option value="2 cent">2 cent</option>
+            <option value="5 cent">5 cent</option>
+            <option value="10 cent">10 cent</option>
+            <option value="20 cent">20 cent</option>
+            <option value="50 cent">50 cent</option>
+            <option value="1 euro">1 euro</option>
+            <option value="2 euro">2 euro</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="theme">Tema</label>
-          <input
-            id="theme"
-            type="text"
-            name="theme"
-            [(ngModel)]="newCoin.theme"
-            placeholder="Es. Colosseo"
-            required>
-        </div>
+      </div>
 
-        @if (errorMessage) {
-          <p class="error-message">{{ errorMessage }}</p>
-        }
+      <div class="form-group">
+        <label for="type">Tipologia</label>
+        <select id="type" name="type" [(ngModel)]="newCoin.type" required>
+          <option value="ordinary">Ordinaria</option>
+          <option value="commemorative">Commemorativa</option>
+        </select>
+      </div>
 
-      </form>
+      <div class="form-group">
+        <label for="theme">Tema</label>
+        <input id="theme" type="text" name="theme" [(ngModel)]="newCoin.theme" placeholder="Es. Colosseo" required>
+      </div>
 
-    </app-modal>
+      @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+      }
+
+    </form>
+
+  </app-modal>
   }
 
 </div>
