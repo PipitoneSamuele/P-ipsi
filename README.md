@@ -20,17 +20,15 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Aggiungi tabs mancanti
 - Film:
   - Migliora graficamente il form di inserimento dati
-  - Migliora graficamente il dettaglio del film
-    - Il dettaglio film non mantiene le mezze stelle
   - Fix in generale delle stelle
+    - Il dettaglio film non mantiene le mezze stelle
 - Finance:
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
   - Testo troppo piccolo
 - Collections:
   - Pokemon, da migliorare la ricerca di carte..
-  - Collection, segna come posseduta bad. Fai uno switch cliccando direttamente su mancante/posseduta
   - Piccoli brividi mettere url per immagini copertina
-  - Componente lista di oggetti esportabile in shared. Le info sono diverse ma le operazioni e la struttura generale sono uguali
+  - Miglioramento stilistico, anche della card shared
 - Personal:
   - Copia struttura esterna da collections imho
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata

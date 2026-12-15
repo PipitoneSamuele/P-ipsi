@@ -9,30 +9,25 @@
   </div>
 
   <div class="item-footer">
-    <span
+    <button
+      type="button"
       class="item-status"
       [class.owned]="status === 'possessed'"
-      [class.missing]="status === 'missing'">
+      [class.missing]="status === 'missing'"
+      [attr.aria-label]="status === 'possessed'
+        ? 'Segna come mancante'
+        : 'Segna come posseduta'"
+      (click)="onToggleStatus()">
       {{ status === 'possessed' ? 'Posseduta' : 'Mancante' }}
-    </span>
+    </button>
 
-    <div class="item-actions">
-      <button
-        type="button"
-        class="status-button"
-        [title]="status === 'possessed' ? 'Segna come mancante' : 'Segna come posseduto'"
-        (click)="onToggleStatus()">
-        {{ status === 'possessed' ? '✓' : '+' }}
-      </button>
-
-      <button
-        type="button"
-        class="remove-button"
-        aria-label="Elimina elemento"
-        title="Elimina elemento"
-        (click)="onRemove()">
-        🗑
-      </button>
-    </div>
+    <button
+      type="button"
+      class="remove-button"
+      aria-label="Elimina elemento"
+      title="Elimina elemento"
+      (click)="onRemove()">
+      🗑
+    </button>
   </div>
 </article>
