@@ -1,15 +1,17 @@
-
 import { Component, OnInit } from '@angular/core';
-import { Book, BooksService, BookStatus } from '../../../core/services/books.service';
+import { FormsModule } from '@angular/forms';
 
+import { BooksService } from '../../../core/services/books.service';
 import { BackButtonComponent } from '../../../shared/back-button/back-button.component';
+import { ModalComponent } from '../../../shared/modal/modal.component';
+import { Book, BookStatus, NewBook } from '../../../core/models/book';
 
 type StatusFilter = 'all' | BookStatus;
 
 @Component({
   selector: 'app-piccoli-brividi',
   standalone: true,
-  imports: [BackButtonComponent],
+  imports: [BackButtonComponent, FormsModule, ModalComponent],
   templateUrl: './piccoli-brividi.component.html',
   styleUrl: './piccoli-brividi.component.sass'
 })
@@ -32,10 +34,24 @@ export class PiccoliBrividiComponent implements OnInit {
   isLoading = true;
   errorMessage: string | null = null;
 
+  isAddBookModalOpen = false;
+  isSavingBook = false;
+
+  newBook: NewBook = this.createEmptyBook();
+
   constructor(private booksService: BooksService) {}
 
   ngOnInit(): void {
     this.loadBooks();
+  }
+
+  private createEmptyBook(): NewBook {
+    return {
+      title: '',
+      number: 1,
+      series: 'Serie originale',
+      color: '#7c3aed'
+    };
   }
 
   loadBooks(): void {
@@ -113,6 +129,76 @@ export class PiccoliBrividiComponent implements OnInit {
       error: (error) => {
         console.error('Errore aggiornamento stato libro:', error);
         this.errorMessage = 'Impossibile aggiornare il libro. Riprova.';
+      }
+    });
+  }
+
+  openAddBookModal(): void {
+    this.newBook = this.createEmptyBook();
+    this.errorMessage = null;
+    this.isAddBookModalOpen = true;
+  }
+
+  closeAddBookModal(): void {
+    if (this.isSavingBook) return;
+
+    this.isAddBookModalOpen = false;
+    this.newBook = this.createEmptyBook();
+  }
+
+  createBook(): void {
+    if (this.isSavingBook) return;
+
+    const title = this.newBook.title.trim();
+    const series = this.newBook.series.trim();
+    const color = this.newBook.color.trim();
+
+    if (!title || !series || !color) {
+      this.errorMessage = 'Compila tutti i campi obbligatori.';
+      return;
+    }
+
+    if (!Number.isFinite(this.newBook.number) || this.newBook.number <= 0) {
+      this.errorMessage = 'Inserisci un numero valido.';
+      return;
+    }
+
+    const bookToCreate: NewBook = {
+      title,
+      number: this.newBook.number,
+      series,
+      color
+    };
+
+    this.isSavingBook = true;
+    this.errorMessage = null;
+
+    this.booksService.addBook(bookToCreate).subscribe({
+      next: (createdBook) => {
+        this.books.push(createdBook);
+        this.isSavingBook = false;
+        this.isAddBookModalOpen = false;
+        this.newBook = this.createEmptyBook();
+        this.errorMessage = null;
+      },
+      error: (error) => {
+        console.error('Errore aggiunta libro:', error);
+        this.errorMessage = 'Impossibile aggiungere il libro. Riprova.';
+        this.isSavingBook = false;
+      }
+    });
+  }
+
+  removeBook(book: Book): void {
+
+    this.booksService.deleteBook(book.id).subscribe({
+      next: () => {
+        this.books = this.books.filter(item => item.id !== book.id);
+        this.errorMessage = null;
+      },
+      error: (error) => {
+        console.error('Errore eliminazione libro:', error);
+        this.errorMessage = 'Impossibile eliminare il libro. Riprova.';
       }
     });
   }

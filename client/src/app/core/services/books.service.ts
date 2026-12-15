@@ -1,18 +1,7 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
-export type BookStatus = 'possessed' | 'missing';
-
-export interface Book {
-  id: number;
-  title: string;
-  number: number;
-  series: string;
-  status: BookStatus;
-  color: string;
-}
+import { Book, BookStatus, NewBook } from '../models/book';
 
 @Injectable({
   providedIn: 'root'
@@ -35,5 +24,13 @@ export class BooksService {
         params: { status }
       }
     );
+  }
+
+  addBook(book: NewBook): Observable<Book> {
+    return this.http.post<Book>(this.apiUrl, book);
+  }
+
+  deleteBook(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

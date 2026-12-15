@@ -1,4 +1,3 @@
-
 package it.hobbies.collection_service.services;
 
 import it.hobbies.collection_service.Repositories.BookRepository;
@@ -34,9 +33,48 @@ public class BookService {
         }
 
         Book book = optionalBook.get();
-
         book.setStatus(status);
 
         return Optional.of(bookRepository.save(book));
+    }
+
+    public Book addBook(Book book) {
+
+        if (book.getTitle() == null || book.getTitle().isBlank()) {
+            throw new IllegalArgumentException("Il titolo è obbligatorio");
+        }
+
+        if (book.getNumber() <= 0) {
+            throw new IllegalArgumentException("Il numero deve essere maggiore di zero");
+        }
+
+        if (book.getSeries() == null || book.getSeries().isBlank()) {
+            throw new IllegalArgumentException("La serie è obbligatoria");
+        }
+
+        if (book.getColor() == null || book.getColor().isBlank()) {
+            throw new IllegalArgumentException("Il colore è obbligatorio");
+        }
+
+        long nextId = bookRepository.findAll()
+                .stream()
+                .mapToLong(Book::getId)
+                .max()
+                .orElse(0L) + 1;
+
+        book.setId(nextId);
+        book.setStatus("missing");
+
+        return bookRepository.save(book);
+    }
+
+    public boolean deleteBook(Long id) {
+
+        if (!bookRepository.existsById(id)) {
+            return false;
+        }
+
+        bookRepository.deleteById(id);
+        return true;
     }
 }

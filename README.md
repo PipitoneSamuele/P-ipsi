@@ -29,8 +29,8 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Testo troppo piccolo
 - Collections:
   - Pokemon, da migliorare la ricerca di carte..
-  - Monete, segna come posseduta bad. Fai uno switch cliccando direttamente su mancante/posseduta
-  - P. Brividi stessa cosa monete
+  - Collection, segna come posseduta bad. Fai uno switch cliccando direttamente su mancante/posseduta
+  - Piccoli brividi mettere url per immagini copertina
 - Personal:
   - Copia struttura esterna da collections imho
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata

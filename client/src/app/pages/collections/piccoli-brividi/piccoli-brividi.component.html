@@ -76,6 +76,14 @@
         <h2>I miei libri</h2>
         <p>Esplora e tieni sotto controllo la tua raccolta</p>
       </div>
+
+      <button
+        type="button"
+        class="add-book-button"
+        (click)="openAddBookModal()">
+        <span>+</span>
+        Aggiungi libro
+      </button>
     </div>
 
     <!-- Series filters -->
@@ -123,8 +131,6 @@
           <span class="cover-number">
             N. {{ book.number }}
           </span>
-
-          <span class="cover-decoration">👻</span>
         </div>
 
         <div class="book-info">
@@ -146,13 +152,21 @@
               {{ book.status === 'possessed' ? '✓' : '+' }}
 
             </button>
+
+            <button
+              type="button"
+              class="remove-book-button"
+              (click)="removeBook(book)"
+              aria-label="Elimina libro"
+              title="Elimina libro">
+              🗑
+            </button>
           </div>
         </div>
 
       </article>
       } @empty {
       <div class="empty-state">
-        <span>📚</span>
         <h3>Nessun libro trovato</h3>
         <p>Prova a modificare i filtri selezionati.</p>
       </div>
@@ -161,5 +175,78 @@
     </div>
 
   </section>
+
+  @if (isAddBookModalOpen) {
+    <app-modal
+      title="Aggiungi libro"
+      saveLabel="Aggiungi libro"
+      (close)="closeAddBookModal()"
+      (save)="createBook()">
+
+      <p>Inserisci i dettagli del nuovo libro.</p>
+
+      <form class="book-form">
+
+        <div class="form-group">
+          <label for="book-title">Titolo</label>
+          <input
+            id="book-title"
+            type="text"
+            name="title"
+            [(ngModel)]="newBook.title"
+            placeholder="Es. Il fantasma della porta accanto"
+            required>
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="book-number">Numero</label>
+            <input
+              id="book-number"
+              type="number"
+              name="number"
+              [(ngModel)]="newBook.number"
+              min="1"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="book-series">Serie</label>
+            <select
+              id="book-series"
+              name="series"
+              [(ngModel)]="newBook.series"
+              required>
+              @for (item of series.slice(1); track item) {
+                <option [value]="item">{{ item }}</option>
+              }
+            </select>
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label for="book-color">Colore copertina</label>
+          <input
+            id="book-color"
+            type="color"
+            name="color"
+            [(ngModel)]="newBook.color"
+            required>
+        </div>
+
+        <p class="form-info">
+          Il nuovo libro verrà aggiunto inizialmente come mancante.
+        </p>
+
+        @if (errorMessage) {
+          <p class="error-message">{{ errorMessage }}</p>
+        }
+
+      </form>
+
+    </app-modal>
+  }
 
 </div>
