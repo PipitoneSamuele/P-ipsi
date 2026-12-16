@@ -1,204 +1,124 @@
 
+@use '../../../style/_colors' as colors
+
 .personal-page
-  padding: 0 7%
-  color: #2c2c2c
+  padding: 32px
+  color: colors.$color-text-primary
 
+.personal-header
+  margin-bottom: 36px
 
-// HERO
+  .eyebrow
+    color: colors.$color-primary
+    font-size: 0.75rem
+    font-weight: 700
+    letter-spacing: 2px
 
-.personal-hero
-  display: grid
-  grid-template-columns: 1.4fr 0.6fr
-  align-items: end
-  gap: 60px
-  padding: 80px 0 75px
+  h1
+    margin: 10px 0
+    font-size: 2.5rem
+    font-weight: 800
+    color: colors.$color-text-primary
 
-.hero-content
-  max-width: 700px
-
-.eyebrow
-  color: #a78bfa
-  font-size: 0.75rem
-  font-weight: 600
-  letter-spacing: 3px
-
-.personal-hero h1
-  font-size: clamp(3rem, 6vw, 6rem)
-  line-height: 0.98
-  letter-spacing: -4px
-  margin: 25px 0
-
-.description
-  color: #777
-  line-height: 1.9
-  font-size: 1rem
-  max-width: 520px
-
-
-// HERO SIDE
-
-.hero-side
-  display: flex
-  flex-direction: column
-  align-items: flex-start
-  padding: 30px
-  border-left: 1px solid #292929
-  color: #777
-
-.hero-side-label
-  font-size: 0.65rem
-  letter-spacing: 2px
-
-.hero-side-number
-  font-size: 2.5rem
-  color: #a78bfa
-  margin: 20px 0
-  letter-spacing: -2px
-
-.hero-side p
-  font-size: 0.85rem
-  line-height: 1.8
-  margin: 0
-
-
-// SEZIONI
+  p
+    margin: 0
+    color: colors.$color-text-secondary
+    font-size: 1rem
 
 .personal-sections
-  padding: 30px 0 90px
-
-.section-heading
-  display: flex
-  justify-content: space-between
-  align-items: end
-  gap: 30px
-  margin-bottom: 35px
-
-  h2
-    font-size: 2.5rem
-    margin: 12px 0 0
-    letter-spacing: -1.5px
-
-.section-count
-  color: #777
-  font-size: 0.7rem
-  letter-spacing: 2px
-  padding-bottom: 10px
-
-
-// GRID
-
-.personal-grid
   display: grid
-  grid-template-columns: repeat(2, minmax(0, 1fr))
+  grid-template-columns: repeat(3, minmax(0, 1fr))
   gap: 24px
 
-
-// CARD
-
-.personal-card
-  display: block
-  border: 1px solid #292929
-  border-radius: 10px
-  overflow: hidden
-  background: #171717
+.personal-section-card
+  position: relative
+  display: flex
+  align-items: flex-end
+  min-height: 260px
+  padding: 28px
+  border-radius: 20px
+  color: white
   text-decoration: none
-  color: inherit
-  transition: transform 0.25s, border-color 0.25s
+  overflow: hidden
+  transition: transform 0.25s ease, box-shadow 0.25s ease
 
   &:hover
     transform: translateY(-5px)
-    border-color: #555
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2)
 
-    .card-arrow
-      color: #a78bfa
-      transform: translate(3px, -3px)
+  &:focus-visible
+    outline: 3px solid colors.$color-primary
+    outline-offset: 4px
 
-  .card-image
-    position: relative
-    height: 260px
-    background-size: cover
-    background-position: center
-    overflow: hidden
-
-    &::after
-      content: ''
-      position: absolute
-      inset: 0
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.65))
-
-  .card-number
+  img
     position: absolute
-    top: 20px
-    left: 22px
-    z-index: 1
-    color: white
-    font-size: 0.75rem
-    letter-spacing: 2px
+    inset: 0
+    width: 100%
+    height: 100%
+    object-fit: cover
+    z-index: 0
+    transition: transform 0.5s ease
 
-  .card-arrow
+  &::after
+    content: ""
     position: absolute
-    top: 17px
-    right: 22px
+    inset: 0
+    background-color: rgba(0, 0, 0, 0.55)
     z-index: 1
-    color: white
-    font-size: 1.5rem
-    transition: 0.25s
+    pointer-events: none
 
-  .card-category
-    position: absolute
-    bottom: 20px
-    left: 22px
-    z-index: 1
-    color: white
-    font-size: 0.65rem
-    letter-spacing: 2px
+  &:hover img
+    transform: scale(1.07)
 
-
-// CARD CONTENT
-
-.card-content
-  padding: 28px
-
-  h3
-    font-size: 1.4rem
-    margin: 0 0 12px
-    color: #cfcfcf
-
-  p
-    color: #888
-    line-height: 1.7
-    font-size: 0.9rem
-    min-height: 50px
-
-.card-link
-  display: inline-block
-  margin-top: 15px
-  color: #a78bfa
-  font-size: 0.85rem
-
-
-// IMMAGINI
-
-.notes-card .card-image
-  background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80')
-
-.goals-card .card-image
-  background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80')
-
-
-// NOTA FINALE
-
-.personal-note
-  border-top: 1px solid #292929
-  padding: 70px 0
+.personal-section-content
+  position: relative
+  z-index: 2
 
   h2
-    font-size: clamp(2.5rem, 5vw, 4rem)
-    line-height: 1.1
-    letter-spacing: -2px
-    margin: 25px 0
+    margin: 12px 0
+    font-size: 1.8rem
+    font-weight: 800
+    color: #ffffff
 
   p
-    color: #777
-    font-size: 1rem
-    line-height: 1.8
+    margin: 0
+    max-width: 220px
+    color: rgba(255, 255, 255, 0.85)
+    line-height: 1.5
+
+.personal-section-arrow
+  position: absolute
+  top: 24px
+  right: 24px
+  z-index: 3
+  font-size: 1.5rem
+  color: #ffffff
+  transition: transform 0.25s ease
+
+.personal-section-card:hover .personal-section-arrow
+  transform: translate(4px, -4px)
+
+// Colori di fallback
+.notes-card
+  background-color: #334155
+
+.quotes-card
+  background-color: #6b21a8
+
+.goals-card
+  background-color: #166534
+
+@media (prefers-reduced-motion: reduce)
+  .personal-section-card,
+  .personal-section-card img,
+  .personal-section-arrow
+    transition: none
+
+  .personal-section-card:hover
+    transform: none
+
+  .personal-section-card:hover img
+    transform: none
+
+  .personal-section-card:hover .personal-section-arrow
+    transform: none
