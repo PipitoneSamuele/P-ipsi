@@ -30,8 +30,8 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Piccoli brividi mettere url per immagini copertina
   - Miglioramento stilistico, anche della card shared
 - Personal:
-  - Copia struttura esterna da collections imho
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
+  - Aggiungi ricette
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
 

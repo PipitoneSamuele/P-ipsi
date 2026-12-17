@@ -10,6 +10,8 @@ import { CoinsComponent } from './pages/collections/coins/coins.component';
 import { PersonalComponent } from './pages/personal/personal.component';
 import { NotesComponent } from './pages/personal/notes/notes.component';
 import { GoalsComponent } from './pages/personal/goals/goals.component';
+import { RecipesComponent } from './pages/personal/recipes/recipes.component';
+import { BookCitationComponent } from './pages/personal/book-citation/book-citation.component';
 
 export const routes: Routes = [
     {
@@ -43,6 +45,8 @@ export const routes: Routes = [
             { path: '', component: PersonalComponent },
             { path: 'notes', component: NotesComponent },
             { path: 'goals', component: GoalsComponent },
+            { path: 'recipes', component: RecipesComponent },
+            { path: 'citations', component: BookCitationComponent },
         ]
     },
     {
