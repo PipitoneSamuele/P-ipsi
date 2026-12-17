@@ -1,1 +1,566 @@
-<p>book-citation works!</p>
+
+<div class="books-page">
+
+  @if (!selectedBook) {
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+
+      <button
+        type="button"
+        class="add-book-button"
+        (click)="toggleBookForm()"
+      >
+        {{ showBookForm ? 'Annulla' : '+ Aggiungi libro' }}
+      </button>
+
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          placeholder="Cerca per titolo o autore..."
+          [(ngModel)]="searchTerm"
+        />
+      </div>
+
+      <select
+        class="filter-select"
+        [(ngModel)]="categoryFilter"
+      >
+        <option value="">Tutte le categorie</option>
+        @for (category of availableCategories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+
+      <button
+        type="button"
+        class="reset-filters-button"
+        (click)="resetFilters()"
+        title="Reset filtri"
+      >
+        ↺
+      </button>
+
+    </div>
+
+    <!-- FORM LIBRO -->
+    @if (showBookForm) {
+
+      <div class="book-form-container">
+
+        <div class="form-header">
+          <h2>
+            {{ editingBookId !== null ? 'Modifica libro' : 'Aggiungi libro' }}
+          </h2>
+
+          <button
+            type="button"
+            class="close-form-button"
+            (click)="toggleBookForm()"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="book-form">
+
+          <label for="bookTitle">Titolo</label>
+          <input
+            id="bookTitle"
+            type="text"
+            [(ngModel)]="newBook.title"
+            name="title"
+            placeholder="Titolo del libro..."
+          />
+
+          <label for="bookAuthor">Autore</label>
+          <input
+            id="bookAuthor"
+            type="text"
+            [(ngModel)]="newBook.author"
+            name="author"
+            placeholder="Nome dell'autore..."
+          />
+
+          <label for="bookCover">URL copertina</label>
+          <input
+            id="bookCover"
+            type="url"
+            [(ngModel)]="newBook.coverUrl"
+            name="coverUrl"
+            placeholder="https://..."
+          />
+
+          <div class="form-row">
+
+            <div>
+              <label for="finishedDate">Data di fine lettura</label>
+              <input
+                id="finishedDate"
+                type="date"
+                [(ngModel)]="newBook.finishedDate"
+                name="finishedDate"
+              />
+            </div>
+
+            <div>
+              <label for="bookCategory">Categoria</label>
+              <select
+                id="bookCategory"
+                [(ngModel)]="newBook.category"
+                name="category"
+              >
+                @for (category of availableCategories; track category) {
+                  <option [value]="category">{{ category }}</option>
+                }
+              </select>
+            </div>
+
+          </div>
+
+          <label for="bookPages">Numero pagine</label>
+          <input
+            id="bookPages"
+            type="number"
+            [(ngModel)]="newBook.pages"
+            name="pages"
+            min="1"
+            placeholder="Es. 250"
+          />
+
+          <label for="bookNotes">Commento personale</label>
+          <textarea
+            id="bookNotes"
+            [(ngModel)]="newBook.personalNotes"
+            name="personalNotes"
+            rows="4"
+            placeholder="Le tue impressioni sul libro..."
+          ></textarea>
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="toggleBookForm()"
+            >
+              Annulla
+            </button>
+
+            <button
+              type="button"
+              class="save-button"
+              [disabled]="!newBook.title.trim() || !newBook.author.trim() || !newBook.finishedDate"
+              (click)="saveBook()"
+            >
+              Salva libro
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+    <!-- ELENCO LIBRI -->
+    <div class="books-grid">
+
+      @for (book of filteredBooks; track book.id) {
+
+        <div
+          class="book-card"
+          (click)="openBook(book)"
+          (keydown.enter)="openBook(book)"
+          (keydown.space)="openBook(book); $event.preventDefault()"
+          tabindex="0"
+          role="button"
+        >
+
+          <button
+            type="button"
+            class="delete-book-button"
+            title="Elimina libro"
+            (click)="deleteBook(book.id, $event)"
+          >
+            &times;
+          </button>
+
+          <img
+            class="book-cover"
+            [src]="book.coverUrl || 'https://placehold.co/300x450?text=Libro'"
+            [alt]="book.title"
+          />
+
+          <div class="book-card-content">
+
+            <span class="book-category">
+              {{ book.category }}
+            </span>
+
+            <h3>{{ book.title }}</h3>
+
+            <p class="book-author">{{ book.author }}</p>
+
+            <div class="book-info">
+              <span>Terminato: {{ formatDate(book.finishedDate) }}</span>
+              <span>{{ book.quotes.length }} citazioni</span>
+            </div>
+
+            <button
+              type="button"
+              class="edit-book-button"
+              (click)="editBook(book, $event)"
+            >
+              Modifica libro
+            </button>
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-state">
+          <p>Nessun libro trovato.</p>
+          <span>Prova a modificare la ricerca o i filtri.</span>
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <!-- DETTAGLIO LIBRO -->
+
+    <div class="book-detail">
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="closeBook()"
+      >
+        ← Torna ai libri
+      </button>
+
+      <!-- INFORMAZIONI LIBRO -->
+      <div class="book-detail-header">
+
+        <img
+          class="book-detail-cover"
+          [src]="selectedBook.coverUrl || 'https://placehold.co/300x450?text=Libro'"
+          [alt]="selectedBook.title"
+        />
+
+        <div class="book-detail-info">
+
+          <span class="book-category">
+            {{ selectedBook.category }}
+          </span>
+
+          <h1>{{ selectedBook.title }}</h1>
+
+          <p class="book-author">{{ selectedBook.author }}</p>
+
+          <div class="book-meta">
+            <span>Terminato il {{ formatDate(selectedBook.finishedDate) }}</span>
+
+            @if (selectedBook.pages) {
+              <span>{{ selectedBook.pages }} pagine</span>
+            }
+
+            <span>{{ selectedBook.quotes.length }} citazioni</span>
+          </div>
+
+          @if (selectedBook.personalNotes) {
+            <div class="book-personal-notes">
+              <h3>Le mie impressioni</h3>
+              <p>{{ selectedBook.personalNotes }}</p>
+            </div>
+          }
+
+          <button
+            type="button"
+            class="edit-book-detail-button"
+            (click)="editBook(selectedBook, $event)"
+          >
+            Modifica libro
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- FORM MODIFICA LIBRO DAL DETTAGLIO -->
+      @if (showBookForm) {
+
+        <div class="book-form-container">
+
+          <div class="form-header">
+            <h2>Modifica libro</h2>
+
+            <button
+              type="button"
+              class="close-form-button"
+              (click)="toggleBookForm()"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="book-form">
+
+            <label for="detailBookTitle">Titolo</label>
+            <input
+              id="detailBookTitle"
+              type="text"
+              [(ngModel)]="newBook.title"
+              name="detailTitle"
+            />
+
+            <label for="detailBookAuthor">Autore</label>
+            <input
+              id="detailBookAuthor"
+              type="text"
+              [(ngModel)]="newBook.author"
+              name="detailAuthor"
+            />
+
+            <label for="detailBookCover">URL copertina</label>
+            <input
+              id="detailBookCover"
+              type="url"
+              [(ngModel)]="newBook.coverUrl"
+              name="detailCover"
+            />
+
+            <div class="form-row">
+              <div>
+                <label for="detailFinishedDate">Data di fine lettura</label>
+                <input
+                  id="detailFinishedDate"
+                  type="date"
+                  [(ngModel)]="newBook.finishedDate"
+                  name="detailDate"
+                />
+              </div>
+
+              <div>
+                <label for="detailCategory">Categoria</label>
+                <select
+                  id="detailCategory"
+                  [(ngModel)]="newBook.category"
+                  name="detailCategory"
+                >
+                  @for (category of availableCategories; track category) {
+                    <option [value]="category">{{ category }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <label for="detailPages">Numero pagine</label>
+            <input
+              id="detailPages"
+              type="number"
+              [(ngModel)]="newBook.pages"
+              name="detailPages"
+              min="1"
+            />
+
+            <label for="detailNotes">Commento personale</label>
+            <textarea
+              id="detailNotes"
+              [(ngModel)]="newBook.personalNotes"
+              name="detailNotes"
+              rows="4"
+            ></textarea>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="cancel-button"
+                (click)="toggleBookForm()"
+              >
+                Annulla
+              </button>
+
+              <button
+                type="button"
+                class="save-button"
+                [disabled]="!newBook.title.trim() || !newBook.author.trim() || !newBook.finishedDate"
+                (click)="saveBook()"
+              >
+                Salva modifiche
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+      <!-- CITAZIONI -->
+      <section class="quotes-section">
+
+        <div class="quotes-heading">
+
+          <div>
+            <h2>Le mie citazioni</h2>
+            <p>Frasi che voglio conservare e ricordare.</p>
+          </div>
+
+          <button
+            type="button"
+            class="add-quote-button"
+            (click)="openQuoteForm()"
+          >
+            + Aggiungi citazione
+          </button>
+
+        </div>
+
+        <!-- FORM CITAZIONE -->
+        @if (showQuoteForm) {
+
+          <div class="quote-form-container">
+
+            <div class="form-header">
+              <h3>
+                {{ editingQuoteId !== null ? 'Modifica citazione' : 'Nuova citazione' }}
+              </h3>
+
+              <button
+                type="button"
+                class="close-form-button"
+                (click)="closeQuoteForm()"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div class="quote-form">
+
+              <label for="quoteText">Citazione</label>
+              <textarea
+                id="quoteText"
+                [(ngModel)]="newQuote.text"
+                name="quoteText"
+                rows="4"
+                placeholder="Trascrivi la citazione..."
+              ></textarea>
+
+              <label for="quotePage">Pagina (facoltativa)</label>
+              <input
+                id="quotePage"
+                type="number"
+                [(ngModel)]="newQuote.page"
+                name="quotePage"
+                min="1"
+                placeholder="Es. 72"
+              />
+
+              <label for="quoteNote">La mia nota</label>
+              <textarea
+                id="quoteNote"
+                [(ngModel)]="newQuote.note"
+                name="quoteNote"
+                rows="4"
+                placeholder="Cosa significa per te questa citazione?"
+              ></textarea>
+
+              <div class="form-actions">
+
+                <button
+                  type="button"
+                  class="cancel-button"
+                  (click)="closeQuoteForm()"
+                >
+                  Annulla
+                </button>
+
+                <button
+                  type="button"
+                  class="save-button"
+                  [disabled]="!newQuote.text.trim()"
+                  (click)="saveQuote()"
+                >
+                  Salva citazione
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+        <!-- LISTA CITAZIONI -->
+        <div class="quotes-list">
+
+          @for (quote of selectedBook.quotes; track quote.id) {
+
+            <article class="quote-card">
+
+              <div class="quote-text">
+                “{{ quote.text }}”
+              </div>
+
+              @if (quote.page) {
+                <span class="quote-page">
+                  Pagina {{ quote.page }}
+                </span>
+              }
+
+              @if (quote.note) {
+                <div class="quote-note">
+                  <h4>La mia nota</h4>
+                  <p>{{ quote.note }}</p>
+                </div>
+              }
+
+              <div class="quote-actions">
+
+                <button
+                  type="button"
+                  class="edit-quote-button"
+                  (click)="editQuote(quote)"
+                >
+                  Modifica
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-quote-button"
+                  (click)="deleteQuote(quote.id)"
+                >
+                  Elimina
+                </button>
+
+              </div>
+
+            </article>
+
+          } @empty {
+
+            <div class="empty-state">
+              <p>Ancora nessuna citazione.</p>
+              <span>Aggiungi la prima frase che vuoi conservare.</span>
+            </div>
+
+          }
+
+        </div>
+
+      </section>
+
+    </div>
+
+  }
+
+</div>

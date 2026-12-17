@@ -1,0 +1,497 @@
+
+@use '../../../../style/_colors' as colors
+
+.books-page
+  width: 100%
+  box-sizing: border-box
+  animation: booksFadeIn 0.3s ease
+
+// TOOLBAR
+
+.toolbar
+  display: flex
+  align-items: center
+  gap: 12px
+  margin-bottom: 24px
+  flex-wrap: wrap
+
+.add-book-button, .add-quote-button
+  padding: 11px 18px
+  background: colors.$color-primary
+  color: white
+  border: none
+  border-radius: 8px
+  font-weight: 600
+  cursor: pointer
+  transition: background 0.2s
+
+  &:hover
+    background: colors.$color-primary-hover
+
+.search-bar
+  display: flex
+  align-items: center
+  gap: 8px
+  flex: 1
+  min-width: 200px
+  padding: 0 12px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: colors.$color-surface
+
+  input
+    width: 100%
+    padding: 11px 0
+    border: none
+    outline: none
+    background: transparent
+    color: colors.$color-text-primary
+    font-size: 14px
+
+.search-icon
+  font-size: 22px
+  color: colors.$color-text-secondary
+
+.filter-select
+  padding: 11px 14px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: colors.$color-surface
+  color: colors.$color-text-primary
+  cursor: pointer
+
+.reset-filters-button
+  width: 40px
+  height: 40px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: colors.$color-surface
+  color: colors.$color-text-secondary
+  font-size: 22px
+  cursor: pointer
+
+// GRID LIBRI
+
+.books-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr))
+  gap: 20px
+
+.book-card
+  position: relative
+  overflow: hidden
+  display: flex
+  flex-direction: column
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
+  border-radius: 12px
+  cursor: pointer
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s
+
+  &:hover
+    transform: translateY(-3px)
+    border-color: colors.$color-primary
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08)
+
+.book-cover
+  width: 100%
+  height: 250px
+  object-fit: contain
+  background: rgba(100, 120, 160, 0.06)
+
+.book-card-content
+  display: flex
+  flex-direction: column
+  align-items: flex-start
+  gap: 8px
+  padding: 16px
+
+  h3
+    margin: 0
+    color: colors.$color-text-primary
+    font-size: 16px
+
+.book-category
+  display: inline-block
+  padding: 5px 9px
+  border-radius: 20px
+  background: rgba(100, 120, 160, 0.12)
+  color: colors.$color-primary
+  font-size: 11px
+
+.book-author
+  margin: 0
+  color: colors.$color-text-secondary
+  font-size: 13px
+
+.book-info
+  display: flex
+  flex-direction: column
+  gap: 5px
+  margin-top: 6px
+  color: colors.$color-text-secondary
+  font-size: 11px
+
+.delete-book-button
+  position: absolute
+  top: 10px
+  right: 10px
+  z-index: 1
+  width: 30px
+  height: 30px
+  border: none
+  border-radius: 50%
+  background: rgba(255, 255, 255, 0.92)
+  color: #b42318
+  font-size: 20px
+  cursor: pointer
+
+.edit-book-button, .edit-book-detail-button
+  padding: 7px 12px
+  border: 1px solid colors.$color-border
+  border-radius: 7px
+  background: transparent
+  color: colors.$color-primary
+  font-size: 12px
+  cursor: pointer
+
+  &:hover
+    background: rgba(100, 120, 160, 0.1)
+
+// FORM
+
+.book-form-container, .quote-form-container
+  margin-bottom: 24px
+  padding: 24px
+  border: 1px solid colors.$color-border
+  border-radius: 12px
+  background: colors.$color-surface
+  animation: booksFadeIn 0.2s ease
+
+.form-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  margin-bottom: 18px
+
+  h2, h3
+    margin: 0
+    color: colors.$color-text-primary
+
+.close-form-button
+  border: none
+  background: transparent
+  color: colors.$color-text-secondary
+  font-size: 26px
+  cursor: pointer
+
+.book-form, .quote-form
+  display: flex
+  flex-direction: column
+  gap: 10px
+
+  label
+    margin-top: 8px
+    color: colors.$color-text-primary
+    font-size: 13px
+    font-weight: 600
+
+  input, textarea, select
+    width: 100%
+    box-sizing: border-box
+    padding: 11px 12px
+    border: 1px solid colors.$color-border
+    border-radius: 8px
+    background: transparent
+    color: colors.$color-text-primary
+    font-family: inherit
+    font-size: 14px
+    outline: none
+
+    &:focus
+      border-color: colors.$color-primary
+
+  textarea
+    resize: vertical
+    line-height: 1.6
+
+.form-row
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 14px
+
+  > div
+    display: flex
+    flex-direction: column
+    gap: 10px
+
+.form-actions
+  display: flex
+  justify-content: flex-end
+  gap: 10px
+  margin-top: 14px
+
+.cancel-button, .save-button
+  padding: 10px 18px
+  border-radius: 8px
+  font-weight: 600
+  cursor: pointer
+
+.cancel-button
+  border: 1px solid colors.$color-border
+  background: transparent
+  color: colors.$color-text-secondary
+
+.save-button
+  border: none
+  background: colors.$color-primary
+  color: white
+
+  &:hover
+    background: colors.$color-primary-hover
+
+  &:disabled
+    opacity: 0.5
+    cursor: not-allowed
+
+// DETTAGLIO LIBRO
+
+.book-detail
+  animation: booksFadeIn 0.3s ease
+
+.back-button
+  margin-bottom: 24px
+  padding: 9px 14px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: transparent
+  color: colors.$color-text-primary
+  cursor: pointer
+
+  &:hover
+    border-color: colors.$color-primary
+    color: colors.$color-primary
+
+.book-detail-header
+  display: flex
+  align-items: flex-start
+  gap: 28px
+  padding: 24px
+  border: 1px solid colors.$color-border
+  border-radius: 12px
+  background: colors.$color-surface
+
+.book-detail-cover
+  width: 170px
+  max-height: 250px
+  object-fit: contain
+  border-radius: 6px
+  background: rgba(100, 120, 160, 0.06)
+
+.book-detail-info
+  display: flex
+  flex-direction: column
+  align-items: flex-start
+  gap: 12px
+  flex: 1
+
+  h1
+    margin: 0
+    color: colors.$color-text-primary
+    font-size: 28px
+
+.book-meta
+  display: flex
+  flex-wrap: wrap
+  gap: 12px
+  color: colors.$color-text-secondary
+  font-size: 12px
+
+.book-personal-notes
+  width: 100%
+  margin-top: 8px
+  padding: 14px
+  border-left: 3px solid colors.$color-primary
+  background: rgba(100, 120, 160, 0.08)
+
+  h3
+    margin: 0 0 8px
+    color: colors.$color-text-primary
+    font-size: 13px
+
+  p
+    margin: 0
+    color: colors.$color-text-secondary
+    font-size: 13px
+    line-height: 1.7
+
+// CITAZIONI
+
+.quotes-section
+  margin-top: 32px
+
+.quotes-heading
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+  margin-bottom: 20px
+
+  h2
+    margin: 0
+    color: colors.$color-text-primary
+    font-size: 21px
+
+  p
+    margin: 6px 0 0
+    color: colors.$color-text-secondary
+    font-size: 13px
+
+.quotes-list
+  display: flex
+  flex-direction: column
+  gap: 16px
+
+.quote-card
+  padding: 22px
+  border: 1px solid colors.$color-border
+  border-radius: 12px
+  background: colors.$color-surface
+  animation: booksFadeIn 0.2s ease
+
+.quote-text
+  color: colors.$color-text-primary
+  font-size: 19px
+  font-weight: 500
+  font-style: italic
+  line-height: 1.7
+
+.quote-page
+  display: block
+  margin-top: 12px
+  color: colors.$color-text-secondary
+  font-size: 11px
+
+.quote-note
+  margin-top: 18px
+  padding: 14px
+  border-left: 3px solid colors.$color-primary
+  background: rgba(100, 120, 160, 0.08)
+
+  h4
+    margin: 0 0 8px
+    color: colors.$color-text-primary
+    font-size: 12px
+
+  p
+    margin: 0
+    color: colors.$color-text-secondary
+    font-size: 13px
+    line-height: 1.7
+    white-space: pre-wrap
+
+.quote-actions
+  display: flex
+  justify-content: flex-end
+  gap: 10px
+  margin-top: 16px
+
+.edit-quote-button, .delete-quote-button
+  padding: 7px 12px
+  border: 1px solid colors.$color-border
+  border-radius: 7px
+  background: transparent
+  color: colors.$color-text-secondary
+  font-size: 12px
+  cursor: pointer
+
+  &:hover
+    border-color: colors.$color-primary
+    color: colors.$color-primary
+
+.delete-quote-button:hover
+  color: colors.$color-danger
+
+// EMPTY STATE
+
+.empty-state
+  padding: 48px 20px
+  text-align: center
+  color: colors.$color-text-secondary
+
+  p
+    margin: 0 0 8px
+    color: colors.$color-text-primary
+    font-size: 16px
+    font-weight: 600
+
+  span
+    font-size: 13px
+
+// RESPONSIVE
+
+@media (max-width: 768px)
+  .toolbar
+    align-items: stretch
+
+  .add-book-button
+    width: 100%
+
+  .search-bar
+    flex-basis: 100%
+
+  .filter-select
+    flex: 1
+
+  .books-grid
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))
+    gap: 12px
+
+  .book-cover
+    height: 200px
+
+  .book-card-content
+    padding: 12px
+
+  .book-detail-header
+    flex-direction: column
+    align-items: center
+    padding: 18px
+
+  .book-detail-cover
+    width: 140px
+    max-height: 210px
+
+  .book-detail-info
+    width: 100%
+
+    h1
+      font-size: 23px
+
+  .form-row
+    grid-template-columns: 1fr
+
+  .quotes-heading
+    align-items: flex-start
+    flex-direction: column
+
+  .add-quote-button
+    width: 100%
+
+  .book-form-container, .quote-form-container
+    padding: 16px
+
+  .quote-card
+    padding: 16px
+
+  .quote-text
+    font-size: 17px
+
+@keyframes booksFadeIn
+  from
+    opacity: 0
+    transform: translateY(5px)
+
+  to
+    opacity: 1
+    transform: translateY(0)
