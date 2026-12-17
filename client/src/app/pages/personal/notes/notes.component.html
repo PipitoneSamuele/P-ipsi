@@ -1,1 +1,262 @@
-<p>notes works!</p>
+
+<div class="notes-page">
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+
+    <button
+      type="button"
+      class="add-note-button"
+      (click)="toggleForm()"
+    >
+      {{ showForm ? 'Annulla' : '+ Aggiungi nota' }}
+    </button>
+
+    <div class="search-bar">
+      <span class="search-icon">⌕</span>
+      <input
+        type="text"
+        placeholder="Cerca per titolo, testo o tag..."
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedTag"
+    >
+      <option value="">Tutti i tag</option>
+      @for (tag of availableTags; track tag) {
+        <option [value]="tag">{{ tag }}</option>
+      }
+    </select>
+
+    <button
+      type="button"
+      class="reset-filters-button"
+      (click)="resetFilters()"
+      title="Reset filtri"
+    >
+      ↺
+    </button>
+
+  </div>
+
+  <!-- Form -->
+  @if (showForm) {
+
+    <div class="note-form-container">
+
+      <div class="note-form-header">
+        <h2>
+          {{ editingNoteId !== null ? 'Modifica nota' : 'Nuova nota' }}
+        </h2>
+
+        <button
+          type="button"
+          class="close-form-button"
+          (click)="closeForm()"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="note-form">
+
+        <label for="noteTitle">Titolo</label>
+
+        <input
+          id="noteTitle"
+          type="text"
+          [(ngModel)]="newNote.title"
+          name="title"
+          placeholder="Titolo della nota..."
+        />
+
+        <label for="noteContent">Testo</label>
+
+        <textarea
+          id="noteContent"
+          [(ngModel)]="newNote.content"
+          name="content"
+          placeholder="Scrivi qui il contenuto della nota..."
+          rows="8"
+        ></textarea>
+
+        <label>Tag</label>
+
+        <div class="tag-selection">
+
+          @for (tag of availableTags; track tag) {
+            <button
+              type="button"
+              class="tag-option"
+              [class.selected]="newNote.tags.includes(tag)"
+              (click)="toggleTag(tag)"
+            >
+              {{ tag }}
+              @if (newNote.tags.includes(tag)) {
+                <span>✓</span>
+              }
+            </button>
+          }
+
+        </div>
+
+        <div class="new-tag-row">
+
+          <input
+            type="text"
+            [(ngModel)]="newTag"
+            name="newTag"
+            placeholder="Crea un nuovo tag..."
+            (keydown.enter)="addTag()"
+          />
+
+          <button
+            type="button"
+            class="add-tag-button"
+            (click)="addTag()"
+          >
+            + Tag
+          </button>
+
+        </div>
+
+        @if (newNote.tags.length > 0) {
+          <div class="selected-tags">
+            @for (tag of newNote.tags; track tag) {
+              <span class="note-tag">
+                {{ tag }}
+                <button
+                  type="button"
+                  (click)="removeTag(tag)"
+                  aria-label="Rimuovi tag"
+                >
+                  &times;
+                </button>
+              </span>
+            }
+          </div>
+        }
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeForm()"
+          >
+            Annulla
+          </button>
+
+          <button
+            type="button"
+            class="save-button"
+            [disabled]="!newNote.title.trim()"
+            (click)="saveNote()"
+          >
+            {{ editingNoteId !== null ? 'Salva modifiche' : 'Salva nota' }}
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+  <!-- Elenco note -->
+  <div class="notes-list">
+
+    @for (note of filteredNotes; track note.id) {
+
+      <div class="note-item">
+
+        <!-- Riga titolo -->
+        <div
+          class="note-title-row"
+          (click)="toggleNote(note)"
+          (keydown.enter)="toggleNote(note)"
+          (keydown.space)="toggleNote(note); $event.preventDefault()"
+          tabindex="0"
+          role="button"
+          [attr.aria-expanded]="expandedNoteId === note.id"
+        >
+
+          <div class="note-title-content">
+
+            <span class="expand-icon">
+              {{ expandedNoteId === note.id ? '−' : '+' }}
+            </span>
+
+            <h3>{{ note.title }}</h3>
+
+          </div>
+
+          <div class="note-row-tags">
+            @for (tag of note.tags; track tag) {
+              <span class="note-tag">{{ tag }}</span>
+            }
+          </div>
+
+          <div class="note-actions">
+
+            <button
+              type="button"
+              class="edit-note-button"
+              title="Modifica nota"
+              (click)="editNote(note, $event)"
+            >
+              ✎
+            </button>
+
+            <button
+              type="button"
+              class="delete-note-button"
+              title="Elimina nota"
+              (click)="deleteNote(note.id, $event)"
+            >
+              &times;
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Contenuto espanso -->
+        @if (expandedNoteId === note.id) {
+
+          <div class="note-content">
+
+            <div class="note-text">
+              {{ note.content }}
+            </div>
+
+            <div class="note-content-tags">
+              @for (tag of note.tags; track tag) {
+                <span class="note-tag">{{ tag }}</span>
+              }
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    } @empty {
+
+      <div class="empty-state">
+        <p>Nessuna nota trovata.</p>
+        <span>
+          Prova a modificare la ricerca o i filtri.
+        </span>
+      </div>
+
+    }
+
+  </div>
+
+</div>

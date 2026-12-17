@@ -1,0 +1,372 @@
+
+@use '../../../../style/_colors' as colors
+
+.notes-page
+  width: 100%
+  box-sizing: border-box
+  animation: notesFadeIn 0.3s ease
+
+// TOOLBAR
+
+.toolbar
+  display: flex
+  align-items: center
+  gap: 12px
+  margin-bottom: 24px
+  flex-wrap: wrap
+
+.add-note-button
+  padding: 11px 18px
+  background: colors.$color-primary
+  color: white
+  border: none
+  border-radius: 8px
+  font-weight: 600
+  cursor: pointer
+  transition: background 0.2s
+
+  &:hover
+    background: colors.$color-primary-hover
+
+.search-bar
+  display: flex
+  align-items: center
+  gap: 8px
+  flex: 1
+  min-width: 200px
+  padding: 0 12px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: colors.$color-surface
+
+  input
+    width: 100%
+    padding: 11px 0
+    border: none
+    outline: none
+    background: transparent
+    color: colors.$color-text-primary
+    font-size: 14px
+
+.search-icon
+  font-size: 22px
+  color: colors.$color-text-secondary
+
+.filter-select
+  padding: 11px 14px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: colors.$color-surface
+  color: colors.$color-text-primary
+  cursor: pointer
+
+.reset-filters-button
+  width: 40px
+  height: 40px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: colors.$color-surface
+  color: colors.$color-text-secondary
+  font-size: 22px
+  cursor: pointer
+
+  &:hover
+    color: colors.$color-primary
+
+// FORM
+
+.note-form-container
+  margin-bottom: 24px
+  padding: 24px
+  background: colors.$color-surface
+  border: 1px solid colors.$color-border
+  border-radius: 12px
+  animation: notesFadeIn 0.2s ease
+
+.note-form-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  margin-bottom: 20px
+
+  h2
+    margin: 0
+    color: colors.$color-text-primary
+    font-size: 20px
+
+.close-form-button
+  border: none
+  background: transparent
+  color: colors.$color-text-secondary
+  font-size: 28px
+  cursor: pointer
+
+.note-form
+  display: flex
+  flex-direction: column
+  gap: 10px
+
+  label
+    margin-top: 8px
+    color: colors.$color-text-primary
+    font-size: 14px
+    font-weight: 600
+
+  input, textarea
+    width: 100%
+    box-sizing: border-box
+    padding: 12px
+    border: 1px solid colors.$color-border
+    border-radius: 8px
+    background: transparent
+    color: colors.$color-text-primary
+    font-family: inherit
+    font-size: 14px
+    outline: none
+
+    &:focus
+      border-color: colors.$color-primary
+
+  textarea
+    resize: vertical
+    line-height: 1.6
+
+.tag-selection
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+
+.tag-option
+  padding: 7px 12px
+  border: 1px solid colors.$color-border
+  border-radius: 20px
+  background: transparent
+  color: colors.$color-text-secondary
+  font-size: 12px
+  cursor: pointer
+
+  &.selected
+    background: colors.$color-primary
+    border-color: colors.$color-primary
+    color: white
+
+.new-tag-row
+  display: flex
+  gap: 8px
+
+  input
+    flex: 1
+
+.add-tag-button
+  padding: 0 16px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: transparent
+  color: colors.$color-primary
+  font-weight: 600
+  cursor: pointer
+
+.selected-tags
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+
+.note-tag
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  padding: 5px 10px
+  border-radius: 20px
+  background: rgba(100, 120, 160, 0.12)
+  color: colors.$color-text-secondary
+  font-size: 11px
+  white-space: nowrap
+
+  button
+    padding: 0
+    border: none
+    background: transparent
+    color: inherit
+    font-size: 15px
+    cursor: pointer
+
+.form-actions
+  display: flex
+  justify-content: flex-end
+  gap: 10px
+  margin-top: 16px
+
+.cancel-button, .save-button
+  padding: 10px 18px
+  border-radius: 8px
+  font-weight: 600
+  cursor: pointer
+
+.cancel-button
+  border: 1px solid colors.$color-border
+  background: transparent
+  color: colors.$color-text-secondary
+
+.save-button
+  border: none
+  background: colors.$color-primary
+  color: white
+
+  &:hover
+    background: colors.$color-primary-hover
+
+  &:disabled
+    opacity: 0.5
+    cursor: not-allowed
+
+// ELENCO NOTE
+
+.notes-list
+  display: flex
+  flex-direction: column
+  gap: 10px
+
+.note-item
+  overflow: hidden
+  border: 1px solid colors.$color-border
+  border-radius: 10px
+  background: colors.$color-surface
+  transition: border-color 0.2s
+
+  &:hover
+    border-color: colors.$color-primary
+
+.note-title-row
+  display: flex
+  align-items: center
+  gap: 16px
+  min-height: 58px
+  padding: 12px 16px
+  cursor: pointer
+  outline: none
+
+  &:focus-visible
+    box-shadow: inset 0 0 0 2px colors.$color-primary
+
+.note-title-content
+  display: flex
+  align-items: center
+  gap: 12px
+  flex: 1
+  min-width: 150px
+
+  h3
+    margin: 0
+    color: colors.$color-text-primary
+    font-size: 15px
+    font-weight: 600
+
+.expand-icon
+  width: 20px
+  color: colors.$color-primary
+  font-size: 22px
+  text-align: center
+
+.note-row-tags
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+
+.note-actions
+  display: flex
+  align-items: center
+  gap: 6px
+
+.edit-note-button, .delete-note-button
+  width: 30px
+  height: 30px
+  border: none
+  border-radius: 6px
+  background: transparent
+  color: colors.$color-text-secondary
+  font-size: 18px
+  cursor: pointer
+
+  &:hover
+    background: rgba(100, 120, 160, 0.12)
+
+.delete-note-button:hover
+  color: colors.$color-danger
+
+.note-content
+  padding: 18px 48px 20px
+  border-top: 1px solid colors.$color-border
+  animation: notesFadeIn 0.2s ease
+
+.note-text
+  color: colors.$color-text-primary
+  font-size: 14px
+  line-height: 1.8
+  white-space: pre-wrap
+  overflow-wrap: anywhere
+
+.note-content-tags
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+  margin-top: 18px
+
+// EMPTY STATE
+
+.empty-state
+  padding: 48px 20px
+  text-align: center
+  color: colors.$color-text-secondary
+
+  p
+    margin: 0 0 8px
+    color: colors.$color-text-primary
+    font-size: 16px
+    font-weight: 600
+
+  span
+    font-size: 13px
+
+// RESPONSIVE
+
+@media (max-width: 768px)
+  .toolbar
+    align-items: stretch
+
+  .add-note-button
+    width: 100%
+
+  .search-bar
+    flex-basis: 100%
+
+  .filter-select
+    flex: 1
+
+  .note-title-row
+    flex-wrap: wrap
+    gap: 10px
+
+  .note-title-content
+    flex-basis: calc(100% - 10px)
+
+  .note-row-tags
+    order: 2
+    flex: 1
+
+  .note-actions
+    order: 3
+
+  .note-content
+    padding: 16px
+
+  .note-form-container
+    padding: 16px
+
+@keyframes notesFadeIn
+  from
+    opacity: 0
+    transform: translateY(5px)
+
+  to
+    opacity: 1
+    transform: translateY(0)
