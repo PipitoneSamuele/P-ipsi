@@ -1,1 +1,203 @@
-<p>goals works!</p>
+
+<div class="goals-page">
+
+  <header class="goals-header">
+    <div class="goals-heading">
+      <h1>Goals</h1>
+      <p>I tuoi obiettivi, anno dopo anno.</p>
+    </div>
+
+    <button type="button" class="btn-primary" (click)="openAddForm()">
+      <span class="symbol">+</span>
+      Nuovo obiettivo
+    </button>
+  </header>
+
+  <!-- Form aggiunta e modifica -->
+  <section class="goal-form-card" *ngIf="showGoalForm">
+
+    <div class="form-header">
+      <h2>{{ editingGoalId !== null ? 'Modifica obiettivo' : 'Nuovo obiettivo' }}</h2>
+
+      <button type="button" class="close-button" (click)="closeForm()">
+        ×
+      </button>
+    </div>
+
+    <form (ngSubmit)="saveGoal()">
+
+      <div class="form-group">
+        <label for="goalTitle">Obiettivo</label>
+        <input
+          id="goalTitle"
+          type="text"
+          name="goalTitle"
+          [(ngModel)]="goalTitle"
+          placeholder="Es. Leggere 12 libri"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="goalYear">Anno</label>
+        <input
+          id="goalYear"
+          type="number"
+          name="goalYear"
+          [(ngModel)]="goalYear"
+          min="1900"
+          max="2200"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="goalNote">Nota personale</label>
+        <textarea
+          id="goalNote"
+          name="goalNote"
+          [(ngModel)]="goalNote"
+          rows="3"
+          placeholder="Aggiungi una nota..."
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="closeForm()">
+          Annulla
+        </button>
+
+        <button type="submit" class="btn-primary" [disabled]="!goalTitle.trim()">
+          Salva obiettivo
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- Elenco anni -->
+  <div class="years-list">
+
+    <div class="empty-state" *ngIf="years.length === 0">
+      <div class="empty-symbol">◎</div>
+      <h3>Nessun obiettivo ancora</h3>
+      <p>Inizia aggiungendo il tuo primo obiettivo.</p>
+    </div>
+
+    <section class="year-card" *ngFor="let year of years">
+
+      <!-- Intestazione anno -->
+      <div class="year-header">
+
+        <button
+          type="button"
+          class="year-toggle"
+          (click)="toggleYear(year)"
+        >
+          <span class="year-icon">📅</span>
+
+          <span class="year-text">
+            <strong>{{ year }}</strong>
+            <small>
+              {{ getCompletedCount(year) }} di
+              {{ getGoalByYear(year).length }} obiettivi raggiunti
+            </small>
+          </span>
+
+          <span class="year-progress">
+            {{ getGoalByYear(year).length > 0
+              ? (getCompletedCount(year) / getGoalByYear(year).length * 100 | number:'1.0-0') + '%'
+              : '0%' }}
+          </span>
+
+          <span class="expand-icon">
+            {{ isYearExpanded(year) ? '⌃' : '⌄' }}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="add-year-goal"
+          title="Aggiungi obiettivo"
+          (click)="openAddForm(year)"
+        >
+          +
+        </button>
+
+      </div>
+
+      <!-- Obiettivi dell'anno -->
+      <div class="goals-list" *ngIf="isYearExpanded(year)">
+
+        <article class="goal-item" *ngFor="let goal of getGoalByYear(year)">
+
+          <button
+            type="button"
+            class="completion-check"
+            [class.completed]="goal.completed"
+            (click)="toggleCompleted(goal)"
+            [attr.aria-label]="goal.completed ? 'Segna come non raggiunto' : 'Segna come raggiunto'"
+          >
+            {{ goal.completed ? '✓' : '○' }}
+          </button>
+
+          <div class="goal-content">
+
+            <div class="goal-title-row">
+              <h3 [class.completed-text]="goal.completed">
+                {{ goal.title }}
+              </h3>
+
+              <span class="status-label" [class.done]="goal.completed">
+                {{ goal.completed ? 'Raggiunto' : 'Da raggiungere' }}
+              </span>
+            </div>
+
+            <p class="goal-note" *ngIf="goal.note">
+              <span class="note-symbol">✎</span>
+              {{ goal.note }}
+            </p>
+
+            <p class="no-note" *ngIf="!goal.note">
+              Nessuna nota personale
+            </p>
+
+          </div>
+
+          <div class="goal-actions">
+            <button
+              type="button"
+              class="action-button"
+              title="Modifica"
+              (click)="openEditForm(goal)"
+            >
+              ✎
+            </button>
+
+            <button
+              type="button"
+              class="action-button delete-button"
+              title="Elimina"
+              (click)="deleteGoal(goal.id)"
+            >
+              ×
+            </button>
+          </div>
+
+        </article>
+
+        <button
+          type="button"
+          class="add-goal-link"
+          (click)="openAddForm(year)"
+        >
+          <span>+</span>
+          Aggiungi un obiettivo per {{ year }}
+        </button>
+
+      </div>
+
+    </section>
+  </div>
+
+</div>
