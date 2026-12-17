@@ -1,1 +1,311 @@
-<p>recipes works!</p>
+
+<div class="recipes-page">
+
+  @if (!selectedRecipe) {
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+
+      <button type="button" class="add-recipe-button" (click)="toggleForm()">
+        {{ showForm ? 'Annulla' : '+ Aggiungi ricetta' }}
+      </button>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          placeholder="Cerca ricetta o ingrediente..."
+          [(ngModel)]="searchTerm"
+        />
+      </div>
+
+      <select class="filter-select" [(ngModel)]="categoryFilter">
+        <option value="">Tutte le categorie</option>
+        @for (category of availableCategories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+
+      <button
+        type="button"
+        class="reset-filters-button"
+        (click)="resetFilters()"
+        title="Reset filtri"
+      >
+        ↺
+      </button>
+
+    </div>
+
+    <!-- Modal aggiunta ricetta -->
+    @if (showForm) {
+      <app-modal
+        title="Aggiungi una ricetta"
+        saveLabel="Salva ricetta"
+        (close)="toggleForm()"
+        (save)="addRecipe()"
+      >
+
+        <form class="recipe-form">
+
+          <h3>Informazioni generali</h3>
+
+          <label for="recipeName">Nome ricetta</label>
+          <input
+            id="recipeName"
+            type="text"
+            [(ngModel)]="newRecipe.name"
+            name="name"
+            placeholder="Es. Lasagne alla bolognese"
+            required
+          />
+
+          <label for="recipeImage">URL immagine</label>
+          <input
+            id="recipeImage"
+            type="url"
+            [(ngModel)]="newRecipe.imageUrl"
+            name="imageUrl"
+            placeholder="https://..."
+          />
+
+          <label for="recipeCategory">Categoria</label>
+          <select
+            id="recipeCategory"
+            [(ngModel)]="newRecipe.category"
+            name="category"
+          >
+            @for (category of availableCategories; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+
+          <div class="recipe-form-row">
+            <div>
+              <label for="prepTime">Preparazione (min)</label>
+              <input
+                id="prepTime"
+                type="number"
+                [(ngModel)]="newRecipe.preparationTime"
+                name="preparationTime"
+                min="1"
+              />
+            </div>
+
+            <div>
+              <label for="portions">Porzioni</label>
+              <input
+                id="portions"
+                type="number"
+                [(ngModel)]="newRecipe.portions"
+                name="portions"
+                min="1"
+              />
+            </div>
+          </div>
+
+          <hr />
+
+          <h3>Ingredienti</h3>
+
+          <textarea
+            [(ngModel)]="ingredientsText"
+            name="ingredients"
+            placeholder="Un ingrediente per riga:&#10;300 g | Pasta fresca&#10;200 g | Pomodoro&#10;100 g | Mozzarella"
+            rows="6"
+          ></textarea>
+
+          <h3>Procedimento</h3>
+
+          <textarea
+            [(ngModel)]="instructionsText"
+            name="instructions"
+            placeholder="Un passaggio per riga..."
+            rows="7"
+          ></textarea>
+
+          <h3>Note personali</h3>
+
+          <textarea
+            [(ngModel)]="newRecipe.notes"
+            name="notes"
+            placeholder="Varianti, consigli, modifiche personali..."
+            rows="3"
+          ></textarea>
+
+        </form>
+
+      </app-modal>
+    }
+
+    <!-- Catalogo -->
+    <div class="recipes-grid">
+
+      @for (recipe of filteredRecipes; track recipe.id) {
+
+        <div
+          class="recipe-card"
+          (click)="openRecipe(recipe)"
+          (keydown.enter)="openRecipe(recipe)"
+          tabindex="0"
+          role="button"
+        >
+
+          <button
+            type="button"
+            class="delete-recipe-button"
+            (click)="deleteRecipe(recipe.id, $event)"
+            title="Elimina ricetta"
+          >
+            &times;
+          </button>
+
+          <img
+            [src]="recipe.imageUrl || 'https://placehold.co/400x300?text=Ricetta'"
+            [alt]="recipe.name"
+          />
+
+          <div class="recipe-card-content">
+
+            <span class="recipe-category">
+              {{ recipe.category }}
+            </span>
+
+            <h3>{{ recipe.name }}</h3>
+
+            <div class="recipe-info">
+              <span>◷ {{ recipe.preparationTime }} min</span>
+              <span>♟ {{ recipe.portions }} porzioni</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-state">
+          <p>Nessuna ricetta trovata.</p>
+          <span>
+            Prova a modificare la ricerca o i filtri.
+          </span>
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <!-- DETTAGLIO RICETTA -->
+    <div class="recipe-detail">
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="closeRecipe()"
+      >
+        ← Torna alle ricette
+      </button>
+
+      <!-- Intestazione -->
+      <div class="recipe-detail-header">
+
+        <div class="recipe-detail-heading">
+          <span class="recipe-category">
+            {{ selectedRecipe.category }}
+          </span>
+
+          <h1>{{ selectedRecipe.name }}</h1>
+
+          <div class="recipe-info">
+            <span>◷ {{ selectedRecipe.preparationTime }} minuti</span>
+            <span>♟ {{ selectedRecipe.portions }} porzioni originali</span>
+          </div>
+        </div>
+
+        <img
+          class="recipe-detail-image"
+          [src]="selectedRecipe.imageUrl || 'https://placehold.co/800x500?text=Ricetta'"
+          [alt]="selectedRecipe.name"
+        />
+
+      </div>
+
+      <!-- Ingredienti -->
+      <section class="recipe-detail-section">
+
+        <div class="section-heading">
+          <h2>Ingredienti</h2>
+
+          <div class="portions-selector">
+            <label for="selectedPortions">Porzioni</label>
+
+            <button
+              type="button"
+              (click)="updatePortions(selectedPortions - 1)"
+              [disabled]="selectedPortions <= 1"
+            >
+              −
+            </button>
+
+            <span>{{ selectedPortions }}</span>
+
+            <button
+              type="button"
+              (click)="updatePortions(selectedPortions + 1)"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <p class="section-description">
+          Le quantità si aggiornano automaticamente in base alle porzioni.
+        </p>
+
+        <ul class="ingredients-list">
+          @for (ingredient of selectedRecipe.ingredients; track $index) {
+            <li>
+              <span>{{ ingredient.name }}</span>
+              <strong>
+                {{ getIngredientQuantity(ingredient.quantity) }}
+                {{ ingredient.unit }}
+              </strong>
+            </li>
+          }
+        </ul>
+
+      </section>
+
+      <!-- Procedimento -->
+      <section class="recipe-detail-section">
+
+        <h2>Procedimento</h2>
+
+        <ol class="instructions-list">
+          @for (instruction of selectedRecipe.instructions; track $index) {
+            <li>
+              <span class="instruction-number">{{ $index + 1 }}</span>
+              <p>{{ instruction }}</p>
+            </li>
+          }
+        </ol>
+
+      </section>
+
+      <!-- Note -->
+      @if (selectedRecipe.notes) {
+        <section class="recipe-notes">
+
+          <h2>Note personali</h2>
+
+          <p>{{ selectedRecipe.notes }}</p>
+
+        </section>
+      }
+
+    </div>
+
+  }
+
+</div>

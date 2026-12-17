@@ -12,6 +12,7 @@ import { NotesComponent } from './pages/personal/notes/notes.component';
 import { GoalsComponent } from './pages/personal/goals/goals.component';
 import { RecipesComponent } from './pages/personal/recipes/recipes.component';
 import { BookCitationComponent } from './pages/personal/book-citation/book-citation.component';
+import { RecipeDetailsComponent } from './pages/personal/recipes-detail/recipes-detail.component';
 
 export const routes: Routes = [
     {
@@ -46,6 +47,7 @@ export const routes: Routes = [
             { path: 'notes', component: NotesComponent },
             { path: 'goals', component: GoalsComponent },
             { path: 'recipes', component: RecipesComponent },
+            { path: 'recipes/:id', component: RecipeDetailsComponent },
             { path: 'citations', component: BookCitationComponent },
         ]
     },
