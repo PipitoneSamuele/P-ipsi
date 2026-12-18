@@ -187,10 +187,6 @@ export class NotesComponent {
   deleteNote(noteId: number, event: Event): void {
     event.stopPropagation();
 
-    if (!confirm('Vuoi davvero eliminare questa nota?')) {
-      return;
-    }
-
     this.notes = this.notes.filter(note => note.id !== noteId);
 
     if (this.expandedNoteId === noteId) {

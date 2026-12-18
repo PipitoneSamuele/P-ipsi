@@ -7,13 +7,6 @@
     </div>
   </header>
 
-  <section class="pokemon-stats">
-    <div class="stat-card">
-      <span class="stat-label">COLLEZIONI</span>
-      <strong>{{ collections.length }}</strong>
-    </div>
-  </section>
-
   <section class="collections-section">
 
     @if (isLoading) {
@@ -130,14 +123,33 @@
 
     <div class="detail-stats">
 
-      <div>
-        <span>Carte possedute</span>
-        <strong>{{ collection.ownedCards }}</strong>
+      <div class="stats-numbers">
+
+        <div>
+          <span>Carte possedute</span>
+          <strong>{{ collection.ownedCards }}</strong>
+        </div>
+
+        <div>
+          <span>Carte mancanti</span>
+          <strong>{{ collection.totalCards - collection.ownedCards }}</strong>
+        </div>
+
       </div>
 
-      <div>
-        <span>Carte mancanti</span>
-        <strong>{{ collection.totalCards - collection.ownedCards }}</strong>
+      <div class="completion-progress">
+
+        <div class="completion-track">
+          <div
+            class="completion-fill"
+            [style.width.%]="getCollectionPercentage(collection)">
+          </div>
+        </div>
+
+        <strong class="completion-percentage">
+          {{ getCollectionPercentage(collection) }}%
+        </strong>
+
       </div>
 
     </div>

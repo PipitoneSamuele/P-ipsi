@@ -382,12 +382,6 @@ export class PokemonComponent implements OnInit {
   removeCard(card: PokemonCard): void {
     if (!this.selectedCollection) return;
 
-    const confirmed = confirm(
-      `Vuoi davvero rimuovere "${card.name}" dalla collezione?`
-    );
-
-    if (!confirmed) return;
-
     this.pokemonService.removeCardFromCollection(
       this.selectedCollection.id,
       card.id

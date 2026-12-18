@@ -281,28 +281,6 @@
     background: #f7f3ff
     color: colors.$color-primary
 
-.detail-stats
-  display: grid
-  grid-template-columns: repeat(4, 1fr)
-  gap: 14px
-  margin: 28px 0
-  padding: 20px
-  border-radius: 15px
-  background: #faf8ff
-
-  div
-    display: flex
-    flex-direction: column
-    gap: 9px
-
-  span
-    color: colors.$color-text-secondary
-    font-size: 12px
-
-  strong
-    font-size: 19px
-    color: colors.$color-text-primary
-
 .cards-grid
   display: grid
   grid-template-columns: repeat(3, minmax(0, 1fr))
@@ -501,3 +479,68 @@
   to
     opacity: 1
     transform: translateY(0)
+
+.detail-stats
+  display: flex
+  flex-direction: row
+  align-items: center
+  justify-content: space-between
+  gap: 35px
+  margin: 28px 0
+  padding: 24px
+  border: 1px solid colors.$color-border
+  border-radius: 15px
+  background: #faf8ff
+
+.stats-numbers
+  display: flex
+  flex-direction: row
+  flex-wrap: nowrap
+  align-items: center
+  gap: 45px
+  flex-shrink: 0
+
+.stats-numbers > div
+  display: flex
+  flex-direction: column
+  align-items: center
+  gap: 9px
+
+.stats-numbers span
+  color: colors.$color-text-secondary
+  font-size: 12px
+  white-space: nowrap
+
+.stats-numbers strong
+  font-size: 24px
+  font-weight: 750
+  color: colors.$color-text-primary
+
+.completion-progress
+  display: flex
+  flex-direction: column
+  align-items: stretch
+  flex: 1
+  min-width: 100px
+  max-width: 450px
+  gap: 9px
+
+.completion-track
+  width: 100%
+  height: 15px
+  overflow: hidden
+  border-radius: 20px
+  background: #e0d9ed
+
+.completion-fill
+  height: 100%
+  border-radius: inherit
+  background: colors.$color-primary
+  transition: width .4s ease
+
+.completion-percentage
+  align-self: center
+  text-align: center
+  color: colors.$color-primary
+  font-size: 14px
+  font-weight: 750

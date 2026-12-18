@@ -261,10 +261,6 @@ export class RecipesComponent implements OnInit {
   deleteRecipe(id: number, event: Event): void {
     event.stopPropagation();
 
-    if (!confirm('Vuoi davvero eliminare questa ricetta?')) {
-      return;
-    }
-
     this.recipes = this.recipes.filter(recipe => recipe.id !== id);
     this.recipeService.setRecipes(this.recipes);
 

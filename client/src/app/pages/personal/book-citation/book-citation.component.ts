@@ -226,10 +226,6 @@ export class BookCitationComponent {
   deleteBook(bookId: number, event: Event): void {
     event.stopPropagation();
 
-    if (!confirm('Vuoi davvero eliminare questo libro e tutte le sue citazioni?')) {
-      return;
-    }
-
     this.books = this.books.filter(book => book.id !== bookId);
 
     if (this.selectedBook?.id === bookId) {
@@ -283,10 +279,6 @@ export class BookCitationComponent {
 
   deleteQuote(quoteId: number): void {
     if (!this.selectedBook) {
-      return;
-    }
-
-    if (!confirm('Vuoi davvero eliminare questa citazione?')) {
       return;
     }
 
