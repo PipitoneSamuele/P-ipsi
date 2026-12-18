@@ -270,7 +270,9 @@
         Ricerca delle carte in corso...
       </p>
 
-      <div *ngIf="!isSearchingCards && searchName.trim() && tcgdexResults.length === 0 && !searchError" class="empty-results">
+      <div
+        *ngIf="hasSearchedCards && !isSearchingCards && tcgdexResults.length === 0 && !searchError"
+        class="empty-results">
         Nessuna carta trovata.
         Puoi provare un altro nome oppure inserirla manualmente.
       </div>

@@ -68,6 +68,7 @@ export class PokemonComponent implements OnInit {
   isSearchingCards = false;
   isLoadingCardDetails = false;
   searchError: string | null = null;
+  hasSearchedCards = false;
 
   isManualEntry = false;
 
@@ -306,6 +307,7 @@ export class PokemonComponent implements OnInit {
     this.isManualEntry = false;
 
     this.showNewCardModal = true;
+    this.hasSearchedCards = false;
   }
 
   searchCards(): void {
@@ -313,6 +315,7 @@ export class PokemonComponent implements OnInit {
 
     if (!name) return;
 
+    this.hasSearchedCards = true;
     this.isSearchingCards = true;
     this.searchError = null;
     this.tcgdexResults = [];
