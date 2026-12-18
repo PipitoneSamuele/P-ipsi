@@ -9,6 +9,12 @@ import java.util.List;
 @Service
 public class TcgdexService {
 
+    public record SetSearchResult(
+            String id,
+            String name,
+            String logo
+    ) {}
+
     private final RestClient restClient;
 
     public TcgdexService() {
@@ -26,19 +32,47 @@ public class TcgdexService {
         return language;
     }
 
-    // Ricerca carte per nome
-    public List<CardSearchResult> searchCards(String name, String language) {
-
+    // Ricerca carte per nome, espansione e numero
+    public List<CardSearchResult> searchCards(
+            String name,
+            String setId,
+            String cardNumber,
+            String language
+    ) {
         String lang = validateLanguage(language);
 
         return restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .path("/v2/{language}/cards")
-                        .queryParam("name", name)
-                        .queryParam("pagination:itemsPerPage", 20)
-                        .build(lang))
+                .uri(uriBuilder -> {
+                    uriBuilder.path("/v2/{language}/cards");
+
+                    if (name != null && !name.isBlank()) {
+                        uriBuilder.queryParam("name", name.trim());
+                    }
+
+                    if (setId != null && !setId.isBlank()) {
+                        uriBuilder.queryParam("set.id", "eq:" + setId.trim());
+                    }
+
+                    if (cardNumber != null && !cardNumber.isBlank()) {
+                        uriBuilder.queryParam("localId", "eq:" + cardNumber.trim());
+                    }
+
+                    return uriBuilder
+                            .queryParam("pagination:itemsPerPage", 20)
+                            .build(lang);
+                })
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<CardSearchResult>>() {});
+    }
+
+    // Recupera le espansioni disponibili
+    public List<SetSearchResult> getSets(String language) {
+        String lang = validateLanguage(language);
+
+        return restClient.get()
+                .uri("/v2/{language}/sets", lang)
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<SetSearchResult>>() {});
     }
 
     // Recupera i dettagli di una carta
@@ -77,7 +111,9 @@ public class TcgdexService {
             String id,
             String name,
             String localId,
-            String image
+            String image,
+            String setId,
+            String setName
     ) {}
 
     // Dettagli completi della carta

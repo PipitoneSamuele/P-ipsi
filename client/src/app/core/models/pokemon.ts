@@ -32,6 +32,10 @@ export interface TcgdexSearchResult {
   name: string;
   localId: string;
   image?: string;
+  set?: {
+    id: string;
+    name: string;
+  };
 }
 
 export interface TcgdexCardDetails {

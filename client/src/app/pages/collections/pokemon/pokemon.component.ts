@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { CurrencyPipe, NgIf } from '@angular/common';
+import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import {
@@ -11,7 +11,11 @@ import {
   TcgdexCardDetails
 } from '../../../core/models/pokemon';
 
-import { PokemonService } from '../../../core/services/pokemon.service';
+import {
+  PokemonService,
+  TcgdexSet
+} from '../../../core/services/pokemon.service';
+
 import { ModalComponent } from '../../../shared/modal/modal.component';
 import { BackButtonComponent } from '../../../shared/back-button/back-button.component';
 import { CollectionItemComponent } from '../../../shared/collection-item/collection-item.component';
@@ -23,7 +27,7 @@ import { CollectionItemComponent } from '../../../shared/collection-item/collect
     CurrencyPipe,
     FormsModule,
     ModalComponent,
-    NgIf,
+    CommonModule,
     BackButtonComponent,
     CollectionItemComponent
   ],
@@ -33,7 +37,6 @@ import { CollectionItemComponent } from '../../../shared/collection-item/collect
 export class PokemonComponent implements OnInit {
 
   selectedCollection: PokemonCollection | null = null;
-
   collections: PokemonCollection[] = [];
 
   isLoading = true;
@@ -73,11 +76,84 @@ export class PokemonComponent implements OnInit {
 
   isManualEntry = false;
 
+  searchSetId = '';
+  searchCardNumber = '';
+
+  tcgdexSets: TcgdexSet[] = [];
+  isLoadingSets = false;
+
+  // Sincronizzazione catalogo
+  isSyncingSets = false;
+  syncSetsMessage = '';
+  syncSetsError = '';
+  syncLanguage = 'it';
+
+  // Identifica l'ultima richiesta di caricamento delle espansioni
+  private setsLoadRequestId = 0;
+
   constructor(private pokemonService: PokemonService) {}
 
   ngOnInit(): void {
     this.loadCollections();
   }
+
+  // =========================
+  // ESPANSIONI TCGDEX
+  // =========================
+  loadTcgdexSets(): void {
+    this.isLoadingSets = true;
+
+    this.pokemonService.getTcgdexSets(this.selectedLanguage)
+      .subscribe({
+        next: (sets) => {
+          this.tcgdexSets = sets;
+          this.isLoadingSets = false;
+          console.log('Espansioni ricevute da Angular:', sets);
+        },
+        error: (error) => {
+          console.error('Errore caricamento espansioni:', error);
+          this.tcgdexSets = [];
+          this.isLoadingSets = false;
+        }
+      });
+  }
+
+  syncTcgdexSets(): void {
+    if (this.isSyncingSets) {
+      return;
+    }
+
+    const language = this.syncLanguage;
+
+    this.isSyncingSets = true;
+    this.syncSetsMessage = '';
+    this.syncSetsError = '';
+
+    this.pokemonService.syncTcgdexSets(language).subscribe({
+      next: result => {
+        this.isSyncingSets = false;
+
+        this.syncSetsMessage =
+          `Sincronizzazione completata! ${result.synchronizedSets} espansioni aggiornate.`;
+
+        if (language === this.selectedLanguage) {
+          this.loadTcgdexSets();
+        }
+      },
+      error: error => {
+        console.error('Errore sincronizzazione espansioni:', error);
+
+        this.isSyncingSets = false;
+        this.syncSetsError =
+          error.error?.error ||
+          'Impossibile sincronizzare le espansioni. Riprova.';
+      }
+    });
+  }
+
+  // =========================
+  // COLLEZIONI
+  // =========================
 
   loadCollections(): void {
     this.isLoading = true;
@@ -107,7 +183,10 @@ export class PokemonComponent implements OnInit {
       },
       error: (error: any) => {
         console.error('Errore caricamento collezioni Pokémon:', error);
-        this.errorMessage = 'Impossibile caricare le collezioni Pokémon.';
+
+        this.errorMessage =
+          'Impossibile caricare le collezioni Pokémon.';
+
         this.isLoading = false;
       }
     });
@@ -132,7 +211,9 @@ export class PokemonComponent implements OnInit {
   }
 
   getCollectionPercentage(collection: PokemonCollection): number {
-    if (!collection.totalCards) return 0;
+    if (!collection.totalCards) {
+      return 0;
+    }
 
     return Math.round(
       (collection.ownedCards / collection.totalCards) * 100
@@ -160,8 +241,14 @@ export class PokemonComponent implements OnInit {
     return this.selectedCollection?.cards.filter(card => !card.owned) ?? [];
   }
 
+  // =========================
+  // GESTIONE CARTE
+  // =========================
+
   toggleCard(card: PokemonCard): void {
-    if (!this.selectedCollection) return;
+    if (!this.selectedCollection) {
+      return;
+    }
 
     const collection = this.selectedCollection;
     const newOwnedStatus = !card.owned;
@@ -188,7 +275,9 @@ export class PokemonComponent implements OnInit {
   }
 
   createCard(): void {
-    if (!this.selectedCollection) return;
+    if (!this.selectedCollection) {
+      return;
+    }
 
     if (
       !this.newCard.name.trim() ||
@@ -207,7 +296,10 @@ export class PokemonComponent implements OnInit {
       this.newCard
     ).subscribe({
       next: (createdCard: PokemonCard) => {
-        collection.cards = [...(collection.cards ?? []), createdCard];
+        collection.cards = [
+          ...(collection.cards ?? []),
+          createdCard
+        ];
 
         collection.totalCards = collection.cards.length;
 
@@ -228,8 +320,78 @@ export class PokemonComponent implements OnInit {
       },
       error: (error: any) => {
         console.error('Errore creazione carta Pokémon:', error);
+
         this.errorMessage = 'Impossibile aggiungere la carta. Riprova.';
         this.isCreatingCard = false;
+      }
+    });
+  }
+
+  removeCard(card: PokemonCard): void {
+    if (!this.selectedCollection) {
+      return;
+    }
+
+    this.pokemonService.removeCardFromCollection(
+      this.selectedCollection.id,
+      card.id
+    ).subscribe({
+      next: updatedCollection => {
+        this.selectedCollection = updatedCollection;
+
+        const index = this.collections.findIndex(
+          collection => collection.id === updatedCollection.id
+        );
+
+        if (index !== -1) {
+          this.collections[index] = updatedCollection;
+        }
+      },
+      error: error => {
+        console.error('Errore durante la rimozione della carta:', error);
+        this.errorMessage = 'Impossibile rimuovere la carta.';
+      }
+    });
+  }
+
+  // =========================
+  // CREAZIONE COLLEZIONI
+  // =========================
+
+  createCollection(): void {
+    if (!this.newCollection.name.trim()) {
+      return;
+    }
+
+    this.isCreatingCollection = true;
+
+    this.pokemonService.createCollection(this.newCollection).subscribe({
+      next: createdCollection => {
+        this.collections = [
+          ...this.collections,
+          {
+            ...createdCollection,
+            cards: createdCollection.cards ?? [],
+            totalCards: 0,
+            ownedCards: 0
+          }
+        ];
+
+        this.newCollection = {
+          name: '',
+          description: '',
+          image: ''
+        };
+
+        this.showNewCollectionModal = false;
+        this.isCreatingCollection = false;
+        this.errorMessage = null;
+      },
+      error: (error: any) => {
+        console.error('Errore creazione collezione:', error);
+
+        this.errorMessage = 'Impossibile creare la collezione.';
+        this.isCreatingCollection = false;
       }
     });
   }
@@ -239,7 +401,9 @@ export class PokemonComponent implements OnInit {
       `Sei sicuro di voler eliminare la collezione "${collection.name}"?`
     );
 
-    if (!confirmed) return;
+    if (!confirmed) {
+      return;
+    }
 
     this.pokemonService.deleteCollection(collection.id).subscribe({
       next: () => {
@@ -260,37 +424,9 @@ export class PokemonComponent implements OnInit {
     });
   }
 
-  createCollection(): void {
-    if (!this.newCollection.name.trim()) return;
-
-    this.isCreatingCollection = true;
-
-    this.pokemonService.createCollection(this.newCollection).subscribe({
-      next: (createdCollection) => {
-        this.collections = [...this.collections, {
-          ...createdCollection,
-          cards: createdCollection.cards ?? [],
-          totalCards: 0,
-          ownedCards: 0
-        }];
-
-        this.newCollection = {
-          name: '',
-          description: '',
-          image: ''
-        };
-
-        this.showNewCollectionModal = false;
-        this.isCreatingCollection = false;
-        this.errorMessage = null;
-      },
-      error: (error: any) => {
-        console.error('Errore creazione collezione:', error);
-        this.errorMessage = 'Impossibile creare la collezione.';
-        this.isCreatingCollection = false;
-      }
-    });
-  }
+  // =========================
+  // MODAL AGGIUNTA CARTA
+  // =========================
 
   openNewCardModal(): void {
     this.newCard = {
@@ -301,36 +437,54 @@ export class PokemonComponent implements OnInit {
     };
 
     this.searchName = '';
+    this.searchSetId = '';
+    this.searchCardNumber = '';
+
     this.selectedLanguage = 'it';
+
     this.tcgdexResults = [];
+    this.tcgdexSets = [];
     this.selectedTcgdexCard = null;
+
     this.searchError = null;
     this.isManualEntry = false;
     this.showCardResults = true;
-    this.showNewCardModal = true;
     this.hasSearchedCards = false;
+
+    this.isSearchingCards = false;
+    this.isLoadingCardDetails = false;
+
+    this.showNewCardModal = true;
+
+    this.loadTcgdexSets();
   }
+
+  // =========================
+  // RICERCA CARTE TCGDEX
+  // =========================
 
   searchCards(): void {
     const name = this.searchName.trim();
+    const cardNumber = this.searchCardNumber.trim();
 
-    if (!name) return;
+    if (!name && !this.searchSetId && !cardNumber) {
+      return;
+    }
 
-    // Mostra nuovamente i risultati
     this.showCardResults = true;
-
-    // Reset della ricerca precedente
     this.hasSearchedCards = true;
     this.isSearchingCards = true;
+
     this.searchError = null;
     this.tcgdexResults = [];
     this.selectedTcgdexCard = null;
-
     this.isLoadingCardDetails = false;
 
     this.pokemonService.searchTcgdexCards(
       name,
-      this.selectedLanguage
+      this.selectedLanguage,
+      this.searchSetId || undefined,
+      cardNumber || undefined
     ).subscribe({
       next: results => {
         this.tcgdexResults = results ?? [];
@@ -338,6 +492,7 @@ export class PokemonComponent implements OnInit {
       },
       error: error => {
         console.error('Errore ricerca TCGdex:', error);
+
         this.searchError = 'Impossibile effettuare la ricerca. Riprova.';
         this.isSearchingCards = false;
       }
@@ -345,9 +500,18 @@ export class PokemonComponent implements OnInit {
   }
 
   getSearchImageUrl(image?: string): string {
-    if (!image) return '';
+    if (!image) {
+      return '';
+    }
 
     return image.replace(/\/+$/, '') + '/low.webp';
+  }
+
+  onSearchLanguageChange(): void {
+    this.searchSetId = '';
+    this.tcgdexSets = [];
+
+    this.loadTcgdexSets();
   }
 
   selectTcgdexCard(card: TcgdexSearchResult): void {
@@ -373,11 +537,18 @@ export class PokemonComponent implements OnInit {
       },
       error: error => {
         console.error('Errore recupero dettagli carta:', error);
-        this.searchError = 'Impossibile recuperare i dettagli della carta.';
+
+        this.searchError =
+          'Impossibile recuperare i dettagli della carta.';
+
         this.isLoadingCardDetails = false;
       }
     });
   }
+
+  // =========================
+  // INSERIMENTO MANUALE
+  // =========================
 
   switchToManualEntry(): void {
     this.isManualEntry = true;
@@ -388,31 +559,6 @@ export class PokemonComponent implements OnInit {
     this.isManualEntry = false;
     this.selectedTcgdexCard = null;
     this.searchError = null;
-  }
-
-  removeCard(card: PokemonCard): void {
-    if (!this.selectedCollection) return;
-
-    this.pokemonService.removeCardFromCollection(
-      this.selectedCollection.id,
-      card.id
-    ).subscribe({
-      next: updatedCollection => {
-        this.selectedCollection = updatedCollection;
-
-        const index = this.collections.findIndex(
-          collection => collection.id === updatedCollection.id
-        );
-
-        if (index !== -1) {
-          this.collections[index] = updatedCollection;
-        }
-      },
-      error: error => {
-        console.error('Errore durante la rimozione della carta:', error);
-        this.errorMessage = 'Impossibile rimuovere la carta.';
-      }
-    });
   }
 
 }
