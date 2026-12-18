@@ -69,6 +69,7 @@ export class PokemonComponent implements OnInit {
   isLoadingCardDetails = false;
   searchError: string | null = null;
   hasSearchedCards = false;
+  showCardResults = true;
 
   isManualEntry = false;
 
@@ -305,7 +306,7 @@ export class PokemonComponent implements OnInit {
     this.selectedTcgdexCard = null;
     this.searchError = null;
     this.isManualEntry = false;
-
+    this.showCardResults = true;
     this.showNewCardModal = true;
     this.hasSearchedCards = false;
   }
@@ -315,11 +316,17 @@ export class PokemonComponent implements OnInit {
 
     if (!name) return;
 
+    // Mostra nuovamente i risultati
+    this.showCardResults = true;
+
+    // Reset della ricerca precedente
     this.hasSearchedCards = true;
     this.isSearchingCards = true;
     this.searchError = null;
     this.tcgdexResults = [];
     this.selectedTcgdexCard = null;
+
+    this.isLoadingCardDetails = false;
 
     this.pokemonService.searchTcgdexCards(
       name,
@@ -362,6 +369,7 @@ export class PokemonComponent implements OnInit {
         };
 
         this.isLoadingCardDetails = false;
+        this.showCardResults = false;
       },
       error: error => {
         console.error('Errore recupero dettagli carta:', error);
