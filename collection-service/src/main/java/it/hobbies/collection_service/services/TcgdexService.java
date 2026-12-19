@@ -41,7 +41,7 @@ public class TcgdexService {
     ) {
         String lang = validateLanguage(language);
 
-        return restClient.get()
+        List<CardSearchResult> results = restClient.get()
                 .uri(uriBuilder -> {
                     uriBuilder.path("/v2/{language}/cards");
 
@@ -54,7 +54,7 @@ public class TcgdexService {
                     }
 
                     if (cardNumber != null && !cardNumber.isBlank()) {
-                        uriBuilder.queryParam("localId", "eq:" + cardNumber.trim());
+                        uriBuilder.queryParam("localId", cardNumber.trim());
                     }
 
                     return uriBuilder
@@ -63,6 +63,25 @@ public class TcgdexService {
                 })
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<CardSearchResult>>() {});
+
+        if (results == null) {
+            return List.of();
+        }
+
+        // Il filtro TCGdex sul numero può essere approssimativo:
+        // applichiamo quindi un confronto esatto.
+        if (cardNumber != null && !cardNumber.isBlank()) {
+            String exactNumber = cardNumber.trim();
+
+            return results.stream()
+                    .filter(card ->
+                            card.localId() != null
+                                    && card.localId().equals(exactNumber)
+                    )
+                    .toList();
+        }
+
+        return results;
     }
 
     // Recupera le espansioni disponibili
