@@ -26,12 +26,14 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
   - Testo troppo piccolo
 - Collections:
-  - Pokemon, da migliorare la ricerca di carte..
+  - Pokemon, manca ricerca giapponese..
+  - Stile pagina pokemon
   - Piccoli brividi mettere url per immagini copertina
-  - Miglioramento stilistico, anche della card shared
+  - Miglioramento stilistico generale, anche della card shared
 - Personal:
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
   - Aggiungi ricette
+  - Attacca BE a tutto
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
 
