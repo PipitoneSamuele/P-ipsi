@@ -112,8 +112,7 @@ public class TcgdexService {
             String name,
             String localId,
             String image,
-            String setId,
-            String setName
+            SetDetails set
     ) {}
 
     // Dettagli completi della carta

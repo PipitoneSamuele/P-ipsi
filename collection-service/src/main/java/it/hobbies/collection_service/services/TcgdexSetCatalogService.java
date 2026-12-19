@@ -7,6 +7,7 @@ import it.hobbies.collection_service.model.TcgdexSet;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -27,10 +28,6 @@ public class TcgdexSetCatalogService {
         this.repository = repository;
     }
 
-    // =========================
-    // VALIDAZIONE LINGUA
-    // =========================
-
     private String validateLanguage(String language) {
         if (!SUPPORTED_LANGUAGES.contains(language)) {
             throw new IllegalArgumentException(
@@ -41,35 +38,87 @@ public class TcgdexSetCatalogService {
         return language;
     }
 
-    // =========================
-    // LETTURA CATALOGO MONGODB
-    // =========================
-
     public List<TcgdexSet> getSets(String language) {
         validateLanguage(language);
-
         return repository.findByLanguageOrderByNameAsc(language);
     }
 
-    // =========================
-    // SINCRONIZZAZIONE TCGDEX
-    // =========================
+    // Ricerca carte arricchita con il nome dell'espansione
+    public List<TcgdexService.CardSearchResult> searchCards(
+            String name,
+            String setId,
+            String cardNumber,
+            String language
+    ) {
+        validateLanguage(language);
+
+        List<TcgdexService.CardSearchResult> cards =
+                tcgdexService.searchCards(
+                        name,
+                        setId,
+                        cardNumber,
+                        language
+                );
+
+        if (cards == null || cards.isEmpty()) {
+            return cards;
+        }
+
+        // Crea una mappa ID espansione -> nome espansione
+        Map<String, String> setNames = getSets(language).stream()
+                .collect(Collectors.toMap(
+                        TcgdexSet::getSetId,
+                        TcgdexSet::getName,
+                        (first, second) -> first
+                ));
+
+        // Arricchisce ogni carta con i dati della sua espansione
+        return cards.stream()
+                .map(card -> {
+                    String cardId = card.id();
+
+                    if (cardId == null || !cardId.contains("-")) {
+                        return card;
+                    }
+
+                    // Usa l'ultimo trattino per separare set e numero
+                    int separatorIndex = cardId.lastIndexOf('-');
+
+                    String cardSetId =
+                            cardId.substring(0, separatorIndex);
+
+                    String setName = setNames.get(cardSetId);
+
+                    if (setName == null) {
+                        return card;
+                    }
+
+                    return new TcgdexService.CardSearchResult(
+                            card.id(),
+                            card.name(),
+                            card.localId(),
+                            card.image(),
+                            new TcgdexService.SetDetails(
+                                    cardSetId,
+                                    setName
+                            )
+                    );
+                })
+                .toList();
+    }
 
     public SyncResult syncSets(String language) {
         validateLanguage(language);
 
-        // Recupera le espansioni dal servizio TCGdex
         List<TcgdexService.SetSearchResult> remoteSets =
                 tcgdexService.getSets(language);
 
-        // Non modifica MongoDB se TCGdex non restituisce dati
         if (remoteSets == null || remoteSets.isEmpty()) {
             throw new IllegalStateException(
                     "TCGdex non ha restituito espansioni. Catalogo non modificato."
             );
         }
 
-        // Prepara i documenti da salvare
         List<TcgdexSet> setsToSave = remoteSets.stream()
                 .filter(set ->
                         set.id() != null && !set.id().isBlank()
@@ -88,21 +137,17 @@ public class TcgdexSetCatalogService {
             );
         }
 
-        // Salva o aggiorna le espansioni
         repository.saveAll(setsToSave);
 
-        // Recupera gli ID delle espansioni ricevute
         Set<String> remoteIds = setsToSave.stream()
                 .map(TcgdexSet::getSetId)
                 .collect(Collectors.toSet());
 
-        // Elimina dalla lingua corrente le espansioni non più presenti
         repository.deleteByLanguageAndSetIdNotIn(
                 language,
                 remoteIds
         );
 
-        // Conta le espansioni presenti dopo la sincronizzazione
         long total = repository.countByLanguage(language);
 
         return new SyncResult(
@@ -112,10 +157,6 @@ public class TcgdexSetCatalogService {
                 "Sincronizzazione completata"
         );
     }
-
-    // =========================
-    // RISULTATO SINCRONIZZAZIONE
-    // =========================
 
     public record SyncResult(
             String language,

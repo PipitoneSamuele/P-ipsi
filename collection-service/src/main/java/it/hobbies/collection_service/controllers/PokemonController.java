@@ -144,7 +144,7 @@ public class PokemonController {
         }
 
         return ResponseEntity.ok(
-                tcgdexService.searchCards(
+                tcgdexSetCatalogService.searchCards(
                         name, setId, cardNumber, language
                 )
         );
