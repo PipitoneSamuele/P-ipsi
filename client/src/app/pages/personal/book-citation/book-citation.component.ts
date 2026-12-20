@@ -1,25 +1,9 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { BookQuote, ReadBook } from '../../../core/models/book-citation';
+import { BookCitationService } from '../../../core/services/book-citation.service';
 
-export interface BookQuote {
-  id: number;
-  text: string;
-  page?: number;
-  note: string;
-}
-
-export interface ReadBook {
-  id: number;
-  title: string;
-  author: string;
-  coverUrl: string;
-  finishedDate: string;
-  category: string;
-  pages?: number;
-  personalNotes: string;
-  quotes: BookQuote[];
-}
 
 @Component({
   selector: 'app-book-citation',
@@ -28,7 +12,7 @@ export interface ReadBook {
   templateUrl: './book-citation.component.html',
   styleUrl: './book-citation.component.sass'
 })
-export class BookCitationComponent {
+export class BookCitationComponent implements OnInit {
 
   searchTerm = '';
   categoryFilter = '';
@@ -36,10 +20,13 @@ export class BookCitationComponent {
   selectedBook: ReadBook | null = null;
 
   showBookForm = false;
-  editingBookId: number | null = null;
+  editingBookId: string | null = null;
 
   showQuoteForm = false;
-  editingQuoteId: number | null = null;
+  editingQuoteId: string | null = null;
+
+  loading = false;
+  errorMessage = '';
 
   availableCategories = [
     'Narrativa',
@@ -55,65 +42,19 @@ export class BookCitationComponent {
     'Altro'
   ];
 
-  books: ReadBook[] = [
-    {
-      id: 1,
-      title: 'Il piccolo principe',
-      author: 'Antoine de Saint-Exupéry',
-      coverUrl: 'https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg',
-      finishedDate: '2026-06-12',
-      category: 'Narrativa',
-      pages: 96,
-      personalNotes: 'Un libro da rileggere periodicamente. Ricco di significati e spunti di riflessione.',
-      quotes: [
-        {
-          id: 1,
-          text: 'L’essenziale è invisibile agli occhi.',
-          page: 72,
-          note: 'Le cose più importanti non sono sempre quelle che possiamo vedere o misurare.'
-        },
-        {
-          id: 2,
-          text: 'Tutti i grandi sono stati bambini una volta.',
-          page: 15,
-          note: 'Un promemoria per non perdere la curiosità e la fantasia.'
-        }
-      ]
-    },
-    {
-      id: 2,
-      title: '1984',
-      author: 'George Orwell',
-      coverUrl: 'https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg',
-      finishedDate: '2026-05-20',
-      category: 'Fantascienza',
-      pages: 328,
-      personalNotes: 'Una lettura intensa, che invita a riflettere sulla libertà e sul controllo della società.',
-      quotes: [
-        {
-          id: 3,
-          text: 'La libertà è la libertà di dire che due più due fa quattro.',
-          page: 84,
-          note: 'La libertà di pensiero parte dalla possibilità di riconoscere la verità.'
-        }
-      ]
-    },
-    {
-      id: 3,
-      title: 'Siddhartha',
-      author: 'Hermann Hesse',
-      coverUrl: 'https://covers.openlibrary.org/b/isbn/9780553208849-L.jpg',
-      finishedDate: '2026-04-03',
-      category: 'Filosofia',
-      pages: 152,
-      personalNotes: 'Un libro sulla ricerca interiore e sul valore dell’esperienza personale.',
-      quotes: []
-    }
-  ];
+  books: ReadBook[] = [];
 
   newBook: ReadBook = this.getEmptyBook();
 
   newQuote: BookQuote = this.getEmptyQuote();
+
+  constructor(
+    private bookCitationService: BookCitationService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadBooks();
+  }
 
   get filteredBooks(): ReadBook[] {
     const search = this.searchTerm.toLowerCase().trim();
@@ -131,9 +72,31 @@ export class BookCitationComponent {
     });
   }
 
+  loadBooks(): void {
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.bookCitationService.getAllBooks().subscribe({
+      next: books => {
+        this.books = books;
+        this.loading = false;
+
+        if (this.selectedBook) {
+          this.selectedBook =
+            books.find(book => book.id === this.selectedBook?.id) ?? null;
+        }
+      },
+      error: error => {
+        console.error('Errore caricamento libri:', error);
+        this.errorMessage = 'Impossibile caricare i libri.';
+        this.loading = false;
+      }
+    });
+  }
+
   getEmptyBook(): ReadBook {
     return {
-      id: 0,
+      id: '',
       title: '',
       author: '',
       coverUrl: '',
@@ -147,7 +110,7 @@ export class BookCitationComponent {
 
   getEmptyQuote(): BookQuote {
     return {
-      id: 0,
+      id: '',
       text: '',
       page: undefined,
       note: ''
@@ -195,42 +158,65 @@ export class BookCitationComponent {
       return;
     }
 
+    this.errorMessage = '';
+
     if (this.editingBookId !== null) {
-      const index = this.books.findIndex(
-        book => book.id === this.editingBookId
-      );
 
-      if (index !== -1) {
-        this.books[index] = {
-          ...this.newBook,
-          id: this.editingBookId,
-          quotes: [...this.books[index].quotes]
-        };
+      this.bookCitationService.updateBook(
+        this.editingBookId,
+        this.newBook
+      ).subscribe({
+        next: updatedBook => {
+          this.books = this.books.map(book =>
+            book.id === updatedBook.id ? updatedBook : book
+          );
 
-        if (this.selectedBook?.id === this.editingBookId) {
-          this.selectedBook = this.books[index];
+          if (this.selectedBook?.id === updatedBook.id) {
+            this.selectedBook = updatedBook;
+          }
+
+          this.showBookForm = false;
+          this.resetBookForm();
+        },
+        error: error => {
+          console.error('Errore modifica libro:', error);
+          this.errorMessage = 'Impossibile modificare il libro.';
         }
-      }
+      });
+
     } else {
-      this.books.unshift({
-        ...this.newBook,
-        id: Date.now(),
-        quotes: []
+
+      this.bookCitationService.addBook(this.newBook).subscribe({
+        next: createdBook => {
+          this.books = [createdBook, ...this.books];
+
+          this.showBookForm = false;
+          this.resetBookForm();
+        },
+        error: error => {
+          console.error('Errore aggiunta libro:', error);
+          this.errorMessage = 'Impossibile aggiungere il libro.';
+        }
       });
     }
-
-    this.showBookForm = false;
-    this.resetBookForm();
   }
 
-  deleteBook(bookId: number, event: Event): void {
+  deleteBook(bookId: string, event: Event): void {
     event.stopPropagation();
 
-    this.books = this.books.filter(book => book.id !== bookId);
+    this.bookCitationService.deleteBook(bookId).subscribe({
+      next: () => {
+        this.books = this.books.filter(book => book.id !== bookId);
 
-    if (this.selectedBook?.id === bookId) {
-      this.closeBook();
-    }
+        if (this.selectedBook?.id === bookId) {
+          this.closeBook();
+        }
+      },
+      error: error => {
+        console.error('Errore eliminazione libro:', error);
+        this.errorMessage = 'Impossibile eliminare il libro.';
+      }
+    });
   }
 
   resetBookForm(): void {
@@ -255,37 +241,74 @@ export class BookCitationComponent {
       return;
     }
 
-    if (this.editingQuoteId !== null) {
-      const index = this.selectedBook.quotes.findIndex(
-        quote => quote.id === this.editingQuoteId
-      );
+    const bookId = this.selectedBook.id;
+    const quote = { ...this.newQuote };
 
-      if (index !== -1) {
-        this.selectedBook.quotes[index] = {
-          ...this.newQuote,
-          id: this.editingQuoteId
-        };
-      }
+    if (this.editingQuoteId !== null) {
+
+      this.bookCitationService.updateQuote(
+        bookId,
+        this.editingQuoteId,
+        quote
+      ).subscribe({
+        next: updatedBook => {
+          this.updateBookInList(updatedBook);
+          this.selectedBook = updatedBook;
+
+          this.showQuoteForm = false;
+          this.resetQuoteForm();
+        },
+        error: error => {
+          console.error('Errore modifica citazione:', error);
+          this.errorMessage = 'Impossibile modificare la citazione.';
+        }
+      });
+
     } else {
-      this.selectedBook.quotes.unshift({
-        ...this.newQuote,
-        id: Date.now()
+
+      this.bookCitationService.addQuote(
+        bookId,
+        quote
+      ).subscribe({
+        next: updatedBook => {
+          this.updateBookInList(updatedBook);
+          this.selectedBook = updatedBook;
+
+          this.showQuoteForm = false;
+          this.resetQuoteForm();
+        },
+        error: error => {
+          console.error('Errore aggiunta citazione:', error);
+          this.errorMessage = 'Impossibile aggiungere la citazione.';
+        }
       });
     }
-
-    this.showQuoteForm = false;
-    this.resetQuoteForm();
   }
 
-  deleteQuote(quoteId: number): void {
+  deleteQuote(quoteId: string): void {
     if (!this.selectedBook) {
       return;
     }
 
-    this.selectedBook.quotes =
-      this.selectedBook.quotes.filter(
-        quote => quote.id !== quoteId
-      );
+    this.bookCitationService.deleteQuote(
+      this.selectedBook.id,
+      quoteId
+    ).subscribe({
+      next: updatedBook => {
+        this.updateBookInList(updatedBook);
+        this.selectedBook = updatedBook;
+      },
+      error: error => {
+        console.error('Errore eliminazione citazione:', error);
+        this.errorMessage = 'Impossibile eliminare la citazione.';
+      }
+    });
+  }
+
+  updateBookInList(updatedBook: ReadBook): void {
+    this.books = this.books.map(book =>
+      book.id === updatedBook.id ? updatedBook : book
+    );
   }
 
   closeQuoteForm(): void {
