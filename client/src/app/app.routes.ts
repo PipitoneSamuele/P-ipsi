@@ -3,7 +3,6 @@ import { FilmComponent } from './pages/film/film.component';
 import { FilmDetailComponent } from './pages/film-detail/film-detail.component';
 import { HomeComponent } from './pages/home/home.component';
 import { FinanceComponent } from './pages/finance/finance.component';
-import { CollectionsComponent } from './pages/collections/collections/collections.component';
 import { PokemonComponent } from './pages/collections/pokemon/pokemon.component';
 import { PiccoliBrividiComponent } from './pages/collections/piccoli-brividi/piccoli-brividi.component';
 import { CoinsComponent } from './pages/collections/coins/coins.component';
@@ -13,6 +12,7 @@ import { GoalsComponent } from './pages/personal/goals/goals.component';
 import { RecipesComponent } from './pages/personal/recipes/recipes.component';
 import { BookCitationComponent } from './pages/personal/book-citation/book-citation.component';
 import { RecipeDetailsComponent } from './pages/personal/recipes-detail/recipes-detail.component';
+import { CollectionsComponent } from './pages/collections/collections.component';
 
 export const routes: Routes = [
     {
