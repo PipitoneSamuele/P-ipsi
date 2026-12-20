@@ -172,7 +172,7 @@
     <div class="coins-grid">
 
       @for (coin of filteredCoins; track coin.id) {
-      <app-collection-item [status]="coin.status" (toggleStatus)="toggleStatus(coin)" (remove)="removeCoin(coin)">
+      <app-collection-item [status]="coin.status" (toggleStatus)="toggleStatus(coin)" (remove)="removeCoin(coin)" imageRatio="1 / 1">
 
         <div collection-image>
 

@@ -12,6 +12,7 @@ export type CollectionItemStatus = 'possessed' | 'missing';
 export class CollectionItemComponent {
 
   @Input({ required: true }) status!: CollectionItemStatus;
+  @Input() imageRatio = '3 / 4';
 
   @Output() toggleStatus = new EventEmitter<void>();
   @Output() remove = new EventEmitter<void>();

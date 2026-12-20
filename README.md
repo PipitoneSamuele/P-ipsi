@@ -33,7 +33,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Pokemon, manca ricerca giapponese..
   - Stile pagina pokemon
   - Miglioramento stilistico generale, anche della card shared
-    - app-collection-item dovrebbe gestire direttamente l'immagine non solo il contenitore 
 - Personal:
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
   - Aggiungi ricette

@@ -80,7 +80,7 @@
 
       @for (book of filteredBooks; track book.id) {
 
-      <app-collection-item [status]="book.status" (toggleStatus)="toggleStatus(book)" (remove)="removeBook(book)">
+      <app-collection-item [status]="book.status" (toggleStatus)="toggleStatus(book)" (remove)="removeBook(book)" imageRatio="3 / 4">
 
         <div collection-image>
         @if (book.imageUrl) {
