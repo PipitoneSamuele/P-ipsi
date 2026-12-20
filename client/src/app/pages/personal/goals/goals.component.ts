@@ -1,15 +1,9 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-export interface Goal {
-  id: number;
-  year: number;
-  title: string;
-  completed: boolean;
-  note: string;
-}
+import { Goal } from '../../../core/models/goal';
+import { GoalsService } from '../../../core/services/goal.service';
 
 @Component({
   selector: 'app-goals',
@@ -18,53 +12,44 @@ export interface Goal {
   templateUrl: './goals.component.html',
   styleUrl: './goals.component.sass'
 })
-export class GoalsComponent {
-  goals: Goal[] = [
-    {
-      id: 1,
-      year: 2026,
-      title: 'Leggere 12 libri',
-      completed: true,
-      note: 'Ho già superato metà del mio obiettivo.'
-    },
-    {
-      id: 2,
-      year: 2026,
-      title: 'Imparare una nuova lingua',
-      completed: false,
-      note: 'Iniziare un corso entro settembre.'
-    },
-    {
-      id: 3,
-      year: 2026,
-      title: 'Visitare il Giappone',
-      completed: false,
-      note: ''
-    },
-    {
-      id: 4,
-      year: 2025,
-      title: 'Iniziare ad allenarmi con costanza',
-      completed: true,
-      note: 'Sono riuscito a mantenere una buona routine.'
-    },
-    {
-      id: 5,
-      year: 2025,
-      title: 'Risparmiare una cifra prefissata',
-      completed: true,
-      note: 'Obiettivo raggiunto!'
-    }
-  ];
+export class GoalsComponent implements OnInit {
+
+  goals: Goal[] = [];
 
   expandedYears: number[] = [new Date().getFullYear()];
 
   showGoalForm = false;
-  editingGoalId: number | null = null;
+  editingGoalId: string | null = null;
 
   goalTitle = '';
   goalYear = new Date().getFullYear();
   goalNote = '';
+
+  loading = false;
+  errorMessage = '';
+
+  constructor(private goalsService: GoalsService) {}
+
+  ngOnInit(): void {
+    this.loadGoals();
+  }
+
+  loadGoals(): void {
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.goalsService.getAllGoals().subscribe({
+      next: (goals) => {
+        this.goals = goals;
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Errore caricamento obiettivi:', error);
+        this.errorMessage = 'Impossibile caricare gli obiettivi.';
+        this.loading = false;
+      }
+    });
+  }
 
   get years(): number[] {
     return [...new Set(this.goals.map(goal => goal.year))]
@@ -93,7 +78,21 @@ export class GoalsComponent {
   }
 
   toggleCompleted(goal: Goal): void {
-    goal.completed = !goal.completed;
+    const newCompletedStatus = !goal.completed;
+
+    this.goalsService.updateCompleted(goal.id, newCompletedStatus).subscribe({
+      next: (updatedGoal) => {
+        const index = this.goals.findIndex(g => g.id === updatedGoal.id);
+
+        if (index !== -1) {
+          this.goals[index] = updatedGoal;
+        }
+      },
+      error: (error) => {
+        console.error('Errore aggiornamento stato obiettivo:', error);
+        this.errorMessage = 'Impossibile aggiornare lo stato dell’obiettivo.';
+      }
+    });
   }
 
   openAddForm(year?: number): void {
@@ -119,35 +118,72 @@ export class GoalsComponent {
       return;
     }
 
+    const goalData: Goal = {
+      id: this.editingGoalId ?? '',
+      title,
+      year: Number(this.goalYear),
+      completed: false,
+      note: this.goalNote.trim()
+    };
+
     if (this.editingGoalId !== null) {
-      const goal = this.goals.find(g => g.id === this.editingGoalId);
+      const existingGoal = this.goals.find(
+        goal => goal.id === this.editingGoalId
+      );
 
-      if (goal) {
-        goal.title = title;
-        goal.year = Number(this.goalYear);
-        goal.note = this.goalNote.trim();
+      if (existingGoal) {
+        goalData.completed = existingGoal.completed;
       }
+
+      this.goalsService.updateGoal(this.editingGoalId, goalData).subscribe({
+        next: (updatedGoal) => {
+          const index = this.goals.findIndex(
+            goal => goal.id === updatedGoal.id
+          );
+
+          if (index !== -1) {
+            this.goals[index] = updatedGoal;
+          }
+
+          this.expandYear(updatedGoal.year);
+          this.closeForm();
+        },
+        error: (error) => {
+          console.error('Errore modifica obiettivo:', error);
+          this.errorMessage = 'Impossibile modificare l’obiettivo.';
+        }
+      });
     } else {
-      const newGoal: Goal = {
-        id: Date.now(),
-        year: Number(this.goalYear),
-        title,
-        completed: false,
-        note: this.goalNote.trim()
-      };
-
-      this.goals.push(newGoal);
+      this.goalsService.addGoal(goalData).subscribe({
+        next: (newGoal) => {
+          this.goals = [...this.goals, newGoal];
+          this.expandYear(newGoal.year);
+          this.closeForm();
+        },
+        error: (error) => {
+          console.error('Errore creazione obiettivo:', error);
+          this.errorMessage = 'Impossibile salvare il nuovo obiettivo.';
+        }
+      });
     }
-
-    if (!this.expandedYears.includes(Number(this.goalYear))) {
-      this.expandedYears.push(Number(this.goalYear));
-    }
-
-    this.closeForm();
   }
 
-  deleteGoal(id: number): void {
-    this.goals = this.goals.filter(goal => goal.id !== id);
+  deleteGoal(id: string): void {
+    this.goalsService.deleteGoal(id).subscribe({
+      next: () => {
+        this.goals = this.goals.filter(goal => goal.id !== id);
+      },
+      error: (error) => {
+        console.error('Errore eliminazione obiettivo:', error);
+        this.errorMessage = 'Impossibile eliminare l’obiettivo.';
+      }
+    });
+  }
+
+  expandYear(year: number): void {
+    if (!this.expandedYears.includes(year)) {
+      this.expandedYears = [...this.expandedYears, year];
+    }
   }
 
   closeForm(): void {
