@@ -17,7 +17,7 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Deploy online
   - Pulisci refusi accumulati col tempo:
     - Proprieta' sass non usate
-    - Proprieta' oggetti non usati
+    - Proprieta' oggetti non usati (verifica confronto con .ts e .html delle proprieta')
     - Codice mai utilizzato
 - Homepage:
   - Ristruttura homepage, non so ancora come. Prendi spunto online

@@ -1,13 +1,8 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-
-export interface Note {
-  id: number;
-  title: string;
-  content: string;
-  tags: string[];
-}
+import { Note } from '../../../core/models/note';
+import { NotesService } from '../../../core/services/note.service';
 
 @Component({
   selector: 'app-notes',
@@ -16,14 +11,14 @@ export interface Note {
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.sass'
 })
-export class NotesComponent {
+export class NotesComponent implements OnInit {
 
   searchTerm = '';
   selectedTag = '';
-  expandedNoteId: number | null = null;
+  expandedNoteId: string | null = null;
 
   showForm = false;
-  editingNoteId: number | null = null;
+  editingNoteId: string | null = null;
 
   newTag = '';
 
@@ -36,34 +31,47 @@ export class NotesComponent {
     'Progetti'
   ];
 
-  notes: Note[] = [
-    {
-      id: 1,
-      title: 'Idee per il futuro',
-      content: 'Raccogliere qui tutte le idee per i prossimi progetti personali.\n\nVorrei dedicare più tempo ai progetti creativi e imparare nuove competenze.',
-      tags: ['Idee', 'Personale']
-    },
-    {
-      id: 2,
-      title: 'Libri da leggere',
-      content: 'Lista dei libri che vorrei leggere:\n\n- Il nome della rosa\n- 1984\n- Il signore degli anelli\n- Il piccolo principe',
-      tags: ['Libri', 'Personale']
-    },
-    {
-      id: 3,
-      title: 'Organizzazione viaggio',
-      content: 'Preparare una lista delle cose da portare, controllare i documenti e organizzare gli spostamenti.',
-      tags: ['Viaggi', 'Idee']
-    },
-    {
-      id: 4,
-      title: 'Progetti di lavoro',
-      content: 'Annotare le attività da completare e le idee da discutere durante le prossime riunioni.',
-      tags: ['Lavoro', 'Progetti']
-    }
-  ];
+  notes: Note[] = [];
 
   newNote: Note = this.getEmptyNote();
+
+  loading = false;
+  errorMessage = '';
+
+  constructor(private notesService: NotesService) {}
+
+  ngOnInit(): void {
+    this.loadNotes();
+  }
+
+  loadNotes(): void {
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.notesService.getAllNotes().subscribe({
+      next: (notes) => {
+        this.notes = notes;
+
+        // Recupera anche i tag personalizzati già salvati.
+        notes.forEach(note => {
+          note.tags.forEach(tag => {
+            if (!this.availableTags.some(
+              item => item.toLowerCase() === tag.toLowerCase()
+            )) {
+              this.availableTags.push(tag);
+            }
+          });
+        });
+
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Errore caricamento note:', error);
+        this.errorMessage = 'Impossibile caricare le note.';
+        this.loading = false;
+      }
+    });
+  }
 
   get filteredNotes(): Note[] {
     const search = this.searchTerm.toLowerCase().trim();
@@ -83,7 +91,7 @@ export class NotesComponent {
 
   getEmptyNote(): Note {
     return {
-      id: 0,
+      id: '',
       title: '',
       content: '',
       tags: []
@@ -148,27 +156,46 @@ export class NotesComponent {
       return;
     }
 
-    if (this.editingNoteId !== null) {
-      const index = this.notes.findIndex(
-        note => note.id === this.editingNoteId
-      );
+    const noteData: Note = {
+      id: this.editingNoteId ?? '',
+      title: this.newNote.title.trim(),
+      content: this.newNote.content,
+      tags: [...this.newNote.tags]
+    };
 
-      if (index !== -1) {
-        this.notes[index] = {
-          ...this.newNote,
-          id: this.editingNoteId,
-          tags: [...this.newNote.tags]
-        };
-      }
+    if (this.editingNoteId !== null) {
+      this.notesService.updateNote(
+        this.editingNoteId,
+        noteData
+      ).subscribe({
+        next: (updatedNote) => {
+          const index = this.notes.findIndex(
+            note => note.id === updatedNote.id
+          );
+
+          if (index !== -1) {
+            this.notes[index] = updatedNote;
+          }
+
+          this.closeForm();
+        },
+        error: (error) => {
+          console.error('Errore modifica nota:', error);
+          this.errorMessage = 'Impossibile modificare la nota.';
+        }
+      });
     } else {
-      this.notes.unshift({
-        ...this.newNote,
-        id: Date.now(),
-        tags: [...this.newNote.tags]
+      this.notesService.addNote(noteData).subscribe({
+        next: (createdNote) => {
+          this.notes = [createdNote, ...this.notes];
+          this.closeForm();
+        },
+        error: (error) => {
+          console.error('Errore creazione nota:', error);
+          this.errorMessage = 'Impossibile salvare la nota.';
+        }
       });
     }
-
-    this.closeForm();
   }
 
   editNote(note: Note, event: Event): void {
@@ -184,14 +211,24 @@ export class NotesComponent {
     this.expandedNoteId = null;
   }
 
-  deleteNote(noteId: number, event: Event): void {
+  deleteNote(noteId: string, event: Event): void {
     event.stopPropagation();
 
-    this.notes = this.notes.filter(note => note.id !== noteId);
+    this.notesService.deleteNote(noteId).subscribe({
+      next: () => {
+        this.notes = this.notes.filter(
+          note => note.id !== noteId
+        );
 
-    if (this.expandedNoteId === noteId) {
-      this.expandedNoteId = null;
-    }
+        if (this.expandedNoteId === noteId) {
+          this.expandedNoteId = null;
+        }
+      },
+      error: (error) => {
+        console.error('Errore eliminazione nota:', error);
+        this.errorMessage = 'Impossibile eliminare la nota.';
+      }
+    });
   }
 
   closeForm(): void {
