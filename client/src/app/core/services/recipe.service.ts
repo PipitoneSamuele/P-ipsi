@@ -1,18 +1,34 @@
 import { Injectable } from '@angular/core';
-import { Recipe } from '../../pages/personal/recipes/recipes.component';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Recipe } from '../models/recipe';
 
 @Injectable({
   providedIn: 'root'
 })
-export class RecipeService {
+export class RecipesService {
 
-  recipes: Recipe[] = [];
+  private readonly apiUrl = 'http://localhost:8090/api/recipes';
 
-  setRecipes(recipes: Recipe[]): void {
-    this.recipes = recipes;
+  constructor(private http: HttpClient) {}
+
+  getRecipes(): Observable<Recipe[]> {
+    return this.http.get<Recipe[]>(this.apiUrl);
   }
 
-  getRecipeById(id: number): Recipe | undefined {
-    return this.recipes.find(recipe => recipe.id === id);
+  getRecipe(id: string): Observable<Recipe> {
+    return this.http.get<Recipe>(`${this.apiUrl}/${id}`);
+  }
+
+  addRecipe(recipe: Omit<Recipe, 'id'>): Observable<Recipe> {
+    return this.http.post<Recipe>(this.apiUrl, recipe);
+  }
+
+  updateRecipe(id: string, recipe: Omit<Recipe, 'id'>): Observable<Recipe> {
+    return this.http.put<Recipe>(`${this.apiUrl}/${id}`, recipe);
+  }
+
+  deleteRecipe(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }
