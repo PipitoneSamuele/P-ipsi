@@ -39,8 +39,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 
 ## Idee future
 
-- Note personali, magari divise per argomento/tag e ricercabili
-- Libri letti con frasi sottolineate e commentabili
 - Aggiungi a film il flag: isCineForum
 - Nelle note personali puoi mettere anche dei contenitori che fanno da raggruppamento.
   Cosi puoi riportare le cartelle learning del desktop li dentro direttamente.
