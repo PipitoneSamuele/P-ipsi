@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -51,7 +52,8 @@ export class PiccoliBrividiComponent implements OnInit {
       title: '',
       number: 1,
       series: 'Serie originale',
-      color: '#7c3aed'
+      color: '#7c3aed',
+      imageUrl: ''
     };
   }
 
@@ -153,6 +155,7 @@ export class PiccoliBrividiComponent implements OnInit {
     const title = this.newBook.title.trim();
     const series = this.newBook.series.trim();
     const color = this.newBook.color.trim();
+    const imageUrl = this.newBook.imageUrl?.trim();
 
     if (!title || !series || !color) {
       this.errorMessage = 'Compila tutti i campi obbligatori.';
@@ -164,11 +167,25 @@ export class PiccoliBrividiComponent implements OnInit {
       return;
     }
 
+    if (imageUrl) {
+      try {
+        const parsedUrl = new URL(imageUrl);
+
+        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+          throw new Error('URL non valido');
+        }
+      } catch {
+        this.errorMessage = 'Inserisci un URL immagine valido (http o https).';
+        return;
+      }
+    }
+
     const bookToCreate: NewBook = {
       title,
       number: this.newBook.number,
       series,
-      color
+      color,
+      imageUrl
     };
 
     this.isSavingBook = true;

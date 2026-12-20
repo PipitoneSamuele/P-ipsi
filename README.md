@@ -15,6 +15,10 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Build various proxies and envs to create 2 environment, like local and dev
   - Clean up code, especially FE code (divide into reusable component)
   - Deploy online
+  - Pulisci refusi accumulati col tempo:
+    - Proprieta' sass non usate
+    - Proprieta' oggetti non usati
+    - Codice mai utilizzato
 - Homepage:
   - Ristruttura homepage, non so ancora come. Prendi spunto online
   - Aggiungi tabs mancanti
@@ -28,8 +32,8 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 - Collections:
   - Pokemon, manca ricerca giapponese..
   - Stile pagina pokemon
-  - Piccoli brividi mettere url per immagini copertina
   - Miglioramento stilistico generale, anche della card shared
+    - app-collection-item dovrebbe gestire direttamente l'immagine non solo il contenitore 
 - Personal:
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
   - Aggiungi ricette

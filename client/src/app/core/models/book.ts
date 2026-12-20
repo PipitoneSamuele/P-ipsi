@@ -1,3 +1,4 @@
+
 export type BookStatus = 'possessed' | 'missing';
 
 export interface Book {
@@ -7,6 +8,7 @@ export interface Book {
   series: string;
   status: BookStatus;
   color: string;
+  imageUrl?: string;
 }
 
 export interface NewBook {
@@ -14,4 +16,5 @@ export interface NewBook {
   number: number;
   series: string;
   color: string;
+  imageUrl?: string;
 }

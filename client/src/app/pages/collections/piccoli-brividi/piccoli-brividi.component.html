@@ -83,6 +83,15 @@
       <app-collection-item [status]="book.status" (toggleStatus)="toggleStatus(book)" (remove)="removeBook(book)">
 
         <div collection-image>
+        @if (book.imageUrl) {
+
+          <img
+            class="book-cover-image"
+            [src]="book.imageUrl"
+            [alt]="'Copertina di ' + book.title">
+
+        } @else {
+
           <div class="book-cover" [style.background]="book.color">
 
             <span class="cover-series">PICCOLI BRIVIDI</span>
@@ -96,6 +105,8 @@
             </span>
 
           </div>
+
+        }
         </div>
 
         <div class="book-info">
@@ -156,9 +167,15 @@
       </div>
 
       <div class="form-group">
-        <label for="book-color">Colore copertina</label>
+        <label for="book-image">URL immagine copertina</label>
 
-        <input id="book-color" type="color" name="color" [(ngModel)]="newBook.color" required>
+        <input
+          id="book-image"
+          type="url"
+          name="imageUrl"
+          [(ngModel)]="newBook.imageUrl"
+          placeholder="https://esempio.it/copertina.jpg">
+
       </div>
 
       <p class="form-info">

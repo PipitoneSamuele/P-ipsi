@@ -15,17 +15,19 @@ public class Book {
     private String series;
     private String status;
     private String color;
+    private String imageUrl;
 
     public Book() {}
 
     public Book(Long id, String title, int number, String series,
-                String status, String color) {
+                String status, String color, String imageUrl) {
         this.id = id;
         this.title = title;
         this.number = number;
         this.series = series;
         this.status = status;
         this.color = color;
+        this.imageUrl = imageUrl;
     }
 
     public Long getId() {
@@ -74,5 +76,13 @@ public class Book {
 
     public void setColor(String color) {
         this.color = color;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }
