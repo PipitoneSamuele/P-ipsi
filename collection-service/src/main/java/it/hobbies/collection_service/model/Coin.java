@@ -18,12 +18,13 @@ public class Coin {
     private String theme;
     private String color;
     private String symbol;
+    private String imageUrl;
 
     public Coin() {}
 
     public Coin(Long id, String country, int year, String value,
                 String type, String status, String theme,
-                String color, String symbol) {
+                String color, String symbol, String imageUrl) {
         this.id = id;
         this.country = country;
         this.year = year;
@@ -33,6 +34,7 @@ public class Coin {
         this.theme = theme;
         this.color = color;
         this.symbol = symbol;
+        this.imageUrl = imageUrl;
     }
 
     public Long getId() {
@@ -105,5 +107,13 @@ public class Coin {
 
     public void setSymbol(String symbol) {
         this.symbol = symbol;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

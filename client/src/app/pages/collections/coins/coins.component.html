@@ -22,7 +22,6 @@
         <strong class="overview-percentage">
           {{ getCompletionByType('ordinary') }}%
         </strong>
-        <span>completamento</span>
       </div>
 
       <div class="overview-progress">
@@ -63,7 +62,6 @@
         <strong class="overview-percentage">
           {{ getCompletionByType('commemorative') }}%
         </strong>
-        <span>completamento</span>
       </div>
 
       <div class="overview-progress">
@@ -95,73 +93,51 @@
 
   </section>
 
-  <!-- Categorie -->
-  <section class="categories-section">
-
-    <div class="section-heading">
-      <h2>Le mie monete</h2>
-    </div>
-
-    <div class="category-cards">
-
-      <button type="button" class="category-card" [class.selected]="selectedType === 'all'" (click)="selectType('all')">
-
-        <div class="category-visual all-coins">
-          <span>€</span>
-          <span>2€</span>
-          <span>50</span>
-        </div>
-
-        <div>
-          <h3>Tutte le monete</h3>
-          <p>Ordinarie e commemorative</p>
-        </div>
-      </button>
-
-      <button type="button" class="category-card" [class.selected]="selectedType === 'ordinary'" (click)="selectType('ordinary')">
-
-        <div class="category-visual ordinary-coins">
-          <span>1c</span>
-          <span>20c</span>
-          <span>1€</span>
-        </div>
-
-        <div>
-          <h3>Ordinarie</h3>
-          <p>Gli otto tagli in euro</p>
-        </div>
-      </button>
-
-      <button type="button" class="category-card" [class.selected]="selectedType === 'commemorative'" (click)="selectType('commemorative')">
-
-        <div class="category-visual commemorative-coins">
-          <span>2€</span>
-          <span>2€</span>
-          <span>2€</span>
-        </div>
-
-        <div>
-          <h3>Commemorative</h3>
-          <p>Le emissioni da 2 euro</p>
-        </div>
-      </button>
-
-    </div>
-  </section>
-
   <!-- Catalogo -->
   <section class="coins-section">
 
     <div class="coins-section-header">
       <div>
         <h2>Catalogo monete</h2>
-        <p>Esplora e gestisci la tua collezione.</p>
       </div>
 
       <button type="button" class="add-coin-button" (click)="openAddCoinModal()">
         <span>+</span>
         Aggiungi moneta
       </button>
+    </div>
+
+    <!-- Filtro tipologia -->
+    <div class="filter-group">
+      <span class="filter-label">Tipologia</span>
+
+      <div class="filter-list">
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.active]="selectedType === 'all'"
+          (click)="selectType('all')">
+          Tutte le monete
+        </button>
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.active]="selectedType === 'ordinary'"
+          (click)="selectType('ordinary')">
+          Ordinarie
+        </button>
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.active]="selectedType === 'commemorative'"
+          (click)="selectType('commemorative')">
+          Commemorative
+        </button>
+
+      </div>
     </div>
 
     <!-- Filtro paese -->
@@ -199,18 +175,38 @@
       <app-collection-item [status]="coin.status" (toggleStatus)="toggleStatus(coin)" (remove)="removeCoin(coin)">
 
         <div collection-image>
-          <div class="coin-visual">
-            <div class="coin" [class.copper]="coin.value.includes('cent') && !coin.value.includes('10') && !coin.value.includes('20') && !coin.value.includes('50')" [class.gold]="coin.value.includes('cent') && (coin.value.includes('10') || coin.value.includes('20') || coin.value.includes('50'))" [class.bimetallic]="coin.value.includes('euro')">
 
-              <div class="coin-inner">
-                <span class="coin-symbol">{{ coin.symbol }}</span>
-                <span class="coin-euro">
-                  {{ coin.value.includes('euro') ? 'EURO' : 'CENT' }}
-                </span>
-              </div>
+          @if (coin.imageUrl) {
 
+            <div class="coin-visual">
+              <img
+                class="coin-image"
+                [src]="coin.imageUrl"
+                [alt]="'Moneta ' + coin.value + ' ' + coin.country">
             </div>
-          </div>
+
+          } @else {
+
+            <div class="coin-visual">
+              <div
+                class="coin"
+                [class.copper]="coin.value.includes('cent') && !coin.value.includes('10') && !coin.value.includes('20') && !coin.value.includes('50')"
+                [class.gold]="coin.value.includes('cent') && (coin.value.includes('10') || coin.value.includes('20') || coin.value.includes('50'))"
+                [class.bimetallic]="coin.value.includes('euro')">
+
+                <div class="coin-inner">
+                  <span class="coin-symbol">{{ coin.symbol }}</span>
+
+                  <span class="coin-euro">
+                    {{ coin.value.includes('euro') ? 'EURO' : 'CENT' }}
+                  </span>
+                </div>
+
+              </div>
+            </div>
+
+          }
+
         </div>
 
         <div class="coin-info">
@@ -288,6 +284,18 @@
       <div class="form-group">
         <label for="theme">Tema</label>
         <input id="theme" type="text" name="theme" [(ngModel)]="newCoin.theme" placeholder="Es. Colosseo" required>
+      </div>
+
+      <div class="form-group">
+        <label for="coin-image">URL immagine moneta</label>
+
+        <input
+          id="coin-image"
+          type="url"
+          name="imageUrl"
+          [(ngModel)]="newCoin.imageUrl"
+          placeholder="https://esempio.it/moneta.jpg">
+
       </div>
 
       @if (errorMessage) {

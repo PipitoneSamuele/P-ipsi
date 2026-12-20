@@ -1,3 +1,4 @@
+
 export type CoinType = 'ordinary' | 'commemorative';
 export type CoinStatus = 'possessed' | 'missing';
 
@@ -11,6 +12,7 @@ export interface Coin {
   theme: string;
   color: string;
   symbol: string;
+  imageUrl?: string;
 }
 
 export interface NewCoin {
@@ -21,4 +23,5 @@ export interface NewCoin {
   theme: string;
   color: string;
   symbol: string;
+  imageUrl: string;
 }

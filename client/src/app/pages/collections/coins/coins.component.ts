@@ -35,7 +35,6 @@ export class CoinsComponent implements OnInit {
   isLoading = true;
   errorMessage: string | null = null;
 
-  // Gestione modale aggiunta moneta
   isAddCoinModalOpen = false;
   isSavingCoin = false;
 
@@ -47,7 +46,6 @@ export class CoinsComponent implements OnInit {
     this.loadCoins();
   }
 
-  // Crea un oggetto moneta vuoto
   private createEmptyCoin(): NewCoin {
     return {
       country: '',
@@ -56,11 +54,11 @@ export class CoinsComponent implements OnInit {
       type: 'ordinary',
       theme: '',
       color: '',
-      symbol: ''
+      symbol: '',
+      imageUrl: ''
     };
   }
 
-  // Caricamento monete
   loadCoins(): void {
     this.isLoading = true;
     this.errorMessage = null;
@@ -78,7 +76,6 @@ export class CoinsComponent implements OnInit {
     });
   }
 
-  // Statistiche per tipologia
   getOrdinaryCoins(): Coin[] {
     return this.coins.filter(coin => coin.type === 'ordinary');
   }
@@ -107,7 +104,6 @@ export class CoinsComponent implements OnInit {
     return Math.round((this.getOwnedCoinsByType(type) / total) * 100);
   }
 
-  // Statistiche generali
   get totalCoins(): number {
     return this.coins.length;
   }
@@ -126,7 +122,6 @@ export class CoinsComponent implements OnInit {
       : 0;
   }
 
-  // Paesi disponibili nel filtro
   get countries(): string[] {
     return [
       'Tutti',
@@ -134,7 +129,6 @@ export class CoinsComponent implements OnInit {
     ];
   }
 
-  // Filtraggio monete
   get filteredCoins(): Coin[] {
     return this.coins.filter(coin => {
       const matchesType =
@@ -153,7 +147,6 @@ export class CoinsComponent implements OnInit {
     });
   }
 
-  // Selezione filtri
   selectType(type: TypeFilter): void {
     this.selectedType = type;
   }
@@ -166,14 +159,12 @@ export class CoinsComponent implements OnInit {
     this.selectedCountry = country;
   }
 
-  // Apertura modale
   openAddCoinModal(): void {
     this.newCoin = this.createEmptyCoin();
     this.errorMessage = null;
     this.isAddCoinModalOpen = true;
   }
 
-  // Chiusura modale
   closeAddCoinModal(): void {
     if (this.isSavingCoin) return;
 
@@ -181,12 +172,23 @@ export class CoinsComponent implements OnInit {
     this.newCoin = this.createEmptyCoin();
   }
 
-  // Creazione nuova moneta
   createCoin(): void {
     if (this.isSavingCoin) return;
 
-    this.isSavingCoin = true;
-    this.errorMessage = null;
+    const imageUrl = this.newCoin.imageUrl.trim();
+
+    if (imageUrl) {
+      try {
+        const parsedUrl = new URL(imageUrl);
+
+        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+          throw new Error('URL non valido');
+        }
+      } catch {
+        this.errorMessage = 'Inserisci un URL immagine valido (http o https).';
+        return;
+      }
+    }
 
     const coinToCreate: NewCoin = {
       ...this.newCoin,
@@ -194,8 +196,12 @@ export class CoinsComponent implements OnInit {
       value: this.newCoin.value.trim(),
       theme: this.newCoin.theme.trim(),
       color: this.newCoin.color.trim(),
-      symbol: this.newCoin.symbol.trim()
+      symbol: this.newCoin.symbol.trim(),
+      imageUrl
     };
+
+    this.isSavingCoin = true;
+    this.errorMessage = null;
 
     this.coinsService.addCoin(coinToCreate).subscribe({
       next: (createdCoin) => {
@@ -214,9 +220,7 @@ export class CoinsComponent implements OnInit {
     });
   }
 
-  // Eliminazione moneta
   removeCoin(coin: Coin): void {
-
     this.errorMessage = null;
 
     this.coinsService.deleteCoin(coin.id).subscribe({
@@ -232,7 +236,6 @@ export class CoinsComponent implements OnInit {
     });
   }
 
-  // Cambio stato moneta
   toggleStatus(coin: Coin): void {
     const newStatus: CoinStatus =
       coin.status === 'possessed' ? 'missing' : 'possessed';
