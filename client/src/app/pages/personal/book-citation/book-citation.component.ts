@@ -3,12 +3,13 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BookQuote, ReadBook } from '../../../core/models/book-citation';
 import { BookCitationService } from '../../../core/services/book-citation.service';
+import { ModalComponent } from '../../../shared/modal/modal.component';
 
 
 @Component({
   selector: 'app-book-citation',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, ModalComponent],
   templateUrl: './book-citation.component.html',
   styleUrl: './book-citation.component.sass'
 })

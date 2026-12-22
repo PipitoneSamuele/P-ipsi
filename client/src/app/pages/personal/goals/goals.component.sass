@@ -30,8 +30,7 @@
     font-size: 0.9rem
     line-height: 1.5
 
-.btn-primary,
-.btn-secondary
+.btn-primary
   display: inline-flex
   align-items: center
   justify-content: center
@@ -57,58 +56,17 @@
     opacity: 0.5
     cursor: not-allowed
 
-.btn-secondary
-  background: colors.$color-surface
-  color: colors.$color-text-primary
-  border: 1px solid colors.$color-border
-
-.close-button
-  display: flex
-  align-items: center
-  justify-content: center
-  width: 36px
-  height: 36px
-  border: none
-  border-radius: 8px
-  background: transparent
-  color: colors.$color-text-secondary
-  font-size: 1.6rem
-  cursor: pointer
-
-  &:hover
-    background: colors.$color-border
-
 .symbol
   font-size: 1.3rem
   line-height: 1
 
 /* Form */
 
-.goal-form-card
-  padding: 1.5rem
-  margin-bottom: 1.5rem
-  background: colors.$color-surface
-  border: 1px solid colors.$color-border
-  border-radius: 12px
-  box-sizing: border-box
-
-.form-header
-  display: flex
-  align-items: center
-  justify-content: space-between
-  gap: 1rem
-  margin-bottom: 1.5rem
-
-  h2
-    margin: 0
-    font-size: 1.15rem
-    line-height: 1.4
-
 .form-group
   display: flex
   flex-direction: column
   gap: 0.5rem
-  margin-bottom: 1.2rem
+  margin-bottom: 1rem
 
   label
     font-size: 0.9rem
@@ -134,12 +92,6 @@
 
   textarea
     resize: vertical
-
-.form-actions
-  display: flex
-  justify-content: flex-end
-  gap: 0.75rem
-  margin-top: 1.5rem
 
 /* Years */
 
@@ -378,42 +330,3 @@
 .empty-symbol
   color: colors.$color-primary
   font-size: 2.5rem
-
-/* Responsive */
-
-@media (max-width: 650px)
-  .goals-page
-    padding: 1rem
-
-  .goals-header
-    align-items: flex-start
-    flex-direction: column
-
-  .goals-header .btn-primary
-    width: 100%
-
-  .year-header
-    padding: 0.6rem
-
-  .year-toggle
-    gap: 0.5rem
-
-  .year-progress
-    display: none
-
-  .goals-list
-    padding: 0 1rem 1rem
-
-  .goal-item
-    gap: 0.5rem
-
-  .goal-actions
-    flex-direction: column
-
-  .goal-title-row
-    align-items: flex-start
-    flex-direction: column
-    gap: 0.3rem
-
-  .form-actions
-    flex-wrap: wrap

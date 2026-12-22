@@ -42,24 +42,14 @@
 
   </div>
 
-  <!-- Form -->
+  <!-- Form aggiunta e modifica -->
   @if (showForm) {
 
-    <div class="note-form-container">
-
-      <div class="note-form-header">
-        <h2>
-          {{ editingNoteId !== null ? 'Modifica nota' : 'Nuova nota' }}
-        </h2>
-
-        <button
-          type="button"
-          class="close-form-button"
-          (click)="closeForm()"
-        >
-          &times;
-        </button>
-      </div>
+    <app-modal
+      [title]="editingNoteId !== null ? 'Modifica nota' : 'Nuova nota'"
+      [saveLabel]="editingNoteId !== null ? 'Salva modifiche' : 'Salva nota'"
+      (close)="closeForm()"
+      (save)="saveNote()">
 
       <div class="note-form">
 
@@ -140,30 +130,9 @@
           </div>
         }
 
-        <div class="form-actions">
-
-          <button
-            type="button"
-            class="cancel-button"
-            (click)="closeForm()"
-          >
-            Annulla
-          </button>
-
-          <button
-            type="button"
-            class="save-button"
-            [disabled]="!newNote.title.trim()"
-            (click)="saveNote()"
-          >
-            {{ editingNoteId !== null ? 'Salva modifiche' : 'Salva nota' }}
-          </button>
-
-        </div>
-
       </div>
 
-    </div>
+    </app-modal>
 
   }
 

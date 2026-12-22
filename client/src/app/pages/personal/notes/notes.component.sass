@@ -75,32 +75,6 @@
 
 // FORM
 
-.note-form-container
-  margin-bottom: 24px
-  padding: 24px
-  background: colors.$color-surface
-  border: 1px solid colors.$color-border
-  border-radius: 12px
-  animation: notesFadeIn 0.2s ease
-
-.note-form-header
-  display: flex
-  align-items: center
-  justify-content: space-between
-  margin-bottom: 20px
-
-  h2
-    margin: 0
-    color: colors.$color-text-primary
-    font-size: 20px
-
-.close-form-button
-  border: none
-  background: transparent
-  color: colors.$color-text-secondary
-  font-size: 28px
-  cursor: pointer
-
 .note-form
   display: flex
   flex-direction: column
@@ -189,35 +163,6 @@
     color: inherit
     font-size: 15px
     cursor: pointer
-
-.form-actions
-  display: flex
-  justify-content: flex-end
-  gap: 10px
-  margin-top: 16px
-
-.cancel-button, .save-button
-  padding: 10px 18px
-  border-radius: 8px
-  font-weight: 600
-  cursor: pointer
-
-.cancel-button
-  border: 1px solid colors.$color-border
-  background: transparent
-  color: colors.$color-text-secondary
-
-.save-button
-  border: none
-  background: colors.$color-primary
-  color: white
-
-  &:hover
-    background: colors.$color-primary-hover
-
-  &:disabled
-    opacity: 0.5
-    cursor: not-allowed
 
 // ELENCO NOTE
 
@@ -326,41 +271,6 @@
 
   span
     font-size: 13px
-
-// RESPONSIVE
-
-@media (max-width: 768px)
-  .toolbar
-    align-items: stretch
-
-  .add-note-button
-    width: 100%
-
-  .search-bar
-    flex-basis: 100%
-
-  .filter-select
-    flex: 1
-
-  .note-title-row
-    flex-wrap: wrap
-    gap: 10px
-
-  .note-title-content
-    flex-basis: calc(100% - 10px)
-
-  .note-row-tags
-    order: 2
-    flex: 1
-
-  .note-actions
-    order: 3
-
-  .note-content
-    padding: 16px
-
-  .note-form-container
-    padding: 16px
 
 @keyframes notesFadeIn
   from

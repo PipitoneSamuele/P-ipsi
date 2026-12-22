@@ -19,6 +19,7 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
     - Proprieta' sass non usate
     - Proprieta' oggetti non usati (verifica confronto con .ts e .html delle proprieta')
     - Codice mai utilizzato
+  - Uniforma stile
 - Homepage:
   - Ristruttura homepage, non so ancora come. Prendi spunto online
   - Aggiungi tabs mancanti
@@ -26,9 +27,12 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Migliora graficamente il form di inserimento dati
   - Fix in generale delle stelle
     - Il dettaglio film non mantiene le mezze stelle
+  - Migliora stile dettaglio film
+  - Aggiungi isCineForum
 - Finance:
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
   - Testo troppo piccolo
+  - Stile elementi storico uscite
 - Collections:
   - Pokemon, manca ricerca giapponese..
   - Stile pagina pokemon
@@ -36,13 +40,10 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
     - L'immagine dovrebbe gestirla direttamente il compoentne shared
 - Personal:
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
-  - Aggiungi ricette
-  - Attacca BE a tutto
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
 
 ## Idee future
 
-- Aggiungi a film il flag: isCineForum
 - Nelle note personali puoi mettere anche dei contenitori che fanno da raggruppamento.
   Cosi puoi riportare le cartelle learning del desktop li dentro direttamente.

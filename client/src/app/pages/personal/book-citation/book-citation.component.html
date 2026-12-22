@@ -1,4 +1,3 @@
-
 <div class="books-page">
 
   @if (!selectedBook) {
@@ -44,25 +43,14 @@
 
     </div>
 
-    <!-- FORM LIBRO -->
+    <!-- MODAL AGGIUNTA / MODIFICA LIBRO -->
     @if (showBookForm) {
-
-      <div class="book-form-container">
-
-        <div class="form-header">
-          <h2>
-            {{ editingBookId !== null ? 'Modifica libro' : 'Aggiungi libro' }}
-          </h2>
-
-          <button
-            type="button"
-            class="close-form-button"
-            (click)="toggleBookForm()"
-          >
-            &times;
-          </button>
-        </div>
-
+      <app-modal
+        [title]="editingBookId !== null ? 'Modifica libro' : 'Aggiungi libro'"
+        [saveLabel]="editingBookId !== null ? 'Salva modifiche' : 'Salva libro'"
+        (close)="toggleBookForm()"
+        (save)="saveBook()"
+      >
         <div class="book-form">
 
           <label for="bookTitle">Titolo</label>
@@ -95,9 +83,9 @@
           <div class="form-row">
 
             <div>
-              <label for="finishedDate">Data di fine lettura</label>
+              <label for="bookFinishedDate">Data di fine lettura</label>
               <input
-                id="finishedDate"
+                id="bookFinishedDate"
                 type="date"
                 [(ngModel)]="newBook.finishedDate"
                 name="finishedDate"
@@ -138,31 +126,8 @@
             placeholder="Le tue impressioni sul libro..."
           ></textarea>
 
-          <div class="form-actions">
-
-            <button
-              type="button"
-              class="cancel-button"
-              (click)="toggleBookForm()"
-            >
-              Annulla
-            </button>
-
-            <button
-              type="button"
-              class="save-button"
-              [disabled]="!newBook.title.trim() || !newBook.author.trim() || !newBook.finishedDate"
-              (click)="saveBook()"
-            >
-              Salva libro
-            </button>
-
-          </div>
-
         </div>
-
-      </div>
-
+      </app-modal>
     }
 
     <!-- ELENCO LIBRI -->
@@ -294,23 +259,14 @@
 
       </div>
 
-      <!-- FORM MODIFICA LIBRO DAL DETTAGLIO -->
+      <!-- MODAL MODIFICA LIBRO DAL DETTAGLIO -->
       @if (showBookForm) {
-
-        <div class="book-form-container">
-
-          <div class="form-header">
-            <h2>Modifica libro</h2>
-
-            <button
-              type="button"
-              class="close-form-button"
-              (click)="toggleBookForm()"
-            >
-              &times;
-            </button>
-          </div>
-
+        <app-modal
+          title="Modifica libro"
+          saveLabel="Salva modifiche"
+          (close)="toggleBookForm()"
+          (save)="saveBook()"
+        >
           <div class="book-form">
 
             <label for="detailBookTitle">Titolo</label>
@@ -379,29 +335,8 @@
               rows="4"
             ></textarea>
 
-            <div class="form-actions">
-              <button
-                type="button"
-                class="cancel-button"
-                (click)="toggleBookForm()"
-              >
-                Annulla
-              </button>
-
-              <button
-                type="button"
-                class="save-button"
-                [disabled]="!newBook.title.trim() || !newBook.author.trim() || !newBook.finishedDate"
-                (click)="saveBook()"
-              >
-                Salva modifiche
-              </button>
-            </div>
-
           </div>
-
-        </div>
-
+        </app-modal>
       }
 
       <!-- CITAZIONI -->
@@ -424,25 +359,14 @@
 
         </div>
 
-        <!-- FORM CITAZIONE -->
+        <!-- MODAL AGGIUNTA / MODIFICA CITAZIONE -->
         @if (showQuoteForm) {
-
-          <div class="quote-form-container">
-
-            <div class="form-header">
-              <h3>
-                {{ editingQuoteId !== null ? 'Modifica citazione' : 'Nuova citazione' }}
-              </h3>
-
-              <button
-                type="button"
-                class="close-form-button"
-                (click)="closeQuoteForm()"
-              >
-                &times;
-              </button>
-            </div>
-
+          <app-modal
+            [title]="editingQuoteId !== null ? 'Modifica citazione' : 'Nuova citazione'"
+            [saveLabel]="editingQuoteId !== null ? 'Salva modifiche' : 'Salva citazione'"
+            (close)="closeQuoteForm()"
+            (save)="saveQuote()"
+          >
             <div class="quote-form">
 
               <label for="quoteText">Citazione</label>
@@ -473,31 +397,8 @@
                 placeholder="Cosa significa per te questa citazione?"
               ></textarea>
 
-              <div class="form-actions">
-
-                <button
-                  type="button"
-                  class="cancel-button"
-                  (click)="closeQuoteForm()"
-                >
-                  Annulla
-                </button>
-
-                <button
-                  type="button"
-                  class="save-button"
-                  [disabled]="!newQuote.text.trim()"
-                  (click)="saveQuote()"
-                >
-                  Salva citazione
-                </button>
-
-              </div>
-
             </div>
-
-          </div>
-
+          </app-modal>
         }
 
         <!-- LISTA CITAZIONI -->

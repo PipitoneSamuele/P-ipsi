@@ -14,17 +14,14 @@
   </header>
 
   <!-- Form aggiunta e modifica -->
-  <section class="goal-form-card" *ngIf="showGoalForm">
+  <app-modal
+    *ngIf="showGoalForm"
+    [title]="editingGoalId !== null ? 'Modifica obiettivo' : 'Nuovo obiettivo'"
+    saveLabel="Salva obiettivo"
+    (close)="closeForm()"
+    (save)="saveGoal()">
 
-    <div class="form-header">
-      <h2>{{ editingGoalId !== null ? 'Modifica obiettivo' : 'Nuovo obiettivo' }}</h2>
-
-      <button type="button" class="close-button" (click)="closeForm()">
-        ×
-      </button>
-    </div>
-
-    <form (ngSubmit)="saveGoal()">
+    <form>
 
       <div class="form-group">
         <label for="goalTitle">Obiettivo</label>
@@ -62,18 +59,9 @@
         ></textarea>
       </div>
 
-      <div class="form-actions">
-        <button type="button" class="btn-secondary" (click)="closeForm()">
-          Annulla
-        </button>
-
-        <button type="submit" class="btn-primary" [disabled]="!goalTitle.trim()">
-          Salva obiettivo
-        </button>
-      </div>
-
     </form>
-  </section>
+
+  </app-modal>
 
   <!-- Elenco anni -->
   <div class="years-list">
