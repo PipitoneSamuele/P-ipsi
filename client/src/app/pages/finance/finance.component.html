@@ -21,22 +21,25 @@
 
       <!-- DISTRIBUZIONE -->
       <div class="wealth-distribution">
-        <div
-          *ngFor="let pillar of pillars"
-          class="distribution-segment"
-          [ngClass]="pillar.color"
-          [style.width.%]="getPillarPercentage(pillar.id)">
-        </div>
+        @for (pillar of pillars; track pillar) {
+          <div
+            class="distribution-segment"
+            [ngClass]="pillar.color"
+            [style.width.%]="getPillarPercentage(pillar.id)">
+          </div>
+        }
       </div>
 
       <div class="distribution-legend">
-        <div *ngFor="let pillar of pillars" class="legend-item">
-          <span class="legend-dot" [ngClass]="pillar.color"></span>
-          <span>{{ pillar.subtitle }}</span>
-          <strong>
-            {{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%
-          </strong>
-        </div>
+        @for (pillar of pillars; track pillar) {
+          <div class="legend-item">
+            <span class="legend-dot" [ngClass]="pillar.color"></span>
+            <span>{{ pillar.subtitle }}</span>
+            <strong>
+              {{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%
+            </strong>
+          </div>
+        }
       </div>
 
       <div class="wealth-divider"></div>
@@ -44,98 +47,88 @@
       <!-- QUATTRO PILASTRI -->
       <div class="compact-pillars">
 
-        <div
-          class="compact-pillar"
-          *ngFor="let pillar of pillars"
-          [ngClass]="pillar.color">
-
-          <!-- INTESTAZIONE ESPANDIBILE -->
-          <button
-            type="button"
-            class="compact-pillar-header"
-            (click)="togglePillar(pillar.id)"
-            [attr.aria-expanded]="isPillarExpanded(pillar.id)">
-
-            <div class="compact-pillar-info">
-              <span class="pillar-color-dot"></span>
-
-              <div>
-                <strong>{{ pillar.subtitle }}</strong>
-
-                <span class="compact-pillar-percentage">
-                  {{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%
-                  del patrimonio
-                </span>
-              </div>
-            </div>
-
-            <div class="compact-pillar-total">
-              <strong>
-                {{ getPillarTotal(pillar.id) | currency:'EUR':'symbol':'1.2-2' }}
-              </strong>
-
-              <span class="expand-icon">
-                {{ isPillarExpanded(pillar.id) ? '−' : '+' }}
-              </span>
-            </div>
-
-          </button>
-
-          <!-- POSIZIONI ESPANDIBILI -->
+        @for (pillar of pillars; track pillar) {
           <div
-            class="compact-pillar-content"
-            *ngIf="isPillarExpanded(pillar.id)">
-
-            <div
-              class="position-item"
-              *ngFor="let position of getPositions(pillar.id)">
-
-              <div class="position-info">
-                <strong>{{ position.name }}</strong>
-
-                <span *ngIf="position.institution">
-                  {{ position.institution }}
-                </span>
-              </div>
-
-              <div class="position-actions">
-                <strong>
-                  {{ position.amount | currency:'EUR':'symbol':'1.2-2' }}
-                </strong>
-
-                <button
-                  type="button"
-                  class="icon-button"
-                  (click)="editPosition(position)">
-                  Modifica
-                </button>
-
-                <button
-                  type="button"
-                  class="icon-button delete-action"
-                  (click)="deletePosition(position.id)">
-                  Elimina
-                </button>
-              </div>
-
-            </div>
-
-            <p
-              class="empty-positions"
-              *ngIf="getPositions(pillar.id).length === 0">
-              Nessuna posizione registrata.
-            </p>
-
+            class="compact-pillar"
+            [ngClass]="pillar.color">
+            <!-- INTESTAZIONE ESPANDIBILE -->
             <button
               type="button"
-              class="add-pillar-button"
-              (click)="startPositionForPillar(pillar.id)">
-              + Aggiungi posizione
+              class="compact-pillar-header"
+              (click)="togglePillar(pillar.id)"
+              [attr.aria-expanded]="isPillarExpanded(pillar.id)">
+              <div class="compact-pillar-info">
+                <span class="pillar-color-dot"></span>
+                <div>
+                  <strong>{{ pillar.subtitle }}</strong>
+                  <span class="compact-pillar-percentage">
+                    {{ getPillarPercentage(pillar.id) | number:'1.0-1' }}%
+                    del patrimonio
+                  </span>
+                </div>
+              </div>
+              <div class="compact-pillar-total">
+                <strong>
+                  {{ getPillarTotal(pillar.id) | currency:'EUR':'symbol':'1.2-2' }}
+                </strong>
+                <span class="expand-icon">
+                  {{ isPillarExpanded(pillar.id) ? '−' : '+' }}
+                </span>
+              </div>
             </button>
-
+            <!-- POSIZIONI ESPANDIBILI -->
+            @if (isPillarExpanded(pillar.id)) {
+              <div
+                class="compact-pillar-content"
+                >
+                @for (position of getPositions(pillar.id); track position) {
+                  <div
+                    class="position-item"
+                    >
+                    <div class="position-info">
+                      <strong>{{ position.name }}</strong>
+                      @if (position.institution) {
+                        <span>
+                          {{ position.institution }}
+                        </span>
+                      }
+                    </div>
+                    <div class="position-actions">
+                      <strong>
+                        {{ position.amount | currency:'EUR':'symbol':'1.2-2' }}
+                      </strong>
+                      <button
+                        type="button"
+                        class="icon-button"
+                        (click)="editPosition(position)">
+                        Modifica
+                      </button>
+                      <button
+                        type="button"
+                        class="icon-button delete-action"
+                        (click)="deletePosition(position.id)">
+                        Elimina
+                      </button>
+                    </div>
+                  </div>
+                }
+                @if (getPositions(pillar.id).length === 0) {
+                  <p
+                    class="empty-positions"
+                    >
+                    Nessuna posizione registrata.
+                  </p>
+                }
+                <button
+                  type="button"
+                  class="add-pillar-button"
+                  (click)="startPositionForPillar(pillar.id)">
+                  + Aggiungi posizione
+                </button>
+              </div>
+            }
           </div>
-
-        </div>
+        }
 
       </div>
 
@@ -144,112 +137,80 @@
   </section>
 
   <!-- MODAL POSIZIONE -->
-  <app-modal
-    *ngIf="showPositionModal"
-    [title]="editingPositionId ? 'Modifica posizione' : 'Nuova posizione'"
-    [saveLabel]="editingPositionId ? 'Salva modifiche' : 'Aggiungi posizione'"
-    (close)="closePositionModal()"
-    (save)="addPosition()">
-
-    <section class="position-form-section">
-
-      <form (ngSubmit)="addPosition()">
-
-        <label>
-          Pilastro
-
-          <select name="pillar" [(ngModel)]="positionForm.pillar" required>
-
-            <option value="LIQUIDITY">Primo pilastro - Liquidità</option>
-            <option value="DEPOSITS">Secondo pilastro - Conti deposito</option>
-            <option value="BONDS">Terzo pilastro - Obbligazioni</option>
-            <option value="STOCKS_ETF">Quarto pilastro - Stock e ETF</option>
-
-          </select>
-        </label>
-
-        <label>
-          Nome posizione
-
-          <input type="text" name="name" [(ngModel)]="positionForm.name" placeholder="Es. Conto corrente principale" required>
-        </label>
-
-        <label>
-          Banca / Broker
-
-          <input type="text" name="institution" [(ngModel)]="positionForm.institution" placeholder="Es. Fineco, Intesa Sanpaolo">
-        </label>
-
-        <label>
-          Valore attuale (€)
-
-          <input type="number" name="amount" [(ngModel)]="positionForm.amount" min="0" step="0.01" placeholder="0.00" required>
-        </label>
-
-      </form>
-
-    </section>
-
-  </app-modal>
+  @if (showPositionModal) {
+    <app-modal
+      [title]="editingPositionId ? 'Modifica posizione' : 'Nuova posizione'"
+      [saveLabel]="editingPositionId ? 'Salva modifiche' : 'Aggiungi posizione'"
+      (close)="closePositionModal()"
+      (save)="addPosition()">
+      <section class="position-form-section">
+        <form (ngSubmit)="addPosition()">
+          <label>
+            Pilastro
+            <select name="pillar" [(ngModel)]="positionForm.pillar" required>
+              <option value="LIQUIDITY">Primo pilastro - Liquidità</option>
+              <option value="DEPOSITS">Secondo pilastro - Conti deposito</option>
+              <option value="BONDS">Terzo pilastro - Obbligazioni</option>
+              <option value="STOCKS_ETF">Quarto pilastro - Stock e ETF</option>
+            </select>
+          </label>
+          <label>
+            Nome posizione
+            <input type="text" name="name" [(ngModel)]="positionForm.name" placeholder="Es. Conto corrente principale" required>
+          </label>
+          <label>
+            Banca / Broker
+            <input type="text" name="institution" [(ngModel)]="positionForm.institution" placeholder="Es. Fineco, Intesa Sanpaolo">
+          </label>
+          <label>
+            Valore attuale (€)
+            <input type="number" name="amount" [(ngModel)]="positionForm.amount" min="0" step="0.01" placeholder="0.00" required>
+          </label>
+        </form>
+      </section>
+    </app-modal>
+  }
 
   <!-- MODAL NUOVA / MODIFICA TRANSAZIONE -->
-  <app-modal
-    *ngIf="showTransactionModal"
-    [title]="editingTransactionId ? 'Modifica uscita' : 'Nuova uscita'"
-    [saveLabel]="editingTransactionId ? 'Salva modifiche' : 'Aggiungi uscita'"
-    (close)="closeTransactionModal()"
-    (save)="addTransaction()">
-
-    <section class="transaction-form-section">
-
-      <form (ngSubmit)="addTransaction()">
-
-        <label>
-          Descrizione
-
-          <input type="text" name="description" [(ngModel)]="newTransaction.description" placeholder="Es. Stipendio, spesa supermercato" required>
-        </label>
-
-        <label>
-          Importo (€)
-
-          <input type="number" name="amount" [(ngModel)]="newTransaction.amount" min="0.01" step="0.01" placeholder="0.00" required>
-        </label>
-
-        <label>
-          Tipo
-
-          <select name="type" [(ngModel)]="newTransaction.type" required>
-
-            <option value="INCOME">Entrata</option>
-            <option value="EXPENSE">Uscita</option>
-
-          </select>
-        </label>
-
-        <label>
-          Categoria
-
-          <input type="text" name="category" [(ngModel)]="newTransaction.category" placeholder="Es. Casa, Alimentari, Lavoro" required>
-        </label>
-
-        <label>
-          Data
-
-          <input type="date" name="date" [(ngModel)]="newTransaction.date" required>
-        </label>
-
-        <label>
-          Note
-
-          <input type="text" name="notes" [(ngModel)]="newTransaction.notes" placeholder="Note facoltative">
-        </label>
-
-      </form>
-
-    </section>
-
-  </app-modal>
+  @if (showTransactionModal) {
+    <app-modal
+      [title]="editingTransactionId ? 'Modifica uscita' : 'Nuova uscita'"
+      [saveLabel]="editingTransactionId ? 'Salva modifiche' : 'Aggiungi uscita'"
+      (close)="closeTransactionModal()"
+      (save)="addTransaction()">
+      <section class="transaction-form-section">
+        <form (ngSubmit)="addTransaction()">
+          <label>
+            Descrizione
+            <input type="text" name="description" [(ngModel)]="newTransaction.description" placeholder="Es. Stipendio, spesa supermercato" required>
+          </label>
+          <label>
+            Importo (€)
+            <input type="number" name="amount" [(ngModel)]="newTransaction.amount" min="0.01" step="0.01" placeholder="0.00" required>
+          </label>
+          <label>
+            Tipo
+            <select name="type" [(ngModel)]="newTransaction.type" required>
+              <option value="INCOME">Entrata</option>
+              <option value="EXPENSE">Uscita</option>
+            </select>
+          </label>
+          <label>
+            Categoria
+            <input type="text" name="category" [(ngModel)]="newTransaction.category" placeholder="Es. Casa, Alimentari, Lavoro" required>
+          </label>
+          <label>
+            Data
+            <input type="date" name="date" [(ngModel)]="newTransaction.date" required>
+          </label>
+          <label>
+            Note
+            <input type="text" name="notes" [(ngModel)]="newTransaction.notes" placeholder="Note facoltative">
+          </label>
+        </form>
+      </section>
+    </app-modal>
+  }
 
   <!-- STORICO USCITE -->
   <section class="transactions-section">
@@ -264,120 +225,99 @@
       </button>
     </div>
 
-    <p *ngIf="loading">
-      Caricamento uscite...
-    </p>
+    @if (loading) {
+      <p>
+        Caricamento uscite...
+      </p>
+    }
 
-    <p *ngIf="!loading && transactions.length === 0">
-      Non hai ancora registrato uscite.
-    </p>
+    @if (!loading && transactions.length === 0) {
+      <p>
+        Non hai ancora registrato uscite.
+      </p>
+    }
 
-    <div class="transaction-years" *ngIf="!loading && groupedTransactions.length > 0">
-
-      <div class="transaction-year" *ngFor="let yearGroup of groupedTransactions">
-
-        <button type="button" class="year-header" (click)="toggleYear(yearGroup.year)" [attr.aria-expanded]="isYearExpanded(yearGroup.year)">
-
-          <span class="year-title">
-            {{ yearGroup.year }}
-          </span>
-
-          <span class="year-totals">
-
-            <span class="income">
-              +{{ yearGroup.totalIncome | currency:'EUR':'symbol':'1.2-2' }}
-            </span>
-
-            <span class="expense">
-              -{{ yearGroup.totalExpense | currency:'EUR':'symbol':'1.2-2' }}
-            </span>
-
-          </span>
-
-          <span class="expand-icon">
-            {{ isYearExpanded(yearGroup.year) ? '−' : '+' }}
-          </span>
-
-        </button>
-
-        <div class="year-content" *ngIf="isYearExpanded(yearGroup.year)">
-
-          <div class="transaction-month" *ngFor="let monthGroup of yearGroup.months">
-
-            <button type="button" class="month-header" (click)="toggleMonth(yearGroup.year, monthGroup.month)" [attr.aria-expanded]="isMonthExpanded(yearGroup.year, monthGroup.month)">
-
-              <span class="month-title">
-                {{ getMonthName(monthGroup.month) }}
+    @if (!loading && groupedTransactions.length > 0) {
+      <div class="transaction-years">
+        @for (yearGroup of groupedTransactions; track yearGroup) {
+          <div class="transaction-year">
+            <button type="button" class="year-header" (click)="toggleYear(yearGroup.year)" [attr.aria-expanded]="isYearExpanded(yearGroup.year)">
+              <span class="year-title">
+                {{ yearGroup.year }}
               </span>
-
-              <span class="month-totals">
-
+              <span class="year-totals">
                 <span class="income">
-                  +{{ monthGroup.totalIncome | currency:'EUR':'symbol':'1.2-2' }}
+                  +{{ yearGroup.totalIncome | currency:'EUR':'symbol':'1.2-2' }}
                 </span>
-
                 <span class="expense">
-                  -{{ monthGroup.totalExpense | currency:'EUR':'symbol':'1.2-2' }}
+                  -{{ yearGroup.totalExpense | currency:'EUR':'symbol':'1.2-2' }}
                 </span>
-
               </span>
-
               <span class="expand-icon">
-                {{ isMonthExpanded(yearGroup.year, monthGroup.month) ? '−' : '+' }}
+                {{ isYearExpanded(yearGroup.year) ? '−' : '+' }}
               </span>
-
             </button>
-
-            <div class="month-content" *ngIf="isMonthExpanded(yearGroup.year, monthGroup.month)">
-
-              <div class="transaction-item" *ngFor="let transaction of monthGroup.transactions">
-
-                <div class="transaction-info">
-
-                  <h3>{{ transaction.description }}</h3>
-
-                  <p>
-                    {{ transaction.category }}
-                    ·
-                    {{ transaction.date | date:'dd/MM/yyyy' }}
-                  </p>
-
-                  <p *ngIf="transaction.notes">
-                    {{ transaction.notes }}
-                  </p>
-
-                </div>
-
-                <div class="transaction-actions">
-
-                  <strong [class.income]="transaction.type === 'INCOME'" [class.expense]="transaction.type === 'EXPENSE'">
-
-                    {{ transaction.type === 'INCOME' ? '+' : '-' }}
-                    {{ transaction.amount | currency:'EUR':'symbol':'1.2-2' }}
-
-                  </strong>
-
-                  <button type="button" class="icon-button" title="Modifica" (click)="editTransaction(transaction)">
-                    Modifica
-                  </button>
-
-                  <button type="button" class="icon-button delete-action" title="Elimina" (click)="deleteTransaction(transaction.id)">
-                    Elimina
-                  </button>
-
-                </div>
-
+            @if (isYearExpanded(yearGroup.year)) {
+              <div class="year-content">
+                @for (monthGroup of yearGroup.months; track monthGroup) {
+                  <div class="transaction-month">
+                    <button type="button" class="month-header" (click)="toggleMonth(yearGroup.year, monthGroup.month)" [attr.aria-expanded]="isMonthExpanded(yearGroup.year, monthGroup.month)">
+                      <span class="month-title">
+                        {{ getMonthName(monthGroup.month) }}
+                      </span>
+                      <span class="month-totals">
+                        <span class="income">
+                          +{{ monthGroup.totalIncome | currency:'EUR':'symbol':'1.2-2' }}
+                        </span>
+                        <span class="expense">
+                          -{{ monthGroup.totalExpense | currency:'EUR':'symbol':'1.2-2' }}
+                        </span>
+                      </span>
+                      <span class="expand-icon">
+                        {{ isMonthExpanded(yearGroup.year, monthGroup.month) ? '−' : '+' }}
+                      </span>
+                    </button>
+                    @if (isMonthExpanded(yearGroup.year, monthGroup.month)) {
+                      <div class="month-content">
+                        @for (transaction of monthGroup.transactions; track transaction) {
+                          <div class="transaction-item">
+                            <div class="transaction-info">
+                              <h3>{{ transaction.description }}</h3>
+                              <p>
+                                {{ transaction.category }}
+                                ·
+                                {{ transaction.date | date:'dd/MM/yyyy' }}
+                              </p>
+                              @if (transaction.notes) {
+                                <p>
+                                  {{ transaction.notes }}
+                                </p>
+                              }
+                            </div>
+                            <div class="transaction-actions">
+                              <strong [class.income]="transaction.type === 'INCOME'" [class.expense]="transaction.type === 'EXPENSE'">
+                                {{ transaction.type === 'INCOME' ? '+' : '-' }}
+                                {{ transaction.amount | currency:'EUR':'symbol':'1.2-2' }}
+                              </strong>
+                              <button type="button" class="icon-button" title="Modifica" (click)="editTransaction(transaction)">
+                                Modifica
+                              </button>
+                              <button type="button" class="icon-button delete-action" title="Elimina" (click)="deleteTransaction(transaction.id)">
+                                Elimina
+                              </button>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
               </div>
-
-            </div>
-
+            }
           </div>
-
-        </div>
-
+        }
       </div>
-
-    </div>
+    }
 
   </section>
 

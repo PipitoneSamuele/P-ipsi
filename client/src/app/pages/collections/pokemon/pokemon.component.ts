@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { CommonModule, CurrencyPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import {
@@ -23,13 +23,12 @@ import { CollectionItemComponent } from '../../../shared/collection-item/collect
 @Component({
     selector: 'app-pokemon',
     imports: [
-        CurrencyPipe,
-        FormsModule,
-        ModalComponent,
-        CommonModule,
-        BackButtonComponent,
-        CollectionItemComponent
-    ],
+    CurrencyPipe,
+    FormsModule,
+    ModalComponent,
+    BackButtonComponent,
+    CollectionItemComponent
+],
     templateUrl: './pokemon.component.html',
     styleUrl: './pokemon.component.sass'
 })

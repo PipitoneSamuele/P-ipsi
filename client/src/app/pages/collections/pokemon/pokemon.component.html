@@ -42,13 +42,17 @@
       </button>
     </div>
 
-    <p *ngIf="syncSetsMessage" class="success-message">
-      {{ syncSetsMessage }}
-    </p>
+    @if (syncSetsMessage) {
+      <p class="success-message">
+        {{ syncSetsMessage }}
+      </p>
+    }
 
-    <p *ngIf="syncSetsError" class="error-message">
-      {{ syncSetsError }}
-    </p>
+    @if (syncSetsError) {
+      <p class="error-message">
+        {{ syncSetsError }}
+      </p>
+    }
   </section>
 
   <section class="collections-section">
@@ -263,309 +267,262 @@
 
   <!-- MODAL NUOVA COLLEZIONE -->
 
-  <app-modal
-    *ngIf="showNewCollectionModal"
-    title="Nuova collezione"
-    saveLabel="Crea collezione"
-    (close)="showNewCollectionModal = false"
-    (save)="createCollection()">
+  @if (showNewCollectionModal) {
+    <app-modal
+      title="Nuova collezione"
+      saveLabel="Crea collezione"
+      (close)="showNewCollectionModal = false"
+      (save)="createCollection()">
+      <p>Crea una nuova collezione Pokémon.</p>
+      <form class="collection-form">
+        <div class="form-group">
+          <label for="collectionName">Nome collezione</label>
+          <input
+            id="collectionName"
+            type="text"
+            name="name"
+            [(ngModel)]="newCollection.name"
+            placeholder="Es. Pokémon 151"
+            required>
+          </div>
+          <div class="form-group">
+            <label for="collectionDescription">Descrizione</label>
+            <textarea
+              id="collectionDescription"
+              name="description"
+              [(ngModel)]="newCollection.description"
+              rows="3"
+              placeholder="Descrivi la tua collezione...">
+            </textarea>
+          </div>
+          <div class="form-group">
+            <label for="collectionImage">Immagine</label>
+            <input
+              id="collectionImage"
+              type="text"
+              name="image"
+              [(ngModel)]="newCollection.image"
+              placeholder="URL dell'immagine">
+            </div>
+          </form>
+        </app-modal>
+      }
 
-    <p>Crea una nuova collezione Pokémon.</p>
+      <!-- MODAL AGGIUNGI CARTA -->
 
-    <form class="collection-form">
-
-      <div class="form-group">
-        <label for="collectionName">Nome collezione</label>
-        <input
-          id="collectionName"
-          type="text"
-          name="name"
-          [(ngModel)]="newCollection.name"
-          placeholder="Es. Pokémon 151"
-          required>
-      </div>
-
-      <div class="form-group">
-        <label for="collectionDescription">Descrizione</label>
-        <textarea
-          id="collectionDescription"
-          name="description"
-          [(ngModel)]="newCollection.description"
-          rows="3"
-          placeholder="Descrivi la tua collezione...">
-        </textarea>
-      </div>
-
-      <div class="form-group">
-        <label for="collectionImage">Immagine</label>
-        <input
-          id="collectionImage"
-          type="text"
-          name="image"
-          [(ngModel)]="newCollection.image"
-          placeholder="URL dell'immagine">
-      </div>
-
-    </form>
-
-  </app-modal>
-
-  <!-- MODAL AGGIUNGI CARTA -->
-
-  <app-modal
-    *ngIf="showNewCardModal"
-    title="Aggiungi carta"
-    saveLabel="Aggiungi carta"
-    (close)="showNewCardModal = false"
-    (save)="createCard()">
-
-    <p>Aggiungi una carta alla collezione selezionata.</p>
-
-    <!-- RICERCA TCGDEX -->
-
-    <div *ngIf="!isManualEntry" class="collection-form">
-
-      <!-- LINGUA -->
-
-      <div class="form-group">
-        <label for="tcgdexLanguage">Lingua del catalogo</label>
-
-        <select
-          id="tcgdexLanguage"
-          name="tcgdexLanguage"
-          [(ngModel)]="selectedLanguage"
-          (ngModelChange)="onSearchLanguageChange()">
-
-          <option value="it">Italiano</option>
-          <option value="en">Inglese</option>
-          <option value="ja">Giapponese</option>
-
-        </select>
-      </div>
-
-      <!-- NOME CARTA -->
-
-      <div class="form-group">
-        <label for="searchPokemon">Nome Pokémon o carta</label>
-
-        <input
-          id="searchPokemon"
-          type="text"
-          name="searchPokemon"
-          [(ngModel)]="searchName"
-          (keyup.enter)="searchCards()"
-          placeholder="Es. Charizard">
-      </div>
-
-      <!-- ESPANSIONE -->
-
-      <div class="form-group">
-        <label for="searchSet">Espansione</label>
-
-        <select
-          id="searchSetId"
-          name="searchSetId"
-          [(ngModel)]="searchSetId">
-
-          <option value="">Tutte le espansioni</option>
-
-          <option
-            *ngFor="let set of tcgdexSets"
-            [value]="set.setId">
-            {{ set.name }}
-          </option>
-
-        </select>
-
-        <small *ngIf="isLoadingSets">
-          Caricamento espansioni...
-        </small>
-
-        <small *ngIf="!isLoadingSets && tcgdexSets.length === 0">
-          Nessuna espansione disponibile. Sincronizza prima il catalogo.
-        </small>
-      </div>
-
-      <!-- NUMERO CARTA -->
-
-      <div class="form-group">
-        <label for="searchCardNumber">Numero carta</label>
-
-        <input
-          id="searchCardNumber"
-          type="text"
-          name="searchCardNumber"
-          [(ngModel)]="searchCardNumber"
-          (keyup.enter)="searchCards()"
-          placeholder="Es. 025">
-      </div>
-
-      <!-- PULSANTE RICERCA -->
-
-      <div class="form-group">
-        <button
-          type="button"
-          class="add-button"
-          (click)="searchCards()"
-          [disabled]="isSearchingCards || (!searchName.trim() && !searchSetId && !searchCardNumber.trim())">
-
-          {{ isSearchingCards ? 'Ricerca...' : 'Cerca carte' }}
-
-        </button>
-      </div>
-
-      <!-- ERRORI E CARICAMENTO -->
-
-      <p *ngIf="searchError" class="error-message">
-        {{ searchError }}
-      </p>
-
-      <p *ngIf="isSearchingCards">
-        Ricerca delle carte in corso...
-      </p>
-
-      <!-- RISULTATI -->
-
-      <div *ngIf="showCardResults">
-
-        <div
-          *ngIf="hasSearchedCards && !isSearchingCards && tcgdexResults.length === 0 && !searchError"
-          class="empty-results">
-
-          Nessuna carta trovata.
-          Puoi modificare i filtri oppure inserirla manualmente.
-
-        </div>
-
-        <div class="tcgdex-results">
-
-          @for (card of tcgdexResults; track card.id) {
-
-            <button
-              type="button"
-              class="tcgdex-result"
-              [class.selected]="selectedTcgdexCard?.id === card.id"
-              (click)="selectTcgdexCard(card)">
-
-              <div class="tcgdex-result-image" *ngIf="card.image">
-                <img
-                  [src]="getSearchImageUrl(card.image)"
-                  [alt]="card.name">
+      @if (showNewCardModal) {
+        <app-modal
+          title="Aggiungi carta"
+          saveLabel="Aggiungi carta"
+          (close)="showNewCardModal = false"
+          (save)="createCard()">
+          <p>Aggiungi una carta alla collezione selezionata.</p>
+          <!-- RICERCA TCGDEX -->
+          @if (!isManualEntry) {
+            <div class="collection-form">
+              <!-- LINGUA -->
+              <div class="form-group">
+                <label for="tcgdexLanguage">Lingua del catalogo</label>
+                <select
+                  id="tcgdexLanguage"
+                  name="tcgdexLanguage"
+                  [(ngModel)]="selectedLanguage"
+                  (ngModelChange)="onSearchLanguageChange()">
+                  <option value="it">Italiano</option>
+                  <option value="en">Inglese</option>
+                  <option value="ja">Giapponese</option>
+                </select>
               </div>
+              <!-- NOME CARTA -->
+              <div class="form-group">
+                <label for="searchPokemon">Nome Pokémon o carta</label>
+                <input
+                  id="searchPokemon"
+                  type="text"
+                  name="searchPokemon"
+                  [(ngModel)]="searchName"
+                  (keyup.enter)="searchCards()"
+                  placeholder="Es. Charizard">
+                </div>
+                <!-- ESPANSIONE -->
+                <div class="form-group">
+                  <label for="searchSet">Espansione</label>
+                  <select
+                    id="searchSetId"
+                    name="searchSetId"
+                    [(ngModel)]="searchSetId">
+                    <option value="">Tutte le espansioni</option>
+                    @for (set of tcgdexSets; track set) {
+                      <option
+                        [value]="set.setId">
+                        {{ set.name }}
+                      </option>
+                    }
+                  </select>
+                  @if (isLoadingSets) {
+                    <small>
+                      Caricamento espansioni...
+                    </small>
+                  }
+                  @if (!isLoadingSets && tcgdexSets.length === 0) {
+                    <small>
+                      Nessuna espansione disponibile. Sincronizza prima il catalogo.
+                    </small>
+                  }
+                </div>
+                <!-- NUMERO CARTA -->
+                <div class="form-group">
+                  <label for="searchCardNumber">Numero carta</label>
+                  <input
+                    id="searchCardNumber"
+                    type="text"
+                    name="searchCardNumber"
+                    [(ngModel)]="searchCardNumber"
+                    (keyup.enter)="searchCards()"
+                    placeholder="Es. 025">
+                  </div>
+                  <!-- PULSANTE RICERCA -->
+                  <div class="form-group">
+                    <button
+                      type="button"
+                      class="add-button"
+                      (click)="searchCards()"
+                      [disabled]="isSearchingCards || (!searchName.trim() && !searchSetId && !searchCardNumber.trim())">
+                      {{ isSearchingCards ? 'Ricerca...' : 'Cerca carte' }}
+                    </button>
+                  </div>
+                  <!-- ERRORI E CARICAMENTO -->
+                  @if (searchError) {
+                    <p class="error-message">
+                      {{ searchError }}
+                    </p>
+                  }
+                  @if (isSearchingCards) {
+                    <p>
+                      Ricerca delle carte in corso...
+                    </p>
+                  }
+                  <!-- RISULTATI -->
+                  @if (showCardResults) {
+                    <div>
+                      @if (hasSearchedCards && !isSearchingCards && tcgdexResults.length === 0 && !searchError) {
+                        <div
+                          class="empty-results">
+                          Nessuna carta trovata.
+                          Puoi modificare i filtri oppure inserirla manualmente.
+                        </div>
+                      }
+                      <div class="tcgdex-results">
+                        @for (card of tcgdexResults; track card.id) {
+                          <button
+                            type="button"
+                            class="tcgdex-result"
+                            [class.selected]="selectedTcgdexCard?.id === card.id"
+                            (click)="selectTcgdexCard(card)">
+                            @if (card.image) {
+                              <div class="tcgdex-result-image">
+                                <img
+                                  [src]="getSearchImageUrl(card.image)"
+                                  [alt]="card.name">
+                                </div>
+                              }
+                              <div class="tcgdex-result-info">
+                                <strong>{{ card.name }}</strong>
+                                <span>Numero carta: #{{ card.localId }}</span>
+                                @if (card.set?.name) {
+                                  <span>
+                                    Espansione: {{ card.set?.name }}
+                                  </span>
+                                }
+                              </div>
+                              <span class="tcgdex-result-arrow">→</span>
+                            </button>
+                          }
+                        </div>
+                      </div>
+                    }
+                    <!-- CARICAMENTO DETTAGLI -->
+                    @if (isLoadingCardDetails) {
+                      <p>
+                        Recupero dettagli della carta...
+                      </p>
+                    }
+                    <!-- CARTA SELEZIONATA -->
+                    @if (selectedTcgdexCard) {
+                      <div class="selected-card-preview">
+                        <p>Carta selezionata:</p>
+                        <strong>{{ selectedTcgdexCard.name }}</strong>
+                        <span>
+                          {{ selectedTcgdexCard.set.name }}
+                          · #{{ selectedTcgdexCard.localId }}
+                        </span>
+                        <button
+                          type="button"
+                          class="ownership-button"
+                          (click)="switchToManualEntry()">
+                          Modifica i dati manualmente
+                        </button>
+                      </div>
+                    }
+                    <button
+                      type="button"
+                      class="manual-entry-button"
+                      (click)="switchToManualEntry()">
+                      Non trovi la carta? Inseriscila manualmente
+                    </button>
+                  </div>
+                }
+                <!-- INSERIMENTO MANUALE -->
+                @if (isManualEntry) {
+                  <form class="collection-form">
+                    <div class="form-group">
+                      <label for="cardName">Nome carta</label>
+                      <input
+                        id="cardName"
+                        type="text"
+                        name="cardName"
+                        [(ngModel)]="newCard.name"
+                        placeholder="Es. Charizard"
+                        required>
+                      </div>
+                      <div class="form-group">
+                        <label for="cardNumber">Numero carta</label>
+                        <input
+                          id="cardNumber"
+                          type="text"
+                          name="cardNumber"
+                          [(ngModel)]="newCard.number"
+                          placeholder="Es. 006"
+                          required>
+                        </div>
+                        <div class="form-group">
+                          <label for="cardSet">Set</label>
+                          <input
+                            id="cardSet"
+                            type="text"
+                            name="cardSet"
+                            [(ngModel)]="newCard.set"
+                            placeholder="Es. Pokémon 151"
+                            required>
+                          </div>
+                          <div class="form-group">
+                            <label for="cardImage">Immagine</label>
+                            <input
+                              id="cardImage"
+                              type="text"
+                              name="cardImage"
+                              [(ngModel)]="newCard.image"
+                              placeholder="URL dell'immagine">
+                            </div>
+                            <button
+                              type="button"
+                              class="manual-entry-button"
+                              (click)="switchToApiSearch()">
+                              ← Torna alla ricerca API
+                            </button>
+                          </form>
+                        }
+                      </app-modal>
+                    }
 
-              <div class="tcgdex-result-info">
-                <strong>{{ card.name }}</strong>
-
-                <span>Numero carta: #{{ card.localId }}</span>
-
-                <span *ngIf="card.set?.name">
-                  Espansione: {{ card.set?.name }}
-                </span>
-              </div>
-
-              <span class="tcgdex-result-arrow">→</span>
-
-            </button>
-
-          }
-
-        </div>
-
-      </div>
-
-      <!-- CARICAMENTO DETTAGLI -->
-
-      <p *ngIf="isLoadingCardDetails">
-        Recupero dettagli della carta...
-      </p>
-
-      <!-- CARTA SELEZIONATA -->
-
-      <div *ngIf="selectedTcgdexCard" class="selected-card-preview">
-
-        <p>Carta selezionata:</p>
-
-        <strong>{{ selectedTcgdexCard.name }}</strong>
-
-        <span>
-          {{ selectedTcgdexCard.set.name }}
-          · #{{ selectedTcgdexCard.localId }}
-        </span>
-
-        <button
-          type="button"
-          class="ownership-button"
-          (click)="switchToManualEntry()">
-          Modifica i dati manualmente
-        </button>
-
-      </div>
-
-      <button
-        type="button"
-        class="manual-entry-button"
-        (click)="switchToManualEntry()">
-        Non trovi la carta? Inseriscila manualmente
-      </button>
-
-    </div>
-
-    <!-- INSERIMENTO MANUALE -->
-
-    <form *ngIf="isManualEntry" class="collection-form">
-
-      <div class="form-group">
-        <label for="cardName">Nome carta</label>
-        <input
-          id="cardName"
-          type="text"
-          name="cardName"
-          [(ngModel)]="newCard.name"
-          placeholder="Es. Charizard"
-          required>
-      </div>
-
-      <div class="form-group">
-        <label for="cardNumber">Numero carta</label>
-        <input
-          id="cardNumber"
-          type="text"
-          name="cardNumber"
-          [(ngModel)]="newCard.number"
-          placeholder="Es. 006"
-          required>
-      </div>
-
-      <div class="form-group">
-        <label for="cardSet">Set</label>
-        <input
-          id="cardSet"
-          type="text"
-          name="cardSet"
-          [(ngModel)]="newCard.set"
-          placeholder="Es. Pokémon 151"
-          required>
-      </div>
-
-      <div class="form-group">
-        <label for="cardImage">Immagine</label>
-        <input
-          id="cardImage"
-          type="text"
-          name="cardImage"
-          [(ngModel)]="newCard.image"
-          placeholder="URL dell'immagine">
-      </div>
-
-      <button
-        type="button"
-        class="manual-entry-button"
-        (click)="switchToApiSearch()">
-        ← Torna alla ricerca API
-      </button>
-
-    </form>
-
-  </app-modal>
-
-</div>
+                  </div>
