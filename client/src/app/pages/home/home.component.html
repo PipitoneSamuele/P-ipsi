@@ -1,29 +1,16 @@
+
 <div class="home-page">
 
-  <!-- PRESENTAZIONE -->
-  <section class="hero">
+  <!-- INTRODUZIONE -->
+  <section class="intro-section">
 
-    <div class="hero-content">
+    <h1>Uno spazio personale.</h1>
 
-      <span class="eyebrow">WELCOME TO P-IPSI</span>
-
-      <h1> Un posto per  raccogliere ciò che mi interessa. </h1>
-
-      <p class="description">
-        Uno spazio personale in cui raccogliere, organizzare
-        e riscoprire le cose che fanno parte delle mie passioni,
-        dei miei interessi e della mia quotidianità.
-      </p>
-
-    </div>
-
-    <div class="hero-image">
-      <div class="image-caption">
-        <span>SAMUELE PIPITONE</span>
-        <span>AN ONGOING PROJECT</span>
-      </div>
-    </div>
-
+    <p class="intro-description">
+      Un sito in cui raccogliere, organizzare e catalogare
+      ciò che mi interessa. <br>
+      Un progetto personale, fatto di passioni, curiosità e nuove idee.
+    </p>
   </section>
 
   <!-- SEZIONI -->
@@ -32,53 +19,193 @@
     <div class="section-heading">
       <div>
         <span class="eyebrow">EXPLORE</span>
-        <h2>Le mie sezioni</h2>
+        <h2>Le mie aree</h2>
       </div>
+
+      <span class="section-count">09 SEZIONI</span>
     </div>
 
     <div class="cards-grid">
 
       <!-- FILM -->
-      <a routerLink="/films" class="section-card">
-
-        <div class="card-image film-image">
+      <a routerLink="/films" class="section-card film-card">
+        <div class="card-image">
           <span class="card-number">01</span>
           <span class="card-arrow">↗</span>
+          <span class="card-label">Cinema</span>
         </div>
 
         <div class="card-content">
           <h3>Film</h3>
-          <p>Film visti, valutazioni, recensioni personali e ricordi di ogni visione.</p>
-          <span class="card-link"> Esplora la sezione → </span>
+          <p>
+            Film visti, valutazioni, recensioni personali
+            e ricordi di ogni visione.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
         </div>
       </a>
 
-      <!-- PROGETTI -->
-      <a routerLink="/finance" class="section-card">
-
-        <div class="card-image projects-image">
+      <!-- FINANZA -->
+      <a routerLink="/finance" class="section-card finance-card">
+        <div class="card-image">
           <span class="card-number">02</span>
           <span class="card-arrow">↗</span>
+          <span class="card-label">Personal finance</span>
         </div>
 
         <div class="card-content">
           <h3>Finanza personale</h3>
-          <p> Qui raccolgo dati e statistiche sulla mia situazione finanziaria. </p>
-          <span class="card-link"> Esplora la sezione → </span>
+          <p>
+            Uno spazio dedicato alla gestione e al monitoraggio
+            della mia situazione finanziaria.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
+        </div>
+      </a>
+
+      <!-- POKÉMON -->
+      <a routerLink="/collections/pokemon" class="section-card pokemon-card">
+        <div class="card-image">
+          <span class="card-number">03</span>
+          <span class="card-arrow">↗</span>
+          <span class="card-label">Collecting</span>
         </div>
 
+        <div class="card-content">
+          <h3>Pokémon</h3>
+          <p>
+            La mia collezione Pokémon, tra carte, rarità
+            e pezzi da conservare.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
+        </div>
       </a>
+
+      <!-- MONETE -->
+      <a routerLink="/collections/coins" class="section-card coins-card">
+        <div class="card-image">
+          <span class="card-number">04</span>
+          <span class="card-arrow">↗</span>
+          <span class="card-label">Numismatics</span>
+        </div>
+
+        <div class="card-content">
+          <h3>Monete</h3>
+          <p>
+            Una raccolta di monete da catalogare
+            e scoprire.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
+        </div>
+      </a>
+
+      <!-- PICCOLI BRIVIDI -->
+      <a routerLink="/collections/piccoli-brividi" class="section-card goosebumps-card">
+        <div class="card-image">
+          <span class="card-number">05</span>
+          <span class="card-arrow">↗</span>
+          <span class="card-label">Books collection</span>
+        </div>
+
+        <div class="card-content">
+          <h3>Piccoli Brividi</h3>
+          <p>
+            I volumi di una delle serie che hanno
+            accompagnato la mia infanzia.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
+        </div>
+      </a>
+
+      <!-- LIBRI -->
+      <a routerLink="/personal/citations" class="section-card books-card">
+        <div class="card-image">
+          <span class="card-number">06</span>
+          <span class="card-arrow">↗</span>
+          <span class="card-label">Reading</span>
+        </div>
+
+        <div class="card-content">
+          <h3>Libri e citazioni</h3>
+          <p>
+            Le mie letture, i passaggi preferiti
+            e le riflessioni che voglio conservare.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
+        </div>
+      </a>
+
+      <!-- OBIETTIVI -->
+      <a routerLink="/personal/goals" class="section-card goals-card">
+        <div class="card-image">
+          <span class="card-number">07</span>
+          <span class="card-arrow">↗</span>
+          <span class="card-label">Personal growth</span>
+        </div>
+
+        <div class="card-content">
+          <h3>Obiettivi</h3>
+          <p>
+            Progetti, traguardi e piccoli passi
+            da raggiungere nel tempo.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
+        </div>
+      </a>
+
+      <!-- NOTE -->
+      <a routerLink="/personal/notes" class="section-card notes-card">
+        <div class="card-image">
+          <span class="card-number">08</span>
+          <span class="card-arrow">↗</span>
+          <span class="card-label">Ideas & thoughts</span>
+        </div>
+
+        <div class="card-content">
+          <h3>Note</h3>
+          <p>
+            Pensieri, appunti e idee da annotare
+            e ritrovare quando servono.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
+        </div>
+      </a>
+
+      <!-- RICETTE -->
+      <a routerLink="/personal/recipes" class="section-card recipes-card">
+        <div class="card-image">
+          <span class="card-number">09</span>
+          <span class="card-arrow">↗</span>
+          <span class="card-label">Food & cooking</span>
+        </div>
+
+        <div class="card-content">
+          <h3>Ricette</h3>
+          <p>
+            Ricette, ingredienti e preparazioni
+            da sperimentare e conservare.
+          </p>
+          <span class="card-link">Esplora la sezione →</span>
+        </div>
+      </a>
+
     </div>
   </section>
 
-  <!-- DESCRIZIONE DEL PROGETTO -->
+  <!-- ABOUT -->
   <section class="about-section">
-    <span class="eyebrow">ABOUT THE PROJECT</span>
-    <h2> Un progetto personale. <br/> In continua evoluzione. </h2>
-    <p> 
-      P-ipsi nasce con l'idea di creare un unico spazio in cui raccogliere e organizzare le cose che mi interessano.
-      Un progetto che cresce nel tempo, attraverso nuove sezioni, idee e funzionalità.
+
+    <h2>
+      Un progetto personale in continua evoluzione.
+    </h2>
+
+    <p>
+      P-IPSI nasce con l'idea di creare un unico spazio
+      in cui raccogliere e organizzare le cose che mi interessano.
+      Un progetto che cresce nel tempo, attraverso nuove sezioni,
+      idee e funzionalità.
     </p>
+
   </section>
 
 </div>

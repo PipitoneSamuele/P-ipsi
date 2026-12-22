@@ -21,8 +21,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
     - Codice mai utilizzato
   - Uniforma stile
 - Homepage:
-  - Ristruttura homepage, non so ancora come. Prendi spunto online
-  - Aggiungi tabs mancanti
 - Film:
   - Migliora graficamente il form di inserimento dati
   - Fix in generale delle stelle
@@ -40,10 +38,9 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
     - L'immagine dovrebbe gestirla direttamente il compoentne shared
 - Personal:
   - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
+  - Nelle note personali puoi mettere anche dei contenitori che fanno da raggruppamento.
+  Cosi puoi riportare le cartelle learning del desktop li dentro direttamente.
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
 
 ## Idee future
-
-- Nelle note personali puoi mettere anche dei contenitori che fanno da raggruppamento.
-  Cosi puoi riportare le cartelle learning del desktop li dentro direttamente.

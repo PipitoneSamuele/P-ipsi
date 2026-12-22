@@ -5,15 +5,9 @@
   padding: 0 7%
   color: colors.$color-text-primary
 
-.hero
-  display: grid
-  grid-template-columns: 1fr 1fr
-  align-items: center
-  gap: 50px
-  padding: 75px 0 100px
-
-.hero-content
-  max-width: 600px
+.intro-section
+  padding: 75px 0 65px
+  max-width: 850px
 
 .eyebrow
   color: colors.$color-primary
@@ -21,69 +15,21 @@
   font-weight: 600
   letter-spacing: 3px
 
-.hero h1
-  font-size: clamp(2.8rem, 5vw, 5rem)
-  line-height: 1.05
+.intro-section h1
+  font-size: clamp(2.8rem, 5vw, 4.8rem)
+  line-height: 1.08
   letter-spacing: -3px
   margin: 24px 0
   color: colors.$color-text-primary
 
-.description
+.intro-description
   color: colors.$color-text-secondary
   line-height: 1.8
   font-size: 1.05rem
-  max-width: 480px
-
-.explore-button
-  display: inline-flex
-  align-items: center
-  gap: 20px
-  margin-top: 30px
-  padding: 15px 22px
-  background: colors.$color-primary
-  color: white
-  text-decoration: none
-  border-radius: 6px
-  font-weight: 600
-  transition: background 0.2s, transform 0.2s
-
-  &:hover
-    background: colors.$color-primary-hover
-    transform: translateY(-2px)
-
-  span
-    font-size: 1.2rem
-
-.hero-image
-  position: relative
-  min-height: 430px
-  border-radius: 12px
-  overflow: hidden
-  background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85')
-  background-size: cover
-  background-position: center
-
-  &::after
-    content: ''
-    position: absolute
-    inset: 0
-    background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.6))
-
-.image-caption
-  position: absolute
-  bottom: 20px
-  left: 20px
-  right: 20px
-  z-index: 1
-  display: flex
-  justify-content: space-between
-  gap: 10px
-  color: white
-  font-size: 0.65rem
-  letter-spacing: 1.5px
+  max-width: 580px
 
 .sections
-  padding: 30px 0 90px
+  padding: 25px 0 90px
 
 .section-heading
   display: flex
@@ -98,12 +44,19 @@
     letter-spacing: -1px
     color: colors.$color-text-primary
 
+.section-count
+  color: colors.$color-text-secondary
+  font-size: 0.7rem
+  letter-spacing: 2px
+  padding-bottom: 8px
+
 .cards-grid
   display: grid
-  grid-template-columns: repeat(2, minmax(0, 1fr))
+  grid-template-columns: repeat(6, minmax(0, 1fr))
   gap: 24px
 
 .section-card
+  grid-column: span 2
   border: 1px solid colors.$color-border
   border-radius: 10px
   overflow: hidden
@@ -117,28 +70,29 @@
     border-color: colors.$color-primary
     box-shadow: 0 8px 24px rgba(32, 39, 53, 0.08)
 
+    .card-image
+      background-size: auto, 110%
+
 .card-image
   position: relative
-  height: 230px
-  background-size: cover
+  height: 280px
+  background-size: auto, cover
   background-position: center
   overflow: hidden
+  display: flex
+  align-items: end
+  padding: 20px
+  transition: background-size 0.3s
 
   &::after
     content: ''
     position: absolute
     inset: 0
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5))
-
-.film-image
-  background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=80')
-
-.projects-image
-  background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80')
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.65))
 
 .card-number
   position: absolute
-  top: 20px
+  top: 18px
   left: 20px
   z-index: 1
   color: white
@@ -147,17 +101,25 @@
 
 .card-arrow
   position: absolute
-  top: 18px
+  top: 15px
   right: 20px
   z-index: 1
   color: white
   font-size: 1.5rem
 
+.card-label
+  position: relative
+  z-index: 1
+  color: white
+  font-size: 0.7rem
+  letter-spacing: 2px
+  text-transform: uppercase
+
 .card-content
-  padding: 24px
+  padding: 22px
 
   h3
-    font-size: 1.4rem
+    font-size: 1.35rem
     margin: 0 0 10px
     color: colors.$color-text-primary
 
@@ -165,14 +127,44 @@
     color: colors.$color-text-secondary
     line-height: 1.7
     font-size: 0.9rem
-    min-height: 50px
+    min-height: 75px
+    margin: 0
 
 .card-link
   display: inline-block
-  margin-top: 15px
+  margin-top: 18px
   color: colors.$color-primary
   font-size: 0.85rem
   font-weight: 600
+
+// Immagini delle sezioni
+
+.film-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85')
+
+.finance-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85')
+
+.pokemon-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('/assets/img/darkrai.jpg')
+
+.coins-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('/assets/img/euroCoin.jpg')
+
+.goosebumps-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('/assets/img/piccoliBrividi.jpg')
+
+.books-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('/assets/img/book.jpg')
+
+.goals-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('/assets/img/goals.jpg')
+
+.notes-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('/assets/img/notes.jpg')
+
+.recipes-card .card-image
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15)), url('/assets/img/recipe.jpg')
 
 .about-section
   border-top: 1px solid colors.$color-border
@@ -190,3 +182,10 @@
     max-width: 650px
     line-height: 1.9
     font-size: 1rem
+
+.about-signature
+  display: inline-block
+  margin-top: 25px
+  color: colors.$color-text-secondary
+  font-size: 0.65rem
+  letter-spacing: 2px
