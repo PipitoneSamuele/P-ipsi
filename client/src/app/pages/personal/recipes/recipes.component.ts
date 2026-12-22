@@ -5,11 +5,10 @@ import { Recipe, RecipeIngredient } from '../../../core/models/recipe';
 import { RecipesService } from '../../../core/services/recipe.service';
 
 @Component({
-  selector: 'app-recipes',
-  standalone: true,
-  imports: [FormsModule, ModalComponent],
-  templateUrl: './recipes.component.html',
-  styleUrl: './recipes.component.sass'
+    selector: 'app-recipes',
+    imports: [FormsModule, ModalComponent],
+    templateUrl: './recipes.component.html',
+    styleUrl: './recipes.component.sass'
 })
 export class RecipesComponent implements OnInit {
 

@@ -3,11 +3,10 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export type CollectionItemStatus = 'possessed' | 'missing';
 
 @Component({
-  selector: 'app-collection-item',
-  standalone: true,
-  imports: [],
-  templateUrl: './collection-item.component.html',
-  styleUrl: './collection-item.component.sass'
+    selector: 'app-collection-item',
+    imports: [],
+    templateUrl: './collection-item.component.html',
+    styleUrl: './collection-item.component.sass'
 })
 export class CollectionItemComponent {
 

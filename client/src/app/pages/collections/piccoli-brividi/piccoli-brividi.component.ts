@@ -11,11 +11,10 @@ import { CollectionItemComponent } from '../../../shared/collection-item/collect
 type StatusFilter = 'all' | BookStatus;
 
 @Component({
-  selector: 'app-piccoli-brividi',
-  standalone: true,
-  imports: [BackButtonComponent, FormsModule, ModalComponent, CollectionItemComponent],
-  templateUrl: './piccoli-brividi.component.html',
-  styleUrl: './piccoli-brividi.component.sass'
+    selector: 'app-piccoli-brividi',
+    imports: [BackButtonComponent, FormsModule, ModalComponent, CollectionItemComponent],
+    templateUrl: './piccoli-brividi.component.html',
+    styleUrl: './piccoli-brividi.component.sass'
 })
 export class PiccoliBrividiComponent implements OnInit {
 

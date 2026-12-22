@@ -18,11 +18,10 @@ type TypeFilter = 'all' | CoinType;
 type StatusFilter = 'all' | CoinStatus;
 
 @Component({
-  selector: 'app-coins',
-  standalone: true,
-  imports: [BackButtonComponent, ModalComponent, FormsModule, CollectionItemComponent],
-  templateUrl: './coins.component.html',
-  styleUrl: './coins.component.sass'
+    selector: 'app-coins',
+    imports: [BackButtonComponent, ModalComponent, FormsModule, CollectionItemComponent],
+    templateUrl: './coins.component.html',
+    styleUrl: './coins.component.sass'
 })
 export class CoinsComponent implements OnInit {
 

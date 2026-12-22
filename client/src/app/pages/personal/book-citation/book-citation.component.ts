@@ -7,11 +7,10 @@ import { ModalComponent } from '../../../shared/modal/modal.component';
 
 
 @Component({
-  selector: 'app-book-citation',
-  standalone: true,
-  imports: [FormsModule, ModalComponent],
-  templateUrl: './book-citation.component.html',
-  styleUrl: './book-citation.component.sass'
+    selector: 'app-book-citation',
+    imports: [FormsModule, ModalComponent],
+    templateUrl: './book-citation.component.html',
+    styleUrl: './book-citation.component.sass'
 })
 export class BookCitationComponent implements OnInit {
 

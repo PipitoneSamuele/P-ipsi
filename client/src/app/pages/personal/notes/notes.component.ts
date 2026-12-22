@@ -6,11 +6,10 @@ import { NotesService } from '../../../core/services/note.service';
 import { ModalComponent } from '../../../shared/modal/modal.component';
 
 @Component({
-  selector: 'app-notes',
-  standalone: true,
-  imports: [FormsModule, ModalComponent],
-  templateUrl: './notes.component.html',
-  styleUrl: './notes.component.sass'
+    selector: 'app-notes',
+    imports: [FormsModule, ModalComponent],
+    templateUrl: './notes.component.html',
+    styleUrl: './notes.component.sass'
 })
 export class NotesComponent implements OnInit {
 

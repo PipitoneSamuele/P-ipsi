@@ -12,11 +12,10 @@ import { FilmService } from '../../core/services/film.service';
 import { ModalComponent } from '../../shared/modal/modal.component';
 
 @Component({
-  selector: 'app-film',
-  standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, ModalComponent],
-  templateUrl: './film.component.html',
-  styleUrl: './film.component.sass'
+    selector: 'app-film',
+    imports: [FormsModule, DatePipe, RouterLink, ModalComponent],
+    templateUrl: './film.component.html',
+    styleUrl: './film.component.sass'
 })
 export class FilmComponent implements OnInit {
 

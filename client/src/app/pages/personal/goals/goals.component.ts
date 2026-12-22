@@ -7,11 +7,10 @@ import { GoalsService } from '../../../core/services/goal.service';
 import { ModalComponent } from '../../../shared/modal/modal.component';
 
 @Component({
-  selector: 'app-goals',
-  standalone: true,
-  imports: [CommonModule, FormsModule, ModalComponent],
-  templateUrl: './goals.component.html',
-  styleUrl: './goals.component.sass'
+    selector: 'app-goals',
+    imports: [CommonModule, FormsModule, ModalComponent],
+    templateUrl: './goals.component.html',
+    styleUrl: './goals.component.sass'
 })
 export class GoalsComponent implements OnInit {
 

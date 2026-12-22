@@ -6,11 +6,10 @@ import { DatePipe } from '@angular/common';
 import { FilmService } from '../../core/services/film.service';
 
 @Component({
-  selector: 'app-film-detail',
-  standalone: true,
-  imports: [DatePipe, RouterLink],
-  templateUrl: './film-detail.component.html',
-  styleUrl: './film-detail.component.sass'
+    selector: 'app-film-detail',
+    imports: [DatePipe, RouterLink],
+    templateUrl: './film-detail.component.html',
+    styleUrl: './film-detail.component.sass'
 })
 export class FilmDetailComponent implements OnInit {
 

@@ -21,18 +21,17 @@ import { BackButtonComponent } from '../../../shared/back-button/back-button.com
 import { CollectionItemComponent } from '../../../shared/collection-item/collection-item.component';
 
 @Component({
-  selector: 'app-pokemon',
-  standalone: true,
-  imports: [
-    CurrencyPipe,
-    FormsModule,
-    ModalComponent,
-    CommonModule,
-    BackButtonComponent,
-    CollectionItemComponent
-  ],
-  templateUrl: './pokemon.component.html',
-  styleUrl: './pokemon.component.sass'
+    selector: 'app-pokemon',
+    imports: [
+        CurrencyPipe,
+        FormsModule,
+        ModalComponent,
+        CommonModule,
+        BackButtonComponent,
+        CollectionItemComponent
+    ],
+    templateUrl: './pokemon.component.html',
+    styleUrl: './pokemon.component.sass'
 })
 export class PokemonComponent implements OnInit {
 

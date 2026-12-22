@@ -16,11 +16,10 @@ import { PositionService } from '../../core/services/position.service';
 import { ModalComponent } from '../../shared/modal/modal.component';
 
 @Component({
-  selector: 'app-finance',
-  standalone: true,
-  imports: [CommonModule, FormsModule, ModalComponent],
-  templateUrl: './finance.component.html',
-  styleUrl: './finance.component.sass'
+    selector: 'app-finance',
+    imports: [CommonModule, FormsModule, ModalComponent],
+    templateUrl: './finance.component.html',
+    styleUrl: './finance.component.sass'
 })
 export class FinanceComponent implements OnInit {
 
