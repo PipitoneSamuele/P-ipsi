@@ -6,6 +6,11 @@ docker compose up -d --build ritira su tutto
 
 ### Client
 Basta fare una modifica e si dovrebbe aggiornare automaticamente l'app nel browser
+Invece per modifiche ai node_modules: 
+  - docker compose rm -f client
+  - docker volume rm p-ipsi_client_node_modules
+  - docker compose build --no-cache client
+  - docker compose up -d client
 
 ### Microservizi
 Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
