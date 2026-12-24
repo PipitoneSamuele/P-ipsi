@@ -1,9 +1,9 @@
 @if (loading) {
-  <p>Caricamento film...</p>
+  <p class="status-message">Caricamento film...</p>
 }
 
 @if (errorMessage) {
-  <p>{{ errorMessage }}</p>
+  <p class="error-message">{{ errorMessage }}</p>
 }
 
 @if (film; as f) {
@@ -11,91 +11,104 @@
 
     <a routerLink="/films" class="back-button"> ← Torna al catalogo </a>
 
-    <div class="film-header">
+    <!-- CARD HEADER -->
+    <div class="film-header-card">
 
-      <img [src]="f.posterUrl || 'https://placehold.co/300x450'" [alt]="f.title" class="film-poster" />
+      <div class="film-header">
 
-      <div class="film-info">
+        <img [src]="f.posterUrl || 'https://placehold.co/300x450'" [alt]="f.title" class="film-poster" />
 
-        <h1>{{ f.title }}</h1>
+        <div class="film-info">
 
-        <p class="film-subtitle">
-          {{ f.releaseYear || 'Anno non disponibile' }}
-          ·
-          {{ f.genre || 'Genere non specificato' }}
-        </p>
+          <h1>{{ f.title }}</h1>
 
-        <p>
-          <strong>Regista:</strong>
-          {{ f.director || 'Non specificato' }}
-        </p>
+          <p class="film-subtitle">
+            {{ f.releaseYear || 'Anno non disponibile' }}
+            ·
+            {{ f.genre || 'Genere non specificato' }}
+          </p>
 
-        <p>
-          <strong>Durata:</strong>
-          {{ f.duration ? f.duration + ' minuti' : 'Non specificata' }}
-        </p>
+          <div class="film-meta">
+            <p>
+              <strong>Regista:</strong>
+              {{ f.director || 'Non specificato' }}
+            </p>
 
-        @if (f.watchHistory.length) {
-          <div class="rating">
-            <app-star-rating
-              [rating]="f.watchHistory[f.watchHistory.length - 1].rating"
-              [readonly]="true"
-              size="md"
-            ></app-star-rating>
-            <small>
-              {{ f.watchHistory[f.watchHistory.length - 1].rating }}/5
-            </small>
+            <p>
+              <strong>Durata:</strong>
+              {{ f.duration ? f.duration + ' minuti' : 'Non specificata' }}
+            </p>
           </div>
 
-          <p>
-            <strong>Ultima visione:</strong>
-            {{ f.watchHistory[f.watchHistory.length - 1].watchDate
-                  ? (f.watchHistory[f.watchHistory.length - 1].watchDate | date:'dd/MM/yyyy')
-                  : 'Non specificata' }}
-          </p>
-        } @else {
-          <p>Nessuna visione registrata.</p>
-        }
+          @if (f.watchHistory.length) {
+            <div class="rating">
+              <app-star-rating
+                [rating]="f.watchHistory[f.watchHistory.length - 1].rating"
+                [readonly]="true"
+                size="md"
+              ></app-star-rating>
+              <small>
+                {{ f.watchHistory[f.watchHistory.length - 1].rating }}/5
+              </small>
+            </div>
 
+            <p class="last-watch">
+              <strong>Ultima visione:</strong>
+              {{ f.watchHistory[f.watchHistory.length - 1].watchDate
+                    ? (f.watchHistory[f.watchHistory.length - 1].watchDate | date:'dd/MM/yyyy')
+                    : 'Non specificata' }}
+            </p>
+          } @else {
+            <p class="no-watch">Nessuna visione registrata.</p>
+          }
+
+        </div>
       </div>
+
     </div>
 
+    <!-- CARD TRAMA -->
     <section class="detail-section">
       <h2>Trama</h2>
       <p>{{ f.plot || 'Nessuna trama inserita.' }}</p>
     </section>
 
+    <!-- CARD CRONOLOGIA -->
     <section class="detail-section">
       <h2>Cronologia delle visioni</h2>
 
       @if (f.watchHistory.length) {
-        @for (watch of f.watchHistory; track watch.id || $index) {
-          <div class="watch-entry">
+        <div class="watch-list">
+          @for (watch of f.watchHistory; track watch.id || $index) {
+            <div class="watch-entry">
 
-            <h3>
-              Visione del
-              {{ watch.watchDate
-                      ? (watch.watchDate | date:'dd/MM/yyyy')
-                      : 'giorno non specificato' }}
-            </h3>
+              <div class="watch-header">
+                <h3>
+                  Visione del
+                  {{ watch.watchDate
+                          ? (watch.watchDate | date:'dd/MM/yyyy')
+                          : 'giorno non specificato' }}
+                </h3>
 
-            <div class="rating">
-              <app-star-rating
-                [rating]="watch.rating"
-                [readonly]="true"
-                size="md"
-              ></app-star-rating>
-              <small>{{ watch.rating }}/5</small>
+                <div class="rating">
+                  <app-star-rating
+                    [rating]="watch.rating"
+                    [readonly]="true"
+                    size="sm"
+                  ></app-star-rating>
+                  <small>{{ watch.rating }}/5</small>
+                </div>
+              </div>
+
+              <p class="watch-review">
+                {{ watch.personalReview || 'Nessuna recensione inserita.' }}
+              </p>
+
             </div>
-
-            <p>
-              {{ watch.personalReview || 'Nessuna recensione inserita.' }}
-            </p>
-
-          </div>
-        }
+          }
+        </div>
       } @else {
-        <p>Non hai ancora registrato nessuna visione.</p>
+        <p class="no-watch">Non hai ancora registrato nessuna visione.</p>
       }
 
     </section>

@@ -27,8 +27,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Uniforma stile
 - Homepage:
 - Film:
-  - Migliora graficamente il form di inserimento dati
-  - Migliora stile dettaglio film
   - Aggiungi isCineForum
 - Finance:
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero

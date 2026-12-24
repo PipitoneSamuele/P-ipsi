@@ -155,43 +155,70 @@
         {{ duplicateFilm ? 'Rewatch' : 'Prima visione' }}
       </h3>
 
-      <label for="title">Titolo</label>
-      <input id="title" type="text" [(ngModel)]="newFilm.title" name="title" placeholder="Inserisci il titolo" required />
+      <!-- Riga 1: titolo + locandina -->
+      <div class="form-row">
+        <div class="form-field">
+          <label for="title">Titolo</label>
+          <input id="title" type="text" [(ngModel)]="newFilm.title" name="title" placeholder="Inserisci il titolo" required />
+        </div>
+        <div class="form-field">
+          <label for="posterUrl">URL locandina</label>
+          <input id="posterUrl" type="url" [(ngModel)]="newFilm.posterUrl" name="posterUrl" placeholder="https://..." />
+        </div>
+      </div>
 
-      <label for="posterUrl">URL locandina</label>
-      <input id="posterUrl" type="url" [(ngModel)]="newFilm.posterUrl" name="posterUrl" placeholder="https://..." />
+      <!-- Riga 2: voto + data -->
+      <div class="form-row">
+        <div class="form-field">
+          <label>Voto</label>
+          <app-star-rating
+            [(rating)]="newWatchEntry.rating"
+            size="lg"
+          ></app-star-rating>
+        </div>
+        <div class="form-field">
+          <label for="watchDate">Data di visione</label>
+          <input id="watchDate" type="date" [(ngModel)]="newWatchEntry.watchDate" name="watchDate" required />
+        </div>
+      </div>
 
-      <label>Voto</label>
-
-      <app-star-rating
-        [(rating)]="newWatchEntry.rating"
-        size="lg"
-      ></app-star-rating>
-
-      <label for="watchDate">Data di visione</label>
-      <input id="watchDate" type="date" [(ngModel)]="newWatchEntry.watchDate" name="watchDate" required />
-
-      <label for="personalReview">La tua recensione</label>
-      <textarea id="personalReview" [(ngModel)]="newWatchEntry.personalReview" name="personalReview" placeholder="Scrivi le tue impressioni..." rows="4"></textarea>
+      <div class="form-field">
+        <label for="personalReview">La tua recensione</label>
+        <textarea id="personalReview" [(ngModel)]="newWatchEntry.personalReview" name="personalReview" placeholder="Scrivi le tue impressioni..." rows="3"></textarea>
+      </div>
 
       <hr />
 
       <h3 class="watch-section-title">Informazioni sul film</h3>
 
-      <label for="releaseYear">Anno di uscita</label>
-      <input id="releaseYear" type="number" [(ngModel)]="newFilm.releaseYear" name="releaseYear" min="0" step="1" placeholder="Es. 2014" />
+      <!-- Riga 3: anno + durata -->
+      <div class="form-row">
+        <div class="form-field">
+          <label for="releaseYear">Anno di uscita</label>
+          <input id="releaseYear" type="number" [(ngModel)]="newFilm.releaseYear" name="releaseYear" min="0" step="1" placeholder="Es. 2014" />
+        </div>
+        <div class="form-field">
+          <label for="duration">Durata (minuti)</label>
+          <input id="duration" type="number" [(ngModel)]="newFilm.duration" name="duration" placeholder="Es. 169" />
+        </div>
+      </div>
 
-      <label for="genre">Genere</label>
-      <input id="genre" type="text" [(ngModel)]="newFilm.genre" name="genre" placeholder="Es. Fantascienza" />
+      <!-- Riga 4: genere + regista -->
+      <div class="form-row">
+        <div class="form-field">
+          <label for="genre">Genere</label>
+          <input id="genre" type="text" [(ngModel)]="newFilm.genre" name="genre" placeholder="Es. Fantascienza" />
+        </div>
+        <div class="form-field">
+          <label for="director">Regista</label>
+          <input id="director" type="text" [(ngModel)]="newFilm.director" name="director" placeholder="Es. Christopher Nolan" />
+        </div>
+      </div>
 
-      <label for="director">Regista</label>
-      <input id="director" type="text" [(ngModel)]="newFilm.director" name="director" placeholder="Es. Christopher Nolan" />
-
-      <label for="duration">Durata (minuti)</label>
-      <input id="duration" type="number" [(ngModel)]="newFilm.duration" name="duration" placeholder="Es. 169" />
-
-      <label for="plot">Trama</label>
-      <textarea id="plot" [(ngModel)]="newFilm.plot" name="plot" placeholder="Inserisci la trama..." rows="4"></textarea>
+      <div class="form-field">
+        <label for="plot">Trama</label>
+        <textarea id="plot" [(ngModel)]="newFilm.plot" name="plot" placeholder="Inserisci la trama..." rows="3"></textarea>
+      </div>
 
     </form>
 
