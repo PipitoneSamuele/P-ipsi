@@ -21,7 +21,7 @@
 
       <!-- DISTRIBUZIONE -->
       <div class="wealth-distribution">
-        @for (pillar of pillars; track pillar) {
+        @for (pillar of pillars; track pillar.id) {
           <div
             class="distribution-segment"
             [ngClass]="pillar.color"
@@ -31,7 +31,7 @@
       </div>
 
       <div class="distribution-legend">
-        @for (pillar of pillars; track pillar) {
+        @for (pillar of pillars; track pillar.id) {
           <div class="legend-item">
             <span class="legend-dot" [ngClass]="pillar.color"></span>
             <span>{{ pillar.subtitle }}</span>
@@ -47,16 +47,15 @@
       <!-- QUATTRO PILASTRI -->
       <div class="compact-pillars">
 
-        @for (pillar of pillars; track pillar) {
-          <div
-            class="compact-pillar"
-            [ngClass]="pillar.color">
+        @for (pillar of pillars; track pillar.id) {
+          <div class="compact-pillar" [ngClass]="pillar.color">
+
             <!-- INTESTAZIONE ESPANDIBILE -->
             <button
               type="button"
               class="compact-pillar-header"
               (click)="togglePillar(pillar.id)"
-              [attr.aria-expanded]="isPillarExpanded(pillar.id)">
+              [attr.aria-expanded]="isPillarExpanded(pillar.id) ? 'true' : 'false'">
               <div class="compact-pillar-info">
                 <span class="pillar-color-dot"></span>
                 <div>
@@ -76,21 +75,17 @@
                 </span>
               </div>
             </button>
+
             <!-- POSIZIONI ESPANDIBILI -->
             @if (isPillarExpanded(pillar.id)) {
-              <div
-                class="compact-pillar-content"
-                >
-                @for (position of getPositions(pillar.id); track position) {
-                  <div
-                    class="position-item"
-                    >
+              @let pillarPositions = getPositions(pillar.id);
+              <div class="compact-pillar-content">
+                @for (position of pillarPositions; track position.id) {
+                  <div class="position-item">
                     <div class="position-info">
                       <strong>{{ position.name }}</strong>
                       @if (position.institution) {
-                        <span>
-                          {{ position.institution }}
-                        </span>
+                        <span>{{ position.institution }}</span>
                       }
                     </div>
                     <div class="position-actions">
@@ -112,10 +107,8 @@
                     </div>
                   </div>
                 }
-                @if (getPositions(pillar.id).length === 0) {
-                  <p
-                    class="empty-positions"
-                    >
+                @if (pillarPositions.length === 0) {
+                  <p class="empty-positions">
                     Nessuna posizione registrata.
                   </p>
                 }
@@ -226,22 +219,22 @@
     </div>
 
     @if (loading) {
-      <p>
-        Caricamento uscite...
-      </p>
+      <p>Caricamento uscite...</p>
     }
 
     @if (!loading && transactions.length === 0) {
-      <p>
-        Non hai ancora registrato uscite.
-      </p>
+      <p>Non hai ancora registrato uscite.</p>
     }
 
     @if (!loading && groupedTransactions.length > 0) {
       <div class="transaction-years">
-        @for (yearGroup of groupedTransactions; track yearGroup) {
+        @for (yearGroup of groupedTransactions; track yearGroup.year) {
           <div class="transaction-year">
-            <button type="button" class="year-header" (click)="toggleYear(yearGroup.year)" [attr.aria-expanded]="isYearExpanded(yearGroup.year)">
+            <button
+              type="button"
+              class="year-header"
+              (click)="toggleYear(yearGroup.year)"
+              [attr.aria-expanded]="isYearExpanded(yearGroup.year) ? 'true' : 'false'">
               <span class="year-title">
                 {{ yearGroup.year }}
               </span>
@@ -259,9 +252,13 @@
             </button>
             @if (isYearExpanded(yearGroup.year)) {
               <div class="year-content">
-                @for (monthGroup of yearGroup.months; track monthGroup) {
+                @for (monthGroup of yearGroup.months; track monthGroup.month) {
                   <div class="transaction-month">
-                    <button type="button" class="month-header" (click)="toggleMonth(yearGroup.year, monthGroup.month)" [attr.aria-expanded]="isMonthExpanded(yearGroup.year, monthGroup.month)">
+                    <button
+                      type="button"
+                      class="month-header"
+                      (click)="toggleMonth(yearGroup.year, monthGroup.month)"
+                      [attr.aria-expanded]="isMonthExpanded(yearGroup.year, monthGroup.month) ? 'true' : 'false'">
                       <span class="month-title">
                         {{ getMonthName(monthGroup.month) }}
                       </span>
@@ -279,7 +276,7 @@
                     </button>
                     @if (isMonthExpanded(yearGroup.year, monthGroup.month)) {
                       <div class="month-content">
-                        @for (transaction of monthGroup.transactions; track transaction) {
+                        @for (transaction of monthGroup.transactions; track transaction.id) {
                           <div class="transaction-item">
                             <div class="transaction-info">
                               <h3>{{ transaction.description }}</h3>
@@ -289,9 +286,7 @@
                                 {{ transaction.date | date:'dd/MM/yyyy' }}
                               </p>
                               @if (transaction.notes) {
-                                <p>
-                                  {{ transaction.notes }}
-                                </p>
+                                <p>{{ transaction.notes }}</p>
                               }
                             </div>
                             <div class="transaction-actions">

@@ -34,7 +34,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
   - Testo troppo piccolo
   - Stile elementi storico uscite
-  - Non sta funzionando storico uscite
 - Collections:
   - Pokemon, manca ricerca giapponese..
   - Stile pagina pokemon

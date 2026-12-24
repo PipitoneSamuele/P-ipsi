@@ -96,7 +96,7 @@ export class FinanceComponent implements OnInit {
   showTransactionModal = false;
   editingTransactionId: string | null = null;
 
-  expandedPillars: string[] = [];
+  expandedPillars = new Set<string>();
 
   constructor(
     private transactionService: TransactionService,
@@ -109,17 +109,15 @@ export class FinanceComponent implements OnInit {
   }
 
   togglePillar(id: string): void {
-    if (this.isPillarExpanded(id)) {
-      this.expandedPillars = this.expandedPillars.filter(
-        pillarId => pillarId !== id
-      );
+    if (this.expandedPillars.has(id)) {
+      this.expandedPillars.delete(id);
     } else {
-      this.expandedPillars = [...this.expandedPillars, id];
+      this.expandedPillars.add(id);
     }
   }
 
   isPillarExpanded(id: string): boolean {
-    return this.expandedPillars.includes(id);
+    return this.expandedPillars.has(id);
   }
 
   startPositionForPillar(pillar: PillarType): void {
