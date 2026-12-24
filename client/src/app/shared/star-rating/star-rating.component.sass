@@ -1,0 +1,40 @@
+.star-rating
+  display: inline-flex
+  gap: 2px
+  user-select: none
+
+  &:not(.readonly) .star
+    cursor: pointer
+
+  .star
+    position: relative
+    font-size: 1.6rem
+    line-height: 1
+    transition: color 0.1s ease
+
+    // Stella piena
+    &.full
+      color: #f5b301
+
+    // Stella vuota (grigia)
+    &.empty
+      color: #d0d0d0
+
+    // Mezza stella: la parte sinistra è gialla, la destra grigia
+    &.half
+      color: #d0d0d0
+
+      &::before
+        content: '★'
+        position: absolute
+        left: 0
+        top: 0
+        width: 50%
+        overflow: hidden
+        color: #f5b301
+
+  &.size-sm .star
+    font-size: 1.1rem
+
+  &.size-lg .star
+    font-size: 2.2rem

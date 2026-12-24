@@ -28,14 +28,13 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 - Homepage:
 - Film:
   - Migliora graficamente il form di inserimento dati
-  - Fix in generale delle stelle
-    - Il dettaglio film non mantiene le mezze stelle
   - Migliora stile dettaglio film
   - Aggiungi isCineForum
 - Finance:
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
   - Testo troppo piccolo
   - Stile elementi storico uscite
+  - Non sta funzionando storico uscite
 - Collections:
   - Pokemon, manca ricerca giapponese..
   - Stile pagina pokemon

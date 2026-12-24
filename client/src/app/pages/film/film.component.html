@@ -163,19 +163,10 @@
 
       <label>Voto</label>
 
-      <div class="rating-selector">
-        @for (rating of [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]; track rating) {
-        <button type="button" class="rating-option" [class.selected]="newWatchEntry.rating === rating" (click)="newWatchEntry.rating = rating" [attr.aria-label]="rating + ' stelle'">
-          {{ rating }}
-        </button>
-        }
-      </div>
-
-      <div class="rating-preview">
-        @for (star of getStars(newWatchEntry.rating); track $index) {
-        <span class="star" [class.full]="star === 'full'" [class.half]="star === 'half'" [class.empty]="star === 'empty'">★</span>
-        }
-      </div>
+      <app-star-rating
+        [(rating)]="newWatchEntry.rating"
+        size="lg"
+      ></app-star-rating>
 
       <label for="watchDate">Data di visione</label>
       <input id="watchDate" type="date" [(ngModel)]="newWatchEntry.watchDate" name="watchDate" required />
@@ -257,23 +248,16 @@
       <!-- Voto dell'ultima visione -->
       @if (film.watchHistory.length > 0) {
 
-      <div class="rating">
-        @for (
-        star of getStars(
-        film.watchHistory[film.watchHistory.length - 1].rating
-        );
-        track $index
-        ) {
+        <app-star-rating
+          [rating]="film.watchHistory[film.watchHistory.length - 1].rating"
+          [readonly]="true"
+          size="sm"
+        ></app-star-rating>
 
-        <span class="star" [class.full]="star === 'full'" [class.half]="star === 'half'" [class.empty]="star === 'empty'">★</span>
-
-        }
-      </div>
-
-      <span class="watch-count">
-        {{ film.watchHistory.length }}
-        {{ film.watchHistory.length === 1 ? 'visione' : 'visioni' }}
-      </span>
+        <span class="watch-count">
+          {{ film.watchHistory.length }}
+          {{ film.watchHistory.length === 1 ? 'visione' : 'visioni' }}
+        </span>
 
       }
 

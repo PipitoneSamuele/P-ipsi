@@ -1,0 +1,21 @@
+<div
+  class="star-rating"
+  [class.readonly]="readonly"
+  [class.size-sm]="size === 'sm'"
+  [class.size-lg]="size === 'lg'"
+  (mouseleave)="onMouseLeave()"
+>
+  @for (star of stars; track $index) {
+    <span
+      class="star"
+      [class.full]="star === 'full'"
+      [class.half]="star === 'half'"
+      [class.empty]="star === 'empty'"
+      (mousemove)="onMouseMove($event, $index)"
+      (click)="onClick($event, $index)"
+      [attr.aria-label]="($index + 1) + ' stelle'"
+    >
+      ★
+    </span>
+  }
+</div>

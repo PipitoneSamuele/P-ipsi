@@ -4,10 +4,11 @@ import { Film } from '../../core/models/film';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { FilmService } from '../../core/services/film.service';
+import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
 
 @Component({
     selector: 'app-film-detail',
-    imports: [DatePipe, RouterLink],
+    imports: [DatePipe, RouterLink, StarRatingComponent ],
     templateUrl: './film-detail.component.html',
     styleUrl: './film-detail.component.sass'
 })

@@ -10,10 +10,11 @@ import { TmdbMovie } from '../../core/models/tmdb-movie';
 import { FilmService } from '../../core/services/film.service';
 
 import { ModalComponent } from '../../shared/modal/modal.component';
+import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
 
 @Component({
     selector: 'app-film',
-    imports: [FormsModule, DatePipe, RouterLink, ModalComponent],
+    imports: [FormsModule, DatePipe, RouterLink, ModalComponent, StarRatingComponent],
     templateUrl: './film.component.html',
     styleUrl: './film.component.sass'
 })
@@ -124,17 +125,6 @@ export class FilmComponent implements OnInit {
             matchesGenre &&
             matchesRating &&
             matchesDecade;
-    });
-  }
-
-  getStars(rating: number): ('full' | 'half' | 'empty')[] {
-    return Array.from({ length: 5 }, (_, index) => {
-      const difference = rating - index;
-
-      if (difference >= 1) return 'full';
-      if (difference >= 0.5) return 'half';
-
-      return 'empty';
     });
   }
 
