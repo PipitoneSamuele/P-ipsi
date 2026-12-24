@@ -92,18 +92,22 @@
                       <strong>
                         {{ position.amount | currency:'EUR':'symbol':'1.2-2' }}
                       </strong>
-                      <button
-                        type="button"
-                        class="icon-button"
-                        (click)="editPosition(position)">
-                        Modifica
-                      </button>
-                      <button
-                        type="button"
-                        class="icon-button delete-action"
-                        (click)="deletePosition(position.id)">
-                        Elimina
-                      </button>
+                      <div class="action-buttons">
+                        <button
+                          type="button"
+                          class="action-button"
+                          title="Modifica"
+                          (click)="editPosition(position)">
+                          ✎
+                        </button>
+                        <button
+                          type="button"
+                          class="action-button delete"
+                          title="Elimina"
+                          (click)="deletePosition(position.id)">
+                          🗑
+                        </button>
+                      </div>
                     </div>
                   </div>
                 }
@@ -294,12 +298,14 @@
                                 {{ transaction.type === 'INCOME' ? '+' : '-' }}
                                 {{ transaction.amount | currency:'EUR':'symbol':'1.2-2' }}
                               </strong>
-                              <button type="button" class="icon-button" title="Modifica" (click)="editTransaction(transaction)">
-                                Modifica
-                              </button>
-                              <button type="button" class="icon-button delete-action" title="Elimina" (click)="deleteTransaction(transaction.id)">
-                                Elimina
-                              </button>
+                              <div class="action-buttons">
+                                <button type="button" class="action-button" title="Modifica" (click)="editTransaction(transaction)">
+                                  ✎
+                                </button>
+                                <button type="button" class="action-button delete" title="Elimina" (click)="deleteTransaction(transaction.id)">
+                                  🗑
+                                </button>
+                              </div>
                             </div>
                           </div>
                         }

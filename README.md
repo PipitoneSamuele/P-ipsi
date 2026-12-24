@@ -30,8 +30,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Aggiungi isCineForum
 - Finance:
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
-  - Testo troppo piccolo
-  - Stile elementi storico uscite
 - Collections:
   - Pokemon, manca ricerca giapponese..
   - Stile pagina pokemon

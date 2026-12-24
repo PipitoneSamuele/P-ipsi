@@ -313,10 +313,6 @@ export class FinanceComponent implements OnInit {
       return;
     }
 
-    if (!confirm('Vuoi eliminare questa posizione?')) {
-      return;
-    }
-
     this.positionService.deletePosition(id).subscribe({
       next: () => {
         this.positions = this.positions.filter(
