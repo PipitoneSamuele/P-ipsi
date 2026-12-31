@@ -61,4 +61,18 @@ public class TransactionService {
 
         transactionRepository.deleteById(id);
     }
+
+    public Transaction updateTransaction(String id, Transaction updated) {
+        Transaction existing = transactionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Transazione non trovata"));
+
+        existing.setDescription(updated.getDescription());
+        existing.setAmount(updated.getAmount());
+        existing.setType(updated.getType());
+        existing.setCategory(updated.getCategory());
+        existing.setDate(updated.getDate());
+        existing.setNotes(updated.getNotes());
+
+        return transactionRepository.save(existing);
+    }
 }

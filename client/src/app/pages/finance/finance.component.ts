@@ -377,39 +377,37 @@ export class FinanceComponent implements OnInit {
       !this.newTransaction.category.trim() ||
       !this.newTransaction.date
     ) {
-      this.errorMessage =
-        'Compila tutti i campi obbligatori.';
+      this.errorMessage = 'Compila tutti i campi obbligatori.';
       return;
     }
 
-    this.transactionService
-      .createTransaction(this.newTransaction)
-      .subscribe({
-        next: (transaction) => {
-          this.transactions = [
-            transaction,
-            ...this.transactions
-          ];
+    const editingId = this.editingTransactionId;
 
+    const request = editingId
+      ? this.transactionService.updateTransaction(editingId, this.newTransaction)
+      : this.transactionService.createTransaction(this.newTransaction);
+
+    request.subscribe({
+      next: (savedTransaction) => {
+
+        if (editingId) {
+          this.transactions = this.transactions.map(t =>
+            t.id === editingId ? savedTransaction : t
+          );
+          this.successMessage = 'Transazione aggiornata!';
+        } else {
+          this.transactions = [savedTransaction, ...this.transactions];
           this.successMessage = 'Transazione aggiunta!';
-
-          this.newTransaction = {
-            description: '',
-            amount: 0,
-            type: 'EXPENSE',
-            category: '',
-            date: this.getToday(),
-            notes: ''
-          };
-          this.closeTransactionModal();
-        },
-
-        error: (error) => {
-          console.error(error);
-          this.errorMessage =
-            'Errore durante il salvataggio.';
         }
-      });
+
+        this.closeTransactionModal();
+      },
+
+      error: (error) => {
+        console.error(error);
+        this.errorMessage = 'Errore durante il salvataggio.';
+      }
+    });
   }
 
   deleteTransaction(id?: string): void {

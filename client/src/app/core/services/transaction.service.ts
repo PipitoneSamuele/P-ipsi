@@ -23,4 +23,12 @@ export class TransactionService {
   deleteTransaction(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  updateTransaction(id: string, transaction: Transaction): Observable<Transaction> {
+    return this.http.put<Transaction>(
+      `${this.apiUrl}/${id}`,
+      transaction
+    );
+  }
+  
 }

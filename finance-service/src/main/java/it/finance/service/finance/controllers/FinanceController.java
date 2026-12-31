@@ -40,4 +40,11 @@ public class FinanceController {
     public void deleteTransaction(@PathVariable String id) {
         transactionService.deleteTransaction(id);
     }
+
+    @PutMapping("/{id}")
+    public Transaction updateTransaction(
+            @PathVariable String id,
+            @RequestBody Transaction transaction) {
+        return transactionService.updateTransaction(id, transaction);
+    }
 }
