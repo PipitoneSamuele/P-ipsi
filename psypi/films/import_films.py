@@ -7,7 +7,7 @@ from collections import defaultdict
 
 import requests
 
-from common import get_collection, read_csv, upsert_records
+from psypi.films.common import get_collection, read_csv, upsert_records
 
 DATA_DIR = "data"
 FILM_GLOB = "Film DB *.csv"
