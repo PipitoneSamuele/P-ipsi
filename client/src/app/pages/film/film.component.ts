@@ -63,7 +63,8 @@ export class FilmComponent implements OnInit {
       director: '',
       duration: 0,
       plot: '',
-      watchHistory: []
+      watchHistory: [],
+      isCineForum: false
     };
   }
 

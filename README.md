@@ -25,11 +25,14 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
     - Proprieta' oggetti non usati (verifica confronto con .ts e .html delle proprieta')
     - Codice mai utilizzato
   - Uniforma stile
+  - Messaggio di errore nei form inserimento (tipo inserimento uscite)
 - Homepage:
 - Film:
-  - Aggiungi isCineForum
+  - Pulsante per aggiungere un rewatch senza dover cercare il film
 - Finance:
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
+  - Importo cliccando un numero deve mettere subito il numero e non lo 0 davanti
+  - Il modifica non sta funzionando, te lo aggiunge e non modifica
 - Collections:
   - Pokemon, manca ricerca giapponese..
   - Stile pagina pokemon
@@ -43,3 +46,4 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
 
 ## Idee future
+la mia filosofia di vita

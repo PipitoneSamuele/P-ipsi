@@ -1,5 +1,6 @@
 package it.films.service_backend.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -22,10 +23,21 @@ public class Film {
     private String director;
     private Integer duration;
     private String plot;
+    private boolean isCineForum;
 
     private List<WatchEntry> watchHistory = new ArrayList<>();
 
     public Film() {
+    }
+
+    @JsonProperty("isCineForum")
+    public boolean isCineForum() {
+        return isCineForum;
+    }
+
+    @JsonProperty("isCineForum")
+    public void setIsCineForum(boolean isCineForum) {
+        this.isCineForum = isCineForum;
     }
 
     public String getId() {

@@ -11,4 +11,5 @@ export interface Film {
   duration: number;
   plot: string;
   watchHistory: WatchEntry[];
+  isCineForum: boolean;
 }

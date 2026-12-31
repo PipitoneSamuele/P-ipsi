@@ -220,6 +220,20 @@
         <textarea id="plot" [(ngModel)]="newFilm.plot" name="plot" placeholder="Inserisci la trama..." rows="3"></textarea>
       </div>
 
+      @if (!duplicateFilm) {
+      <div class="form-field checkbox-field">
+        <label class="checkbox-label" for="isCineForum">
+          <input
+            id="isCineForum"
+            type="checkbox"
+            [(ngModel)]="newFilm.isCineForum"
+            name="isCineForum"
+          />
+          <span>Visto a Cineforum</span>
+        </label>
+      </div>
+      }
+
     </form>
 
   </app-modal>
@@ -253,6 +267,10 @@
       </button>
 
       <img [src]="film.posterUrl || 'https://placehold.co/300x450'" [alt]="film.title" />
+
+      @if (film.isCineForum) {
+        <span class="cineforum-badge">Cineforum</span>
+      }
 
       <h3>{{ film.title }}</h3>
 
