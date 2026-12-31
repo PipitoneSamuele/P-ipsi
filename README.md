@@ -29,7 +29,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 - Homepage:
 - Film:
 - Finance:
-  - Importo cliccando un numero deve mettere subito il numero e non lo 0 davanti
   - Il modifica non sta funzionando, te lo aggiunge e non modifica
 - Collections:
   - Pokemon, manca ricerca giapponese..
