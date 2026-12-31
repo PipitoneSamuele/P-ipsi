@@ -194,7 +194,12 @@
           </label>
           <label>
             Categoria
-            <input type="text" name="category" [(ngModel)]="newTransaction.category" placeholder="Es. Casa, Alimentari, Lavoro" required>
+            <select name="category" [(ngModel)]="newTransaction.category" required>
+              <option value="" disabled>Seleziona una categoria</option>
+              @for (category of categories; track category.value) {
+                <option [value]="category.value">{{ category.label }}</option>
+              }
+            </select>
           </label>
           <label>
             Data

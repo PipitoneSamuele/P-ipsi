@@ -80,6 +80,17 @@ export class FinanceComponent implements OnInit {
     }
   ];
 
+  readonly categories: { value: string; label: string }[] = [
+    { value: 'Casa', label: 'Casa' },
+    { value: 'Alimentari', label: 'Alimentari' },
+    { value: 'Trasporti', label: 'Trasporti' },
+    { value: 'Lavoro', label: 'Lavoro' },
+    { value: 'Svago', label: 'Svago' },
+    { value: 'Salute', label: 'Salute' },
+    { value: 'Bollette', label: 'Bollette' },
+    { value: 'Altro', label: 'Altro' },
+  ];
+
   // FORM POSIZIONI
   editingPositionId: string | null = null;
 
