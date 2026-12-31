@@ -28,16 +28,17 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Messaggio di errore nei form inserimento (tipo inserimento uscite)
 - Homepage:
 - Film:
+  - permetti di modificare film e film-detail
+  - sort e non solo filtro
+  - mostra x film e non tutta la sbrodolata
 - Finance:
 - Collections:
   - Pokemon, manca ricerca giapponese..
   - Stile pagina pokemon
   - Miglioramento stilistico generale, anche della card shared
-    - L'immagine dovrebbe gestirla direttamente il compoentne shared
+    - L'immagine dovrebbe gestirla direttamente il componente shared
 - Personal:
-  - Aggiungi cloud e tutta la gestione con raspberry, molto delicata
-  - Nelle note personali puoi mettere anche dei contenitori che fanno da raggruppamento.
-  Cosi puoi riportare le cartelle learning del desktop li dentro direttamente.
+  - Nelle note personali puoi mettere anche dei contenitori che fanno da raggruppamento. Cosi puoi riportare le cartelle learning del desktop li dentro direttamente.
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
 
