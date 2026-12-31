@@ -76,6 +76,17 @@ export class FilmComponent implements OnInit {
     };
   }
 
+  startRewatch(film: Film, event: MouseEvent): void {
+    event.stopPropagation();   // evita il routerLink della card
+
+    this.duplicateFilm = film;
+    this.newFilm = { ...this.createEmptyFilm(), ...film };   // per mostrare i dati del film nel form
+    this.newWatchEntry = this.createEmptyWatchEntry();
+    this.showForm = true;
+    this.tmdbResults = [];
+    this.tmdbSearchTerm = '';
+  }
+
   loadFilms(): void {
     this.loading = true;
     this.errorMessage = '';

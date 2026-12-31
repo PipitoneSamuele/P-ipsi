@@ -266,6 +266,11 @@
         &times;
       </button>
 
+      <button type="button" class="rewatch-film-button"
+              (click)="startRewatch(film, $event)" title="Registra nuova visione">
+        ↺
+      </button>
+
       <img [src]="film.posterUrl || 'https://placehold.co/300x450'" [alt]="film.title" />
 
       @if (film.isCineForum) {
