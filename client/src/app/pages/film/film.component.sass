@@ -504,3 +504,27 @@
     height: 1.1rem
     accent-color: #e50914
     cursor: pointer
+
+.filter-checkbox
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  height: 42px
+  padding: 0 12px
+  border: 1px solid colors.$color-border
+  border-radius: 8px
+  background: colors.$color-surface
+  color: colors.$color-text-primary
+  font-size: 14px
+  cursor: pointer
+  user-select: none
+  transition: border-color 0.2s, background 0.2s
+
+  &:hover
+    border-color: colors.$color-primary
+
+  input[type="checkbox"]
+    width: 16px
+    height: 16px
+    accent-color: colors.$color-primary
+    cursor: pointer

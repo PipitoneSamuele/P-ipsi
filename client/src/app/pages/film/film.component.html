@@ -56,6 +56,12 @@
 
     </select>
 
+    <!-- Filtro Cineforum -->
+    <label class="filter-checkbox">
+      <input type="checkbox" [(ngModel)]="onlyCineForum" name="onlyCineForum" />
+      Cineforum
+    </label>
+
     <button type="button" class="reset-filters-button" (click)="resetFilters()" title="Reset filtri">
       ↺
     </button>

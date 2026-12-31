@@ -28,7 +28,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Messaggio di errore nei form inserimento (tipo inserimento uscite)
 - Homepage:
 - Film:
-  - Pulsante per aggiungere un rewatch senza dover cercare il film
 - Finance:
   - Nel form delle transazioni aggiungi categorie a scorrimento invece di inserimento libero
   - Importo cliccando un numero deve mettere subito il numero e non lo 0 davanti

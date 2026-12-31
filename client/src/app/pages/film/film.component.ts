@@ -47,6 +47,8 @@ export class FilmComponent implements OnInit {
   // Dati della nuova visione
   newWatchEntry: WatchEntry = this.createEmptyWatchEntry();
 
+  onlyCineForum = false;
+
   constructor(private filmService: FilmService) {}
 
   ngOnInit(): void {
@@ -133,10 +135,14 @@ export class FilmComponent implements OnInit {
           Math.floor(film.releaseYear / 10) * 10 === Number(this.decadeFilter)
         );
 
+      const matchesCineForum =
+        !this.onlyCineForum || film.isCineForum;
+
       return matchesSearch &&
             matchesGenre &&
             matchesRating &&
-            matchesDecade;
+            matchesDecade &&
+            matchesCineForum;
     });
   }
 
@@ -285,6 +291,7 @@ export class FilmComponent implements OnInit {
     this.genreFilter = '';
     this.minRatingFilter = 0;
     this.decadeFilter = '';
+    this.onlyCineForum = false;
   }
 
   searchTmdb(): void {
