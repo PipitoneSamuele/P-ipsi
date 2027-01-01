@@ -395,14 +395,6 @@ export class PokemonComponent implements OnInit {
   }
 
   deleteCollection(collection: PokemonCollection): void {
-    const confirmed = window.confirm(
-      `Sei sicuro di voler eliminare la collezione "${collection.name}"?`
-    );
-
-    if (!confirmed) {
-      return;
-    }
-
     this.pokemonService.deleteCollection(collection.id).subscribe({
       next: () => {
         this.collections = this.collections.filter(
