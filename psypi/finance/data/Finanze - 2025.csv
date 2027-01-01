@@ -1,0 +1,292 @@
+Entrate,Uscite,Descrizione,Giorno,Tag,Gennaio
+,,,,
+,631,affitto,4,casa
+,"11,6",mc donald,6,pasto_fuori
+,250,carte,6,carte
+,"1,2",esselunga,11,spesa
+,40,graad,17,carte
+"5,3",,mew paf,17,
+,15,ricarica cell,17,abbonamento_telefono
+,"0,5",esselunga,18,spesa
+,"11,4",taco,19,pasto_fuori
+,"12,5",cinema,19,cinema
+,15,birra fede,20,pasto_fuori
+,"17,5",pranzo lavoro,21,pasto_fuori
+1788,,stipendio,,
+,78,scarpe,25,vestiario
+,1,esselunga,25,spesa
+,12,capelli,27,parrucchiere
+,"20,4",lol account,27,videogiochi
+,"19,5",atm,29,trasporti
+73,,tin charizard,,
+,8,it takes 2,29,videogiochi
+,7,other,29,other
+,10,pizza bilo,31,pasto_fuori
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Febbraio
+,,,,
+,80,tastiera,2,hardware
+,29,ape colleghi,4,pasto_fuori
+"5,8",,,,
+,10,eurobet,9,other
+,"0,6",esselunga,8,spesa
+,55,brughiera,9,pasto_fuori
+,10,regalo vero,9,regali
+,"19,5",atm,11,trasporti
+,"10,4",lidl,14,spesa
+,8,pizza kebab sanremo,14,pasto_fuori
+,20,cuphead,15,videogiochi
+,15,fastweb,16,abbonamento_telefono
+,"49,9",amazon prime,18,prime
+,12,ape,18,pasto_fuori
+,7,birra,18,pasto_fuori
+,"13,6",pranzo indiano,20,pasto_fuori
+,"15,2",offerto caffè,20,offerto_qualcosa
+,"22,7",sleeves/binder,22,carte
+"3,6",,scambio carta pkm,,
+1763,,,,
+,630,affitto,26,casa
+,11,pranzo lavoro,28,pasto_fuori
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Marzo
+,,,,
+,12,capelli,6,parrucchiere
+,7,brioche,6,pasto_fuori
+,,,,
+,35,decathlon,8,sport
+,43,compressore,9,sport
+,97,pokemon,9,carte
+,30,tintoria,10,esperienze
+,"8,9",mc serale,11,pasto_fuori
+,36,elden ring,13,videogiochi
+,"20,3",giochi steam,15,videogiochi
+,"19,5",miscusi,20,pasto_fuori
+,"19,5",atm,24,trasporti
+"10,5",,Charizard OBF,,
+,2,lidl,,spesa
+,"9,3",panettiere,,pasto_fuori
+1781,,stipendio,,
+,630,affitto,,casa
+,11,rosa venti,31,pasto_fuori
+,"52,9",vestiti francesi,30,vestiario
+,30,other,31,other
+"5,3",,carte,,
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Aprile
+,,,,
+1835,,,,
+,"7,5",spesa parco,5,pasto_fuori
+,12,parrucchiere,8,parrucchiere
+,107,decathlon,13,sport
+,3,ombrello,15,cose
+,17,kfc,16,pasto_fuori
+,15,ricarica telefono,17,abbonamento_telefono
+,13,china,17,pasto_fuori
+,50,assicurazione bici,18,assicurazione
+,"482,7",uni,18,università
+,"7,5",carte,18,carte
+,550,bici ghey,25,viaggi
+,"4,4",atm,20,trasporti
+,"7,3",carte,20,carte
+,"5,1",carte,27,carte
+,630,affitto,27,casa
+,20,regalo giorgia,27,regali
+,24,padel,27,sport
+,"3,7",caffe,27,pasto_fuori
+,"3,3",carte,27,carte
+,"7,2",pave,28,pasto_fuori
+,8,birra,28,pasto_fuori
+,"2,2",atm,28,trasporti
+,"15,2",mc,28,pasto_fuori
+,"10,8",benza,29,trasporti
+,"12,1",pranzo lavoro,30,pasto_fuori
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Maggio
+,,,,
+20,,rimborso oleg,,
+,"5,1",cardmarket,3,carte
+,"2,25",cardmarket,3,carte
+,"2,4",cardmarket,3,carte
+,3,cardmarket,3,carte
+,7,cardmarket,4,carte
+,"19,2",visura camerale,5,other
+,153,cardmarket,6,carte
+,12,parrucchiere,8,parrucchiere
+,42,birreria fede,8,pasto_fuori
+,17,pranzo lavoro,9,pasto_fuori
+,"19,5",atm,9,trasporti
+,"3,4",esselunga,11,spesa
+,3,pasticcini,11,pasto_fuori
+,"3,6",caffe,13,pasto_fuori
+,21,pranzo lavoro,13,pasto_fuori
+,4,chiavi casa,15,casa
+,6,gelato,17,pasto_fuori
+1780,,,,
+,,,,
+50,,,,
+,430,casa,27,casa
+,17,pranzo lavoro,28,pasto_fuori
+,7,esselunga,21,spesa
+,13,pranzo lavoro,21,pasto_fuori
+,"2,2",atm,,
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Giugno
+,,,,
+"1,5",,rimborso atac,,
+,"17,5",libro storia arte,1,libri
+,150,mantova,2,viaggi
+,"7,9",ape,3,pasto_fuori
+,363,roma,7,viaggi
+,"16,5",pasticcini x noe,4,offerto_qualcosa
+,15,cena bona marco,8,pasto_fuori
+,110,prelievo,8,casa
+,30,other,8,other
+,15,amazon,10,casa
+,"57,2",verruca dito,10,salute
+,"1,3",esselunga,9,spesa
+,23,chatgpt,12,cose
+,"4,4",atm,14,trasporti
+,"2,5",esselunga,14,spesa
+,25,ricarica,16,abbonamento_telefono
+,"15,2",esselunga,16,spesa
+,12,parrucchiere,17,parrucchiere
+,25,eurobet,21,other
+,"12,5",pizza e gelato bilo,22,pasto_fuori
+,"4,6",carrefour,23,spesa
+,"3,4",pranzo lavoro,23,pasto_fuori
+,"19,5",atm,23,trasporti
+,430,casa,25,casa
+,25,other,25,other
+1772,,,,
+,"20,5",padella amazon,25,cose
+,51,scarpe barefoot,25,cose
+,"13,7",kfc,27,pasto_fuori
+,500,vacanze,27,viaggi
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Luglio
+,,,,
+1780,,,,
+,"35,3",spesa x noe,3,spesa
+,"12,6",colazione selvino,5,pasto_fuori
+,6,carte selvino,6,carte
+,55,pranzo selvino,6,pasto_fuori
+,90,carte CM,7,carte
+,60,other,11,other
+,630,casa,13,casa
+,"4,4",atm,9,trasporti
+,18,kfc,9,pasto_fuori
+,"4,4",esselunga,11,spesa
+,"13,2",lidl,19,pasto_fuori
+,8,coc,26,videogiochi
+,10,eurobet,27,other
+,28,hamburger,31,pasto_fuori
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Agosto
+,,,,
+1781,,,,
+,36,amazon gatta,2,regali
+,12,parrucchiere,4,parrucchiere
+,2,lidl,4,spesa
+,,,,
+,"34,8",friuli,13,viaggi
+,10,fastweb,13,abbonamento_telefono
+,100,cardmarket,16,carte
+,"10,5",compeed,16,viaggi
+,5,biglietti,16,viaggi
+,830,casa,25,casa
+,34,claire obscure 33,26,videogiochi
+,14,tardis,29,pasto_fuori
+,1,esselunga,30,spesa
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Settembre
+,,,,
+1771,,,,
+,165,palestra,1,sport
+,"19,5",silksong,4,videogiochi
+,12,parrucchiere,4,parrucchiere
+,"1,9",pane,5,spesa
+,"0,5",esselunga,7,spesa
+,"3,8",quaderni,15,cose
+,170,spagna,15,viaggi
+,630,casa,25,casa
+,11,pizza,26,pasto_fuori
+,10,ebay,27,carte
+,10,kebab,29,pasto_fuori
+,97,carte,29,carte
+,12,album,30,carte
+,40,smartwatch gatta,30,regali
+,12,parrucchiere,30,parrucchiere
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Ottobre
+,,,,
+,,,,
+,"19,5",atm,2,trasporti
+,10,pizza,4,pasto_fuori
+,45,visita pale,4,sport
+,112,scarpe,5,vestiario
+,40,visita dermatologica,7,salute
+,"5,1",colazione,7,pasto_fuori
+,830,casa,25,casa
+,18,piccoli brividi,10,piccoli_brividi
+,92,pranzo x gatta,12,regali
+,"1,5",caffe,12,pasto_fuori
+,"5,6",caffe colleghi,13,pasto_fuori
+10,,rimborso ebay,,
+,15,ricarica,17,abbonamento_telefono
+,"19,5",atm,17,trasporti
+,"165,5",dollaro,18,regali
+,"15,6",pranzo lavoro,21,pasto_fuori
+,40,other,21,other
+,15,pranzo lavoro,23,pasto_fuori
+1781,,,,
+,"12,8",pranzo lavoro,24,pasto_fuori
+,3,pranzo lavoro,24,pasto_fuori
+,"5,8",lindt,26,pasto_fuori
+,"56,7",felpe,26,vestiario
+,"19,5",atm,27,trasporti
+,"11,9",lidl,27,spesa
+,12,parrucchiere,29,parrucchiere
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Novembre
+,,,,
+1831,,,,
+,40,regalo zio mario,1,regali
+,"16,7",mc donald,11,pasto_fuori
+,"3,6",caffe,14,offerto_qualcosa
+,"19,5",atm,14,trasporti
+,15,fastweb,17,abbonamento_telefono
+,10,gioco steam,18,videogiochi
+,55,regalo cri,24,regali
+,430,casa,25,casa
+,11,rosa dei venti,25,pasto_fuori
+,"11,3",mcdonald,27,pasto_fuori
+,"5,7",mcdonald,27,pasto_fuori
+,,,,
+Entrate,Uscite,Descrizione,Giorno,Tag,Dicembre
+,,,,
+,15,cinema,4,cinema
+,74,carte mornati,6,carte
+,"1,8",anacardi,8,spesa
+,12,capelli,10,parrucchiere
+,22,pranzo lavoro,11,pasto_fuori
+,35,regalo padre alessia,11,regali
+1575,,tredicesima,,
+,17,pranzo lavoro,15,pasto_fuori
+,"19,5",atm,15,trasporti
+,12,sara che suonava,15,pasto_fuori
+70,,vinted,,
+,400,casa,,casa
+,430,casa,,casa
+1907,,stipendio,,
+2660,,oro,,
+,100,other,20,other
+,47,libraccio,20,piccoli_brividi
+,55,carte mornati,20,carte
+,60,regalo gatta,20,regali
+,5,pizza cinema,19,pasto_fuori
+,11,ftk2,20,videogiochi
+,110,regalo mamma,24,regali
+,10,lidl,24,spesa
+,85,regali vari,27,regali
+,23,mouse,27,cose
+,46,montagna,27,viaggi

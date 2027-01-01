@@ -415,10 +415,6 @@ export class FinanceComponent implements OnInit {
       return;
     }
 
-    if (!confirm('Vuoi eliminare questa transazione?')) {
-      return;
-    }
-
     this.transactionService.deleteTransaction(id).subscribe({
       next: () => {
         this.transactions = this.transactions.filter(

@@ -41,6 +41,8 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Nelle note personali puoi mettere anche dei contenitori che fanno da raggruppamento. Cosi puoi riportare le cartelle learning del desktop li dentro direttamente.
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
+    - Film fatto
+    - Finance da fare, dati presi, sono solo da verificare con AI
 
 ## Idee future
 la mia filosofia di vita
