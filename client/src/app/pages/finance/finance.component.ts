@@ -77,6 +77,13 @@ export class FinanceComponent implements OnInit {
       subtitle: 'Stock e ETF',
       description: 'Azioni ed ETF',
       color: 'stocks'
+    },
+    {
+      id: 'OTHER',
+      name: 'Altro',
+      subtitle: 'Altro',
+      description: 'Altre posizioni non categorizzate',
+      color: 'other'
     }
   ];
 

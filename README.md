@@ -26,10 +26,10 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
     - Codice mai utilizzato
   - Uniforma stile
   - Messaggio di errore nei form inserimento (tipo inserimento uscite)
+  - Log di errore nei servizi di BE non stanno funzionando
 - Homepage:
 - Film:
 - Finance:
-  - Bisogna aggiungere un nuovo pilastro: "altro" per valore carte e collezioni
   - Nuova pagina statistiche su spese e su patrimonio
 - Collections:
   - Pokemon, manca ricerca giapponese..

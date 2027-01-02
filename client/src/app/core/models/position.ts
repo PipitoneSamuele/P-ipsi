@@ -18,7 +18,8 @@ export type PillarType =
   | 'LIQUIDITY'
   | 'DEPOSITS'
   | 'BONDS'
-  | 'STOCKS_ETF';
+  | 'STOCKS_ETF'
+  | 'OTHER';
 
 export interface Position {
   id?: string;

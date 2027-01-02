@@ -90,7 +90,8 @@ public class PositionService {
                 "LIQUIDITY",
                 "DEPOSITS",
                 "BONDS",
-                "STOCKS_ETF"
+                "STOCKS_ETF",
+                "OTHER"
         ).contains(position.getPillar())) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
