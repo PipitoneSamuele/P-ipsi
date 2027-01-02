@@ -49,4 +49,15 @@ export class FilmService {
   deleteFilm(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  updateFilm(film: Film): Observable<Film> {
+    return this.http.put<Film>(`${this.apiUrl}/${film.id}`, film);
+  }
+
+  updateWatch(filmId: string, watchIndex: number, watchEntry: WatchEntry): Observable<Film> {
+    return this.http.put<Film>(
+      `${this.apiUrl}/${filmId}/watch/${watchIndex}`,
+      watchEntry
+    );
+  }
 }

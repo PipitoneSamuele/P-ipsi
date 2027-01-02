@@ -64,4 +64,33 @@ public class FilmService {
     public void deleteFilm(String id) {
         filmRepository.deleteById(id);
     }
+
+    public Film updateFilm(String id, Film updated) {
+        Film existing = getFilmById(id);
+        existing.setTitle(updated.getTitle());
+        existing.setPosterUrl(updated.getPosterUrl());
+        existing.setReleaseYear(updated.getReleaseYear());
+        existing.setGenre(updated.getGenre());
+        existing.setDirector(updated.getDirector());
+        existing.setDuration(updated.getDuration());
+        existing.setPlot(updated.getPlot());
+        existing.setIsCineForum(updated.isCineForum());
+        return filmRepository.save(existing);
+    }
+
+    public Film updateWatch(String id, int index, WatchEntry updated) {
+        Film existing = getFilmById(id);
+
+        List<WatchEntry> history = existing.getWatchHistory();
+        if (index < 0 || index >= history.size()) {
+            throw new IllegalArgumentException("Indice visione non valido");
+        }
+
+        WatchEntry target = history.get(index);
+        target.setWatchDate(updated.getWatchDate());
+        target.setRating(updated.getRating());
+        target.setPersonalReview(updated.getPersonalReview());
+
+        return filmRepository.save(existing);
+    }
 }

@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
@@ -76,6 +75,12 @@ export class FilmComponent implements OnInit {
   readonly PAGE_SIZE = 15;      // film mostrati per volta
   visibleCount = this.PAGE_SIZE;
 
+  // Modalità del form: 'create' | 'edit' | 'rewatch'
+  formMode: 'create' | 'edit' | 'rewatch' = 'create';
+
+  // Film in fase di modifica (null se non stiamo modificando)
+  editingFilm: Film | null = null;
+
   constructor(private filmService: FilmService) {}
 
   ngOnInit(): void {
@@ -106,10 +111,12 @@ export class FilmComponent implements OnInit {
   }
 
   startRewatch(film: Film, event: MouseEvent): void {
-    event.stopPropagation();   // evita il routerLink della card
+    event.stopPropagation();
 
+    this.formMode = 'rewatch';
+    this.editingFilm = null;
     this.duplicateFilm = film;
-    this.newFilm = { ...this.createEmptyFilm(), ...film };   // per mostrare i dati del film nel form
+    this.newFilm = { ...this.createEmptyFilm(), ...film };
     this.newWatchEntry = this.createEmptyWatchEntry();
     this.showForm = true;
     this.tmdbResults = [];
@@ -160,6 +167,126 @@ export class FilmComponent implements OnInit {
 
   loadMore(): void {
     this.visibleCount += this.PAGE_SIZE;
+  }
+
+  // Apre il form di modifica: precompila dati film + ultima visione
+  startEdit(film: Film, event: MouseEvent): void {
+    event.stopPropagation();   // evita il routerLink della card
+
+    this.editingFilm = film;
+    this.duplicateFilm = null;
+    this.formMode = 'edit';
+
+    // Dati del film
+    this.newFilm = {
+      tmdbId: film.tmdbId,
+      title: film.title,
+      posterUrl: film.posterUrl,
+      releaseYear: film.releaseYear,
+      genre: film.genre,
+      director: film.director,
+      duration: film.duration,
+      plot: film.plot,
+      watchHistory: [],          // non modificabile da qui
+      isCineForum: film.isCineForum
+    };
+
+    // Ultima visione
+    const last = film.watchHistory?.[film.watchHistory.length - 1];
+    this.newWatchEntry = last
+      ? {
+          watchDate: last.watchDate,
+          rating: last.rating,
+          personalReview: last.personalReview || ''
+        }
+      : this.createEmptyWatchEntry();
+
+    this.showForm = true;
+    this.tmdbResults = [];
+    this.tmdbSearchTerm = '';
+  }
+
+  // Salva la modifica: aggiorna sia i dati del film sia l'ultima visione
+  saveEdit(): void {
+    if (!this.editingFilm?.id) return;
+    if (!this.newFilm.title.trim()) return;
+
+    const filmId = this.editingFilm.id;
+
+    // 1) Aggiorna i dati del film
+    const updatedFilm: Film = {
+      ...this.editingFilm,
+      title: this.newFilm.title.trim(),
+      posterUrl: this.newFilm.posterUrl.trim() || this.DEFAULT_POSTER,
+      releaseYear: this.newFilm.releaseYear,
+      genre: this.newFilm.genre.trim(),
+      director: this.newFilm.director.trim(),
+      duration: this.newFilm.duration,
+      plot: this.newFilm.plot.trim(),
+      isCineForum: this.newFilm.isCineForum
+      // watchHistory resta quello originale
+    };
+
+    this.filmService.updateFilm(updatedFilm).subscribe({
+      next: (savedFilm) => {
+
+        // 2) Aggiorna l'ultima visione (se esiste)
+        const lastIndex = savedFilm.watchHistory.length - 1;
+
+        if (lastIndex >= 0) {
+          const watchEntry: WatchEntry = {
+            ...this.newWatchEntry,
+            personalReview: this.newWatchEntry.personalReview.trim()
+          };
+
+          this.filmService.updateWatch(filmId, lastIndex, watchEntry).subscribe({
+            next: (finalFilm) => {
+              this.films = this.films.map(f => f.id === finalFilm.id ? finalFilm : f);
+              this.resetForm();
+            },
+            error: (error) => {
+              console.error('Errore modifica visione:', error);
+              // Il film è stato salvato, ma la visione no: aggiorna comunque la lista
+              this.films = this.films.map(f => f.id === savedFilm.id ? savedFilm : f);
+              this.errorMessage = 'Film aggiornato, ma impossibile modificare la visione.';
+              this.resetForm();
+            }
+          });
+        } else {
+          // Nessuna visione da aggiornare
+          this.films = this.films.map(f => f.id === savedFilm.id ? savedFilm : f);
+          this.resetForm();
+        }
+      },
+      error: (error) => {
+        console.error('Errore durante la modifica del film:', error);
+        this.errorMessage = 'Impossibile modificare il film.';
+      }
+    });
+  }
+
+  save(): void {
+    switch (this.formMode) {
+      case 'edit':    this.saveEdit(); break;
+      case 'rewatch': this.confirmRewatch(); break;
+      default:        this.addFilm(); break;
+    }
+  }
+
+  get saveLabel(): string {
+    switch (this.formMode) {
+      case 'edit':    return 'Salva modifiche';
+      case 'rewatch': return 'Registra rewatch';
+      default:        return 'Salva film';
+    }
+  }
+
+  get modalTitle(): string {
+    switch (this.formMode) {
+      case 'edit':    return 'Modifica visione';
+      case 'rewatch': return 'Registra nuova visione';
+      default:        return 'Aggiungi un film';
+    }
   }
 
   get filteredFilms(): Film[] {
@@ -257,11 +384,13 @@ export class FilmComponent implements OnInit {
     this.showForm = !this.showForm;
 
     if (this.showForm) {
+      this.formMode = 'create';
+      this.editingFilm = null;
+      this.duplicateFilm = null;
       this.newFilm = this.createEmptyFilm();
       this.newWatchEntry = this.createEmptyWatchEntry();
       this.tmdbResults = [];
       this.tmdbSearchTerm = '';
-      this.duplicateFilm = null;
     }
   }
 
@@ -291,6 +420,7 @@ export class FilmComponent implements OnInit {
 
     if (duplicate) {
       this.duplicateFilm = duplicate;
+      this.formMode = 'rewatch';
       return;
     }
 
@@ -363,6 +493,8 @@ export class FilmComponent implements OnInit {
     this.newWatchEntry = this.createEmptyWatchEntry();
     this.showForm = false;
     this.duplicateFilm = null;
+    this.editingFilm = null;
+    this.formMode = 'create';
     this.tmdbResults = [];
     this.tmdbSearchTerm = '';
   }

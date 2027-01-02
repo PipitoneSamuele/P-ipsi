@@ -57,4 +57,18 @@ public class FilmController {
     public void deleteFilm(@PathVariable String id) {
         filmService.deleteFilm(id);
     }
+
+    @PutMapping("/{id}")
+    public Film updateFilm(@PathVariable String id, @RequestBody Film film) {
+        return filmService.updateFilm(id, film);
+    }
+
+    @PutMapping("/{id}/watch/{index}")
+    public Film updateWatch(
+            @PathVariable String id,
+            @PathVariable int index,
+            @RequestBody WatchEntry watchEntry) {
+
+        return filmService.updateWatch(id, index, watchEntry);
+    }
 }

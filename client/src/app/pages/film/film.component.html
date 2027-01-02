@@ -75,79 +75,82 @@
 
   </div>
 
-  <!-- Modal aggiunta film -->
+  <!-- Modal aggiunta/modifica film -->
   @if (showForm) {
-  <app-modal title="Aggiungi un film"
-    [saveLabel]="duplicateFilm ? 'Registra rewatch' : 'Salva film'"
+  <app-modal
+    [title]="modalTitle"
+    [saveLabel]="saveLabel"
     (close)="toggleForm()"
-    (save)="duplicateFilm ? confirmRewatch() : addFilm()">
+    (save)="save()">
 
-    <!-- Ricerca TMDB -->
-    <div class="tmdb-search">
-      <h3>Cerca un film online</h3>
+    <!-- Ricerca TMDB: solo in creazione -->
+    @if (formMode === 'create') {
+      <div class="tmdb-search">
+        <h3>Cerca un film online</h3>
 
-      <div class="tmdb-search-bar">
-        <input type="text" [(ngModel)]="tmdbSearchTerm" name="tmdbSearchTerm" placeholder="Es. Interstellar" (keyup.enter)="searchTmdb()" />
+        <div class="tmdb-search-bar">
+          <input type="text" [(ngModel)]="tmdbSearchTerm" name="tmdbSearchTerm" placeholder="Es. Interstellar" (keyup.enter)="searchTmdb()" />
 
-        <button type="button" (click)="searchTmdb()" [disabled]="tmdbLoading">
-          {{ tmdbLoading ? 'Ricerca...' : 'Cerca' }}
-        </button>
-      </div>
+          <button type="button" (click)="searchTmdb()" [disabled]="tmdbLoading">
+            {{ tmdbLoading ? 'Ricerca...' : 'Cerca' }}
+          </button>
+        </div>
 
-      @if (tmdbError) {
-      <p class="tmdb-error">{{ tmdbError }}</p>
-      }
+        @if (tmdbError) {
+        <p class="tmdb-error">{{ tmdbError }}</p>
+        }
 
-      @if (tmdbLoading) {
-      <p class="tmdb-loading">Ricerca dei film in corso...</p>
-      }
+        @if (tmdbLoading) {
+        <p class="tmdb-loading">Ricerca dei film in corso...</p>
+        }
 
-      @if (tmdbResults.length > 0) {
-      <div class="tmdb-results">
-        @for (movie of tmdbResults; track movie.id) {
-        <div class="tmdb-result" (click)="selectTmdbMovie(movie)">
+        @if (tmdbResults.length > 0) {
+        <div class="tmdb-results">
+          @for (movie of tmdbResults; track movie.id) {
+          <div class="tmdb-result" (click)="selectTmdbMovie(movie)">
 
-          <img [src]="movie.poster_path
-                    ? 'https://image.tmdb.org/t/p/w185' + movie.poster_path
-                    : 'https://placehold.co/100x150'" [alt]="movie.title" />
+            <img [src]="movie.poster_path
+                      ? 'https://image.tmdb.org/t/p/w185' + movie.poster_path
+                      : 'https://placehold.co/100x150'" [alt]="movie.title" />
 
-          <div class="tmdb-result-info">
-            <strong>{{ movie.title }}</strong>
+            <div class="tmdb-result-info">
+              <strong>{{ movie.title }}</strong>
 
-            <span>
-              {{ movie.release_date
-                      ? (movie.release_date | date:'yyyy')
-                      : 'Anno sconosciuto' }}
-            </span>
+              <span>
+                {{ movie.release_date
+                        ? (movie.release_date | date:'yyyy')
+                        : 'Anno sconosciuto' }}
+              </span>
 
-            @if (movie.genre) {
-            <span>{{ movie.genre }}</span>
-            }
+              @if (movie.genre) {
+              <span>{{ movie.genre }}</span>
+              }
 
+            </div>
+
+            <span class="tmdb-select-label">Seleziona</span>
           </div>
-
-          <span class="tmdb-select-label">Seleziona</span>
+          }
         </div>
         }
+
+        @if (
+        tmdbSearched &&
+        !tmdbLoading &&
+        tmdbSearchTerm &&
+        tmdbResults.length === 0 &&
+        !tmdbError
+        ) {
+        <p class="tmdb-no-results">
+          Nessun risultato disponibile.
+        </p>
+        }
       </div>
-      }
 
-      @if (
-      tmdbSearched &&
-      !tmdbLoading &&
-      tmdbSearchTerm &&
-      tmdbResults.length === 0 &&
-      !tmdbError
-      ) {
-      <p class="tmdb-no-results">
-        Nessun risultato disponibile.
-      </p>
-      }
-    </div>
+      <hr />
+    }
 
-    <hr />
-
-    <!-- Form inserimento film -->
+    <!-- Form inserimento/modifica -->
     <form class="film-form">
 
       @if (duplicateFilm) {
@@ -164,23 +167,12 @@
         </div>
       }
 
+      <!-- Sezione visione (voto, data, recensione): sempre visibile -->
       <h3 class="watch-section-title">
-        {{ duplicateFilm ? 'Rewatch' : 'Prima visione' }}
+        {{ formMode === 'edit' ? 'La tua visione' : (duplicateFilm ? 'Rewatch' : 'Prima visione') }}
       </h3>
 
-      <!-- Riga 1: titolo + locandina -->
-      <div class="form-row">
-        <div class="form-field">
-          <label for="title">Titolo</label>
-          <input id="title" type="text" [(ngModel)]="newFilm.title" name="title" placeholder="Inserisci il titolo" required />
-        </div>
-        <div class="form-field">
-          <label for="posterUrl">URL locandina</label>
-          <input id="posterUrl" type="url" [(ngModel)]="newFilm.posterUrl" name="posterUrl" placeholder="https://..." />
-        </div>
-      </div>
-
-      <!-- Riga 2: voto + data -->
+      <!-- Riga: voto + data -->
       <div class="form-row">
         <div class="form-field">
           <label>Voto</label>
@@ -200,51 +192,64 @@
         <textarea id="personalReview" [(ngModel)]="newWatchEntry.personalReview" name="personalReview" placeholder="Scrivi le tue impressioni..." rows="3"></textarea>
       </div>
 
-      <hr />
+      <!-- Sezione informazioni film: visibile in create ed edit, non in rewatch -->
+      @if (formMode !== 'rewatch') {
+        <hr />
 
-      <h3 class="watch-section-title">Informazioni sul film</h3>
+        <h3 class="watch-section-title">Informazioni sul film</h3>
 
-      <!-- Riga 3: anno + durata -->
-      <div class="form-row">
-        <div class="form-field">
-          <label for="releaseYear">Anno di uscita</label>
-          <input id="releaseYear" type="number" [(ngModel)]="newFilm.releaseYear" name="releaseYear" min="0" step="1" placeholder="Es. 2014" />
+        <!-- Riga 1: titolo + locandina -->
+        <div class="form-row">
+          <div class="form-field">
+            <label for="title">Titolo</label>
+            <input id="title" type="text" [(ngModel)]="newFilm.title" name="title" placeholder="Inserisci il titolo" required />
+          </div>
+          <div class="form-field">
+            <label for="posterUrl">URL locandina</label>
+            <input id="posterUrl" type="url" [(ngModel)]="newFilm.posterUrl" name="posterUrl" placeholder="https://..." />
+          </div>
         </div>
-        <div class="form-field">
-          <label for="duration">Durata (minuti)</label>
-          <input id="duration" type="number" [(ngModel)]="newFilm.duration" name="duration" placeholder="Es. 169" />
-        </div>
-      </div>
 
-      <!-- Riga 4: genere + regista -->
-      <div class="form-row">
-        <div class="form-field">
-          <label for="genre">Genere</label>
-          <input id="genre" type="text" [(ngModel)]="newFilm.genre" name="genre" placeholder="Es. Fantascienza" />
+        <!-- Riga 3: anno + durata -->
+        <div class="form-row">
+          <div class="form-field">
+            <label for="releaseYear">Anno di uscita</label>
+            <input id="releaseYear" type="number" [(ngModel)]="newFilm.releaseYear" name="releaseYear" min="0" step="1" placeholder="Es. 2014" />
+          </div>
+          <div class="form-field">
+            <label for="duration">Durata (minuti)</label>
+            <input id="duration" type="number" [(ngModel)]="newFilm.duration" name="duration" placeholder="Es. 169" />
+          </div>
         </div>
-        <div class="form-field">
-          <label for="director">Regista</label>
-          <input id="director" type="text" [(ngModel)]="newFilm.director" name="director" placeholder="Es. Christopher Nolan" />
+
+        <!-- Riga 4: genere + regista -->
+        <div class="form-row">
+          <div class="form-field">
+            <label for="genre">Genere</label>
+            <input id="genre" type="text" [(ngModel)]="newFilm.genre" name="genre" placeholder="Es. Fantascienza" />
+          </div>
+          <div class="form-field">
+            <label for="director">Regista</label>
+            <input id="director" type="text" [(ngModel)]="newFilm.director" name="director" placeholder="Es. Christopher Nolan" />
+          </div>
         </div>
-      </div>
 
-      <div class="form-field">
-        <label for="plot">Trama</label>
-        <textarea id="plot" [(ngModel)]="newFilm.plot" name="plot" placeholder="Inserisci la trama..." rows="3"></textarea>
-      </div>
+        <div class="form-field">
+          <label for="plot">Trama</label>
+          <textarea id="plot" [(ngModel)]="newFilm.plot" name="plot" placeholder="Inserisci la trama..." rows="3"></textarea>
+        </div>
 
-      @if (!duplicateFilm) {
-      <div class="form-field checkbox-field">
-        <label class="checkbox-label" for="isCineForum">
-          <input
-            id="isCineForum"
-            type="checkbox"
-            [(ngModel)]="newFilm.isCineForum"
-            name="isCineForum"
-          />
-          <span>Visto a Cineforum</span>
-        </label>
-      </div>
+        <div class="form-field checkbox-field">
+          <label class="checkbox-label" for="isCineForum">
+            <input
+              id="isCineForum"
+              type="checkbox"
+              [(ngModel)]="newFilm.isCineForum"
+              name="isCineForum"
+            />
+            <span>Visto a Cineforum</span>
+          </label>
+        </div>
       }
 
     </form>
@@ -282,6 +287,11 @@
       <button type="button" class="rewatch-film-button"
               (click)="startRewatch(film, $event)" title="Registra nuova visione">
         ↺
+      </button>
+
+      <button type="button" class="edit-film-button"
+              (click)="startEdit(film, $event)" title="Modifica visione">
+        ✎
       </button>
 
       <img [src]="film.posterUrl || 'https://placehold.co/300x450'" [alt]="film.title" />

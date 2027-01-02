@@ -28,7 +28,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
   - Messaggio di errore nei form inserimento (tipo inserimento uscite)
 - Homepage:
 - Film:
-  - permetti di modificare film e film-detail
 - Finance:
   - Bisogna aggiungere un nuovo pilastro: "altro" per valore carte e collezioni
   - Nuova pagina statistiche su spese e su patrimonio
