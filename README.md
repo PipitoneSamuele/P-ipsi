@@ -29,7 +29,6 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 - Homepage:
 - Film:
   - permetti di modificare film e film-detail
-  - sort e non solo filtro
   - mostra x film e non tutta la sbrodolata
 - Finance:
   - Bisogna aggiungere un nuovo pilastro: "altro" per valore carte e collezioni

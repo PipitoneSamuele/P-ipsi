@@ -12,6 +12,15 @@ import { FilmService } from '../../core/services/film.service';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
 
+// Tipi di ordinamento disponibili
+export type SortField = 'title' | 'releaseYear' | 'rating' | 'watchDate' | 'duration' | 'director';
+export type SortDirection = 'asc' | 'desc';
+
+interface SortOption {
+  value: string;
+  label: string;
+}
+
 @Component({
     selector: 'app-film',
     imports: [FormsModule, DatePipe, RouterLink, ModalComponent, StarRatingComponent],
@@ -48,6 +57,20 @@ export class FilmComponent implements OnInit {
   newWatchEntry: WatchEntry = this.createEmptyWatchEntry();
 
   onlyCineForum = false;
+
+  sortField: SortField = 'watchDate';
+  sortDirection: SortDirection = 'desc';
+
+  readonly sortOptions: SortOption[] = [
+    { value: 'watchDate_desc',   label: 'Visione recente' },
+    { value: 'watchDate_asc',    label: 'Visione passata' },
+    { value: 'rating_desc',      label: 'Voto desc' },
+    { value: 'rating_asc',       label: 'Voto asc' },
+    { value: 'releaseYear_desc', label: 'Anno desc' },
+    { value: 'releaseYear_asc',  label: 'Anno asc' },
+    { value: 'duration_desc',    label: 'Durata desc' },
+    { value: 'duration_asc',     label: 'Durata asc' },
+  ];
 
   constructor(private filmService: FilmService) {}
 
@@ -89,6 +112,17 @@ export class FilmComponent implements OnInit {
     this.tmdbSearchTerm = '';
   }
 
+  // Proprietà "bindabile" per la select
+  get sortValue(): string {
+    return `${this.sortField}_${this.sortDirection}`;
+  }
+
+  set sortValue(value: string) {
+    const [field, direction] = value.split('_') as [SortField, SortDirection];
+    this.sortField = field;
+    this.sortDirection = direction;
+  }
+
   loadFilms(): void {
     this.loading = true;
     this.errorMessage = '';
@@ -107,7 +141,7 @@ export class FilmComponent implements OnInit {
   }
 
   get filteredFilms(): Film[] {
-    return this.films.filter(film => {
+    const filtered = this.films.filter(film => {
 
       const search = this.searchTerm.toLowerCase().trim();
 
@@ -144,6 +178,57 @@ export class FilmComponent implements OnInit {
             matchesDecade &&
             matchesCineForum;
     });
+
+    return this.sortFilms(filtered);
+  }
+
+  private sortFilms(films: Film[]): Film[] {
+    const dir = this.sortDirection === 'asc' ? 1 : -1;
+
+    return [...films].sort((a, b) => {
+      switch (this.sortField) {
+
+        case 'title':
+          return a.title.localeCompare(b.title) * dir;
+
+        case 'director':
+          return (a.director || '').localeCompare(b.director || '') * dir;
+
+        case 'releaseYear':
+          return ((a.releaseYear || 0) - (b.releaseYear || 0)) * dir;
+
+        case 'duration':
+          return ((a.duration || 0) - (b.duration || 0)) * dir;
+
+        case 'rating': {
+          const ra = this.getLastRating(a);
+          const rb = this.getLastRating(b);
+          return (ra - rb) * dir;
+        }
+
+        case 'watchDate': {
+          const da = this.getLastWatchDate(a);
+          const db = this.getLastWatchDate(b);
+          return (da.getTime() - db.getTime()) * dir;
+        }
+
+        default:
+          return 0;
+      }
+    });
+  }
+
+  // Ultimo voto dell'ultima visione (0 se assente)
+  private getLastRating(film: Film): number {
+    const last = film.watchHistory?.[film.watchHistory.length - 1];
+    return last?.rating ?? 0;
+  }
+
+  // Data dell'ultima visione (epoch 0 se assente)
+  private getLastWatchDate(film: Film): Date {
+    const last = film.watchHistory?.[film.watchHistory.length - 1];
+    if (!last?.watchDate) return new Date(0);
+    return new Date(last.watchDate);
   }
 
   toggleForm(): void {
@@ -292,6 +377,8 @@ export class FilmComponent implements OnInit {
     this.minRatingFilter = 0;
     this.decadeFilter = '';
     this.onlyCineForum = false;
+    this.sortField = 'watchDate';
+    this.sortDirection = 'desc';
   }
 
   searchTmdb(): void {

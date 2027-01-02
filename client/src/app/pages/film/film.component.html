@@ -56,6 +56,13 @@
 
     </select>
 
+    <!-- Filtro ordinamento -->
+    <select class="filter-select" [(ngModel)]="sortValue" name="sortValue">
+      @for (option of sortOptions; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+
     <!-- Filtro Cineforum -->
     <label class="filter-checkbox">
       <input type="checkbox" [(ngModel)]="onlyCineForum" name="onlyCineForum" />
