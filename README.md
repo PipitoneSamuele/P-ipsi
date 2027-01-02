@@ -44,7 +44,9 @@ Dopo una modifica bisogna fare docker compose up -d --build <nome-servizio>
 - Utils:
   - Conversione file sheets in dati per backend (avendo vari sheets con dati e forme diverse, trova un modo un po' dinamico di farlo, anche se dovrebbe essere one shot)
     - Film fatto
-    - Finance da fare, dati presi, sono solo da verificare con AI
+    - Finance fatto
+    - Pokemon fatto
+    - Coins TODO
 
 ## Idee future
 la mia filosofia di vita
