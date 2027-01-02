@@ -72,6 +72,10 @@ export class FilmComponent implements OnInit {
     { value: 'duration_asc',     label: 'Durata asc' },
   ];
 
+  // Paginazione
+  readonly PAGE_SIZE = 15;      // film mostrati per volta
+  visibleCount = this.PAGE_SIZE;
+
   constructor(private filmService: FilmService) {}
 
   ngOnInit(): void {
@@ -121,6 +125,7 @@ export class FilmComponent implements OnInit {
     const [field, direction] = value.split('_') as [SortField, SortDirection];
     this.sortField = field;
     this.sortDirection = direction;
+    this.resetPagination();
   }
 
   loadFilms(): void {
@@ -138,6 +143,23 @@ export class FilmComponent implements OnInit {
         this.loading = false;
       }
     });
+  }
+
+  // film effettivamente mostrati nella griglia (filtrati + ordinati + paginati)
+  get visibleFilms(): Film[] {
+    return this.filteredFilms.slice(0, this.visibleCount);
+  }
+
+  get hasMoreFilms(): boolean {
+    return this.visibleCount < this.filteredFilms.length;
+  }
+
+  get remainingFilms(): number {
+    return Math.max(0, this.filteredFilms.length - this.visibleCount);
+  }
+
+  loadMore(): void {
+    this.visibleCount += this.PAGE_SIZE;
   }
 
   get filteredFilms(): Film[] {
@@ -345,6 +367,10 @@ export class FilmComponent implements OnInit {
     this.tmdbSearchTerm = '';
   }
 
+  public resetPagination(): void {
+    this.visibleCount = this.PAGE_SIZE;
+  }
+
   deleteFilm(film: Film, event: MouseEvent): void {
     event.stopPropagation();
 
@@ -353,6 +379,9 @@ export class FilmComponent implements OnInit {
     this.filmService.deleteFilm(film.id).subscribe({
       next: () => {
         this.films = this.films.filter(f => f.id !== film.id);
+        if (this.visibleCount > this.filteredFilms.length) {
+          this.visibleCount = Math.max(this.PAGE_SIZE, this.filteredFilms.length);
+        }
       },
       error: (error) => {
         console.error('Errore durante l\'eliminazione:', error);
@@ -379,6 +408,7 @@ export class FilmComponent implements OnInit {
     this.onlyCineForum = false;
     this.sortField = 'watchDate';
     this.sortDirection = 'desc';
+    this.resetPagination();
   }
 
   searchTmdb(): void {
